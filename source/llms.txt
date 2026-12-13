@@ -8,7 +8,8 @@ This is a reading guide to the public portfolio. Project pages are the source fo
 
 ## Portfolio and services
 
-- [Portfolio](https://msambora.com/): Selected work, professional background, clients, and contact details.
+- [Home](https://msambora.com/): A looping canvas of all work — case studies, Dribbble shots, Behance projects, and 3D/motion experiments.
+- [Portfolio](https://msambora.com/portfolio/): Selected work, professional background, clients, and contact details.
 - [Product design offer](https://msambora.com/work/cooperation.html): Product UI/UX, visual design, prototyping, design systems, implementation support, and collaboration options.
 
 ## Selected projects

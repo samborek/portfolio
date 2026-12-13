@@ -1,0 +1,158 @@
+---
+layout: false
+---
+<!DOCTYPE html>
+<html lang="<%= config.language %>">
+<%
+    // Project covers open as the full study: pull headline, description and details from the
+    // matching page in source/work/ so the copy lives in one place.
+    const studies = {};
+    site.pages.forEach(function (p) {
+        if (p.layout !== 'project' || !p.title) return;
+        studies[p.title] = {
+            headline: p.intro || '',
+            text: String(p._content || '').split(/\n\s*\n/).map(function (t) { return t.trim(); }).filter(Boolean),
+            summary: p.solution || '',
+            role: p.role || '',
+            when: String(p.when || p.year || ''),
+            client: p.client || '',
+            scope: Array.isArray(p.scope) ? p.scope : [],
+            credits: Array.isArray(p.credits) ? p.credits.map(function (c) { return { role: c.role || '', name: c.name || '', url: c.url || '' }; }) : [],
+            website: p.website || ''
+        };
+    });
+    const items = (site.data.canvas || []).map(function (it) {
+        return it.shots && studies[it.title] ? Object.assign({}, it, { study: studies[it.title] }) : it;
+    });
+    const social = theme.social || {};
+    const email = theme.email || theme.connect?.email || 'contact@msambora.com';
+    const siteUrl = (config.url || '').replace(/\/$/, '');
+    const socials = [
+        ['Dribbble', social.dribbble],
+        ['Behance', social.behance],
+        ['X', social.twitter],
+        ['LinkedIn', social.linkedin]
+    ].filter(s => s[1]);
+%>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Work // <%= config.title %></title>
+    <meta name="description" content="<%= page.meta_description || config.description %>">
+    <meta name="author" content="<%= config.author %>">
+    <link rel="canonical" href="<%= siteUrl + url_for(page.path).replace(/index\.html$/, '') %>">
+    <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <%# The preview shares its styles with the canvas page; grid.css adds the page itself. %>
+    <%- css('css/canvas') %>
+    <%- css('css/grid') %>
+    <script defer src="/_vercel/insights/script.js"></script>
+</head>
+
+<body class="gr-page">
+    <!-- Top: headline on the left; a short intro, contact and socials on the right -->
+    <header class="gr-top">
+        <div class="gr-who">
+            <p class="gr-eyebrow">michal sambora — sambo</p>
+            <h1 class="gr-headline"><%= theme.hero_title || 'Building refined digital products in the age of AI' %></h1>
+        </div>
+        <div class="gr-side">
+            <p class="gr-bio">Senior product designer in Kraków, Poland. A decade of fintech, crypto, 3D and motion work — the newest cases first, everything else below.</p>
+            <div class="gr-side-row">
+                <a class="gr-btn gr-btn--primary" href="<%= theme.connect?.cta?.link || 'https://calendly.com/sambora/30min' %>" target="_blank" rel="noopener"><%= theme.connect?.cta?.text || 'Schedule a call' %></a>
+                <a class="gr-btn" href="mailto:<%= email %>"><%= email %></a>
+                <div class="gr-social" aria-label="Social links">
+            <% if (theme.social?.dribbble) { %>
+                <a href="<%= theme.social.dribbble %>" target="_blank" rel="noopener noreferrer" aria-label="Dribbble" class="gr-social-link">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M12 2.2a9.8 9.8 0 1 0 0 19.6 9.8 9.8 0 0 0 0-19.6Zm6.6 5.2a8 8 0 0 1 1.4 4.3 16.2 16.2 0 0 0-5.4-.2 25 25 0 0 0-.8-1.8 15.8 15.8 0 0 0 4.8-2.3ZM12 4a8 8 0 0 1 5.3 2 14 14 0 0 1-4.3 2.1 31.4 31.4 0 0 0-2.9-4A8 8 0 0 1 12 4ZM8.1 4.8a29 29 0 0 1 2.9 4 29.4 29.4 0 0 1-7 .8 8.1 8.1 0 0 1 4.1-4.8Zm-4.2 6.6a30 30 0 0 0 8-1 20 20 0 0 1 .7 1.5 12.5 12.5 0 0 0-6.9 5.2 8 8 0 0 1-1.8-5.7Zm8.1 8.7a8 8 0 0 1-4.9-1.7 10.6 10.6 0 0 1 6.1-4.8 33 33 0 0 1 1.7 5.9 8 8 0 0 1-2.9.6Zm4.6-1.6a36 36 0 0 0-1.6-5.3 14 14 0 0 1 4.8.3 8 8 0 0 1-3.2 5Z"/>
+                    </svg>
+                </a>
+            <% } %>
+            <% if (theme.social?.behance) { %>
+                <a href="<%= theme.social.behance %>" target="_blank" rel="noopener noreferrer" aria-label="Behance" class="gr-social-link">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M14.8 6.8h5.5v1.4h-5.5V6.8ZM4 5.8h5.4c1.1 0 2 .3 2.6.8.6.5.9 1.2.9 2.1 0 .6-.1 1.1-.4 1.5-.3.4-.7.7-1.2.9.7.2 1.2.5 1.5 1 .4.5.5 1.1.5 1.9 0 1-.3 1.8-1 2.4-.7.6-1.7.9-2.9.9H4V5.8Zm5 4.6c.5 0 .9-.1 1.2-.4.3-.2.4-.6.4-1s-.1-.8-.4-1c-.3-.2-.7-.3-1.3-.3H6.3v2.7H9Zm.2 5c.6 0 1-.1 1.3-.4.3-.3.5-.7.5-1.2s-.2-.9-.5-1.2c-.3-.3-.8-.4-1.4-.4H6.3v3.2h2.9Zm9.1 2.2c-1.3 0-2.4-.4-3.2-1.2-.8-.8-1.2-1.9-1.2-3.3 0-1.4.4-2.5 1.2-3.3.8-.8 1.8-1.3 3.1-1.3s2.3.4 3 1.2c.7.8 1.1 2 1.1 3.5v.5h-6.1c.1.7.3 1.2.6 1.6.4.4.9.6 1.5.6.9 0 1.5-.4 1.8-1.1h2.1c-.2.9-.7 1.6-1.4 2.1-.6.5-1.5.7-2.5.7Zm1.9-5.3c-.1-.6-.3-1.1-.6-1.4-.3-.3-.8-.5-1.4-.5s-1 .2-1.4.5c-.3.3-.6.8-.7 1.4h4.1Z"/>
+                    </svg>
+                </a>
+            <% } %>
+            <% if (theme.social?.twitter) { %>
+                <a href="<%= theme.social.twitter %>" target="_blank" rel="noopener noreferrer" aria-label="Twitter" class="gr-social-link">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M17.6 3h3.1l-6.8 7.8 8 10.2h-6.3l-4.9-6.3L5 21H1.9l7.3-8.3L1.5 3h6.5l4.4 5.7L17.6 3Zm-1.1 16.2h1.7L7 4.7H5.2l11.3 14.5Z"/>
+                    </svg>
+                </a>
+            <% } %>
+            <% if (theme.social?.linkedin) { %>
+                <a href="<%= theme.social.linkedin %>" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="gr-social-link">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M5.1 8.8h3.2V19H5.1V8.8Zm1.6-5a1.8 1.8 0 1 1 0 3.6 1.8 1.8 0 0 1 0-3.6Zm4.1 5h3.1v1.4h.1c.4-.8 1.5-1.7 3-1.7 3.2 0 3.8 2.1 3.8 4.8V19h-3.2v-5c0-1.2 0-2.8-1.7-2.8s-2 1.3-2 2.7V19h-3.2V8.8Z"/>
+                    </svg>
+                </a>
+            <% } %>
+        </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Version switcher, floating at the bottom of the screen -->
+    <nav class="gr-nav" aria-label="Versions">
+        <a class="gr-nav-item is-active" href="<%- url_for('/v2/') %>" aria-current="page">Grid</a>
+        <a class="gr-nav-item" href="<%- url_for('/') %>">Canvas</a>
+        <a class="gr-nav-item" href="<%- url_for('/portfolio/') %>">Full portfolio</a>
+    </nav>
+
+    <!-- Recent big cases first, at large size; grid.js fills both grids -->
+    <section class="gr-grid gr-grid--featured" id="gr-featured" aria-label="Featured cases"></section>
+
+    <!-- Everything else as a masonry grid: newest at the top, no labels -->
+    <main class="gr-grid" id="gr-grid" aria-label="Work"></main>
+
+    <!-- Full-screen detail preview -->
+    <div class="cv-modal" id="cv-modal" role="dialog" aria-modal="true" aria-labelledby="cv-modal-title" hidden>
+        <div class="cv-modal-backdrop" data-close></div>
+        <button class="cv-modal-close" type="button" aria-label="Close preview" data-close>
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+        <!-- Studies use this floating Back pill instead of the round close button; it stays put while the case scrolls -->
+        <button class="cv-study-back cv-modal-back" type="button" data-close>
+            <span aria-hidden="true">&larr;</span> Back
+        </button>
+        <figure class="cv-modal-fig" id="cv-modal-fig">
+            <!-- One shot for most pieces; projects append their related shots below and the view scrolls down -->
+            <div class="cv-modal-strip" id="cv-modal-strip">
+                <div class="cv-modal-media" id="cv-modal-media">
+                    <img class="cv-modal-img" id="cv-modal-img" alt="">
+                </div>
+            </div>
+            <figcaption class="cv-modal-info">
+                <p class="cv-modal-line">
+                    <strong class="cv-modal-title" id="cv-modal-title"></strong>
+                    <span class="cv-modal-meta" id="cv-modal-meta"></span>
+                </p>
+                <a class="cv-btn cv-source" id="cv-modal-link" href="#">
+                    <span class="cv-source-icon" id="cv-modal-link-icon" aria-hidden="true"></span>
+                    <span id="cv-modal-link-label"></span>
+                    <svg class="cv-source-arrow" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+                </a>
+            </figcaption>
+        </figure>
+    </div>
+
+    <noscript>
+        <ul class="cv-fallback">
+            <% items.forEach(function (it) { %>
+                <li><a href="<%= it.href %>"><img src="<%= it.src %>" width="<%= it.w %>" height="<%= it.h %>" alt="<%= it.title %>" loading="lazy"></a></li>
+            <% }) %>
+        </ul>
+    </noscript>
+
+    <script id="cv-data" type="application/json"><%- JSON.stringify(items).replace(/</g, '\\u003c') %></script>
+    <%- js('js/grid') %>
+</body>
+
+</html>

@@ -972,6 +972,10 @@ src="<%- previewSrcs[0] || '' %>"
 <div class="floating-controls floating-controls--top-left">
     <nav class="content-tabs">
         <div class="tab-indicator"></div>
+        <%# Way back to the canvas at the site root. Not a .tab-button, so the tab logic ignores it. %>
+        <a class="tab-link" href="<%- url_for('/') %>" aria-label="Back to canvas">
+            <span aria-hidden="true">&larr;</span> Canvas
+        </a>
         <button class="tab-button active" data-tab="home">Home</button>
         <button class="tab-button" data-tab="about">About</button>
         <button class="tab-button" data-tab="playground">Playground</button>

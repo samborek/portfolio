@@ -1,0 +1,1367 @@
+/* Looped work canvas (/canvas/) — standalone page, shares fonts and theme key with the main site. */
+
+@font-face {
+  font-family: 'CalSansUI';
+  src: url('/font/CalSans/CalSansUI-SemiBold.woff2') format('woff2');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* Matches the main site's light theme (--color-bg / --color-bg-secondary). */
+  --cv-bg: #F4F3EE;
+  --cv-fg: #000000;
+  --cv-muted: #666666;
+  --cv-line: rgba(0, 0, 0, 0.08);
+  --cv-tile: #e9e7e1;
+  --cv-card: #ffffff;
+  --cv-gap: 1rem;
+  --cv-radius: 1rem;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  overscroll-behavior: none;
+  background: var(--cv-bg);
+  color: var(--cv-fg);
+  font-family: 'Inter', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---------- Stage ---------- */
+
+.cv-stage {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* With a preview open the grid fades out behind the overlay: the blur then has nothing to keep
+   re-processing while the preview scrolls (this was the source of flicker), and nothing is painted. */
+.cv-stage {
+  transition: opacity 0.25s ease;
+}
+
+.cv-index-open .cv-stage,
+.cv-modal-open .cv-stage {
+  opacity: 0;
+  transition: opacity 0.35s ease 0.4s;
+}
+
+.cv-stage.is-dragging {
+  cursor: grabbing;
+}
+
+.cv-world {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  will-change: transform;
+}
+
+.cv-col {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 0;
+  /* Each column is its own island: moving it never forces layout or paint work elsewhere. */
+  contain: layout style;
+}
+
+/* Tiles are placed individually by canvas.js, so each is a small layer of its own and only the
+   ones near the screen exist for the GPU. (One tall layer per column was too heavy for phones.) */
+.cv-col > * {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: 0 0;
+  will-change: transform;
+}
+
+.cv-col > .cv-card {
+  width: 100%;
+}
+
+.cv-tile {
+  display: block;
+  flex: none;
+  overflow: hidden;
+  border-radius: var(--cv-radius);
+  background: var(--cv-tile);
+  color: #fff;
+  text-decoration: none;
+  -webkit-user-drag: none;
+}
+
+.cv-tile {
+  contain: layout paint style;
+}
+
+/* Touch devices have no hover: skip the zoom transition so tiles are cheaper to composite. */
+@media (hover: none) {
+  .cv-stage .cv-tile img {
+    transition: opacity 0.3s ease;
+  }
+
+  .cv-stage .cv-cap,
+  .cv-stage .cv-play {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+.cv-tile img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.5s ease, transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+  pointer-events: none;
+}
+
+.cv-tile img.is-loaded {
+  opacity: 1;
+}
+
+.cv-cap {
+  position: absolute;
+  inset: auto 0 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+  padding: 2rem 0.875rem 0.75rem;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.72), rgba(0, 0, 0, 0));
+  font-size: 0.8125rem;
+  line-height: 1.3;
+  opacity: 0;
+  transform: translateY(0.375rem);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+  pointer-events: none;
+}
+
+.cv-cap strong {
+  font-weight: 600;
+}
+
+.cv-cap span {
+  font-size: 0.6875rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  opacity: 0.75;
+}
+
+@media (hover: hover) {
+  .cv-stage:not(.is-dragging) .cv-tile:hover > img {
+    transform: scale(1.04);
+  }
+
+  /* Case tiles scroll their content on hover instead; zooming the cover underneath would make the
+     strip appear to jump as it fades in. */
+  .cv-stage:not(.is-dragging) .cv-tile.is-case:hover > img {
+    transform: none;
+  }
+
+  .cv-stage:not(.is-dragging) .cv-tile:hover .cv-cap {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ---------- Info card (a tile in the grid) ---------- */
+
+.cv-card {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 26rem;
+  padding: 2.5rem 2rem;
+  border-radius: var(--cv-radius);
+  background: transparent;
+  text-align: center;
+  cursor: default;
+}
+
+.cv-eyebrow {
+  margin: 0 0 0.75rem;
+  color: var(--cv-muted);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.cv-name {
+  margin: 0;
+  font-family: 'CalSansUI', 'Inter', system-ui, sans-serif;
+  font-size: clamp(2rem, 3.4vw, 3.25rem);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+}
+
+.cv-bio {
+  margin: 1rem auto 0;
+  max-width: 22rem;
+  color: var(--cv-muted);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+.cv-socials {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.25rem 1.25rem;
+  margin: 1.25rem 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.cv-socials a {
+  color: inherit;
+  text-decoration: none;
+  border-bottom: 1px solid var(--cv-line);
+  transition: border-color 0.2s ease;
+}
+
+.cv-socials a:hover,
+.cv-socials a:focus-visible {
+  border-color: currentColor;
+}
+
+.cv-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 1.5rem;
+}
+
+.cv-btn {
+  display: inline-flex;
+  align-items: center;
+  height: 2.5rem;
+  padding: 0 1.125rem;
+  border: 1px solid var(--cv-line);
+  border-radius: 999px;
+  color: inherit;
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.cv-btn:hover,
+.cv-btn:focus-visible {
+  border-color: var(--cv-fg);
+}
+
+.cv-btn--primary {
+  border-color: var(--cv-fg);
+  background: var(--cv-fg);
+  color: var(--cv-bg);
+}
+
+.cv-btn--primary:hover,
+.cv-btn--primary:focus-visible {
+  background: transparent;
+  color: var(--cv-fg);
+}
+
+/* ---------- Back to centre ---------- */
+
+.cv-recenter {
+  position: fixed;
+  left: 50%;
+  bottom: 1.5rem;
+  z-index: 5;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  height: 2.75rem;
+  padding: 0 1.125rem 0 0.875rem;
+  border: 1px solid var(--cv-line);
+  border-radius: 999px;
+  background: var(--cv-card);
+  box-shadow: 0 0.75rem 2rem -0.5rem rgba(0, 0, 0, 0.18);
+  color: var(--cv-fg);
+  font: 500 0.875rem/1 'Inter', system-ui, sans-serif;
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(-50%, 0.75rem);
+  transition: opacity 0.3s ease, transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s 0.3s, background 0.2s ease, color 0.2s ease;
+}
+
+.cv-recenter.is-on {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0);
+  transition: opacity 0.3s ease, transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s, background 0.2s ease, color 0.2s ease;
+}
+
+.cv-recenter:hover,
+.cv-recenter:focus-visible {
+  background: var(--cv-fg);
+  color: var(--cv-bg);
+}
+
+/* ---------- Index ---------- */
+
+.cv-index-btn {
+  position: fixed;
+  top: 1.25rem;
+  left: 1.25rem;
+  z-index: 5;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  height: 2.75rem;
+  padding: 0 1.125rem 0 0.875rem;
+  border: 1px solid var(--cv-line);
+  border-radius: 999px;
+  background: var(--cv-card);
+  box-shadow: 0 0.75rem 2rem -0.5rem rgba(0, 0, 0, 0.18);
+  color: var(--cv-fg);
+  font: 500 0.875rem/1 'Inter', system-ui, sans-serif;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.cv-index-btn:hover,
+.cv-index-btn:focus-visible {
+  background: var(--cv-fg);
+  color: var(--cv-bg);
+}
+
+/* Zoom toggle, next to the Index pill */
+.cv-zoom {
+  position: fixed;
+  top: 1.25rem;
+  left: 7.75rem;
+  z-index: 5;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 1px solid var(--cv-line);
+  border-radius: 50%;
+  background: var(--cv-card);
+  box-shadow: 0 0.75rem 2rem -0.5rem rgba(0, 0, 0, 0.18);
+  color: var(--cv-fg);
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.cv-zoom:hover,
+.cv-zoom:focus-visible {
+  background: var(--cv-fg);
+  color: var(--cv-bg);
+}
+
+/* Minus while zoomed in (click to zoom out), plus once zoomed out. */
+.cv-zoom-plus {
+  opacity: 0;
+}
+
+.cv-zoom.is-out .cv-zoom-plus {
+  opacity: 1;
+}
+
+.cv-index {
+  position: fixed;
+  inset: 0;
+  z-index: 15;
+}
+
+.cv-index[hidden] {
+  display: none;
+}
+
+.cv-index.is-open .cv-modal-backdrop {
+  opacity: 1;
+}
+
+.cv-index-scroll {
+  position: absolute;
+  inset: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  opacity: 0;
+  transform: translateY(1rem);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.cv-index.is-open .cv-index-scroll {
+  opacity: 1;
+  transform: none;
+  transition: opacity 0.45s ease 0.1s, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.1s;
+}
+
+.cv-index-inner {
+  /* A narrow reading column: the index is a list, not another grid. */
+  width: min(36rem, calc(100vw - 2.5rem));
+  margin: 0 auto;
+  padding: 1.25rem 0 6rem;
+}
+
+.cv-index-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.cv-index-kicker {
+  color: var(--cv-muted);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* About block: the canvas card's content, left-aligned at the top of the list */
+.cv-index-about {
+  margin-top: 2.5rem;
+}
+
+.cv-index-about .cv-socials,
+.cv-index-about .cv-actions {
+  justify-content: flex-start;
+}
+
+.cv-index-title {
+  margin: 0;
+  font-family: 'CalSansUI', 'Inter', system-ui, sans-serif;
+  font-size: clamp(2rem, 5vw, 2.75rem);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.01em;
+}
+
+.cv-index-bio {
+  max-width: 26rem;
+  margin: 1rem 0 0;
+  color: var(--cv-muted);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+.cv-index-label {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin: 2.5rem 0 0.5rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--cv-line);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.cv-index-label span {
+  color: var(--cv-muted);
+}
+
+/* One row per piece: thumbnail, title, details. Cases get a slightly larger thumbnail. */
+.cv-index-cases,
+.cv-index-shots {
+  display: flex;
+  flex-direction: column;
+}
+
+.cv-index-case,
+.cv-index-shot {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  min-width: 0;
+  margin: 0 -0.5rem;
+  padding: 0.5rem;
+  border: 0;
+  border-radius: 0.75rem;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.cv-index-case:hover,
+.cv-index-case:focus-visible,
+.cv-index-shot:hover,
+.cv-index-shot:focus-visible {
+  background: var(--cv-card);
+}
+
+.cv-index-case img,
+.cv-index-shot img {
+  flex: none;
+  object-fit: cover;
+  border-radius: 0.375rem;
+  background: var(--cv-tile);
+}
+
+.cv-index-case img {
+  width: 5.5rem;
+  height: 3.5rem;
+  border-radius: 0.5rem;
+}
+
+.cv-index-shot img {
+  width: 3.5rem;
+  height: 2.625rem;
+}
+
+.cv-index-case > span,
+.cv-index-shot > span {
+  min-width: 0;
+}
+
+.cv-index-name {
+  display: block;
+  overflow: hidden;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.3;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cv-index-shot .cv-index-name {
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.cv-index-meta {
+  display: block;
+  margin-top: 0.125rem;
+  color: var(--cv-muted);
+  font-size: 0.8125rem;
+}
+
+.cv-index-shot .cv-index-meta {
+  font-size: 0.75rem;
+}
+
+/* Case description: one line, so the rows stay a list */
+.cv-index-desc {
+  display: -webkit-box;
+  overflow: hidden;
+  margin-top: 0.2rem;
+  color: var(--cv-muted);
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 1;
+}
+
+.cv-index-case {
+  align-items: center;
+}
+
+.cv-index-case .cv-index-meta {
+  margin-top: 0.3rem;
+  font-size: 0.75rem;
+  opacity: 0.75;
+}
+
+/* Group cards: a fanned stack of thumbnails, the group's name and size. Click opens its list. */
+.cv-index-groups {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+.cv-index-group {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+  padding: 1rem;
+  border: 0;
+  border-radius: 1rem;
+  background: rgba(0, 0, 0, 0.03);
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.cv-index-group:hover,
+.cv-index-group:focus-visible {
+  background: rgba(0, 0, 0, 0.05);
+}
+
+/* Open: a soft white card, no outline */
+.cv-index-group[aria-expanded="true"] {
+  background: var(--cv-card);
+}
+
+.cv-index-fan {
+  position: relative;
+  align-self: center;
+  width: 70%;
+  aspect-ratio: 4 / 3;
+  margin: 0.75rem 0 1.5rem;
+}
+
+.cv-index-fan img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 0.5rem;
+  background: var(--cv-tile);
+  box-shadow: 0 0.25rem 0.75rem rgba(0, 0, 0, 0.12);
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cv-index-fan img:nth-child(1) { transform: rotate(-9deg) translate(-14%, 2%); }
+.cv-index-fan img:nth-child(2) { transform: rotate(8deg) translate(14%, 3%); }
+.cv-index-fan img:nth-child(3) { transform: rotate(-2deg); }
+
+.cv-index-group:hover .cv-index-fan img:nth-child(1),
+.cv-index-group[aria-expanded="true"] .cv-index-fan img:nth-child(1) { transform: rotate(-15deg) translate(-24%, 3%); }
+.cv-index-group:hover .cv-index-fan img:nth-child(2),
+.cv-index-group[aria-expanded="true"] .cv-index-fan img:nth-child(2) { transform: rotate(14deg) translate(24%, 4%); }
+.cv-index-group:hover .cv-index-fan img:nth-child(3),
+.cv-index-group[aria-expanded="true"] .cv-index-fan img:nth-child(3) { transform: rotate(0deg) translateY(-4%); }
+
+.cv-index-group-name {
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.cv-index-group-n {
+  margin-top: 0.125rem;
+  color: var(--cv-muted);
+  font-size: 0.75rem;
+}
+
+/* An open group: its pieces as a grid of thumbnails, title under each */
+.cv-index-panel {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem 0.75rem;
+  margin-top: 1.25rem;
+}
+
+.cv-index-tile {
+  display: block;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.cv-index-thumb {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  border-radius: 0.75rem;
+  background: var(--cv-tile);
+}
+
+.cv-index-thumb > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+@media (hover: hover) {
+  .cv-index-tile:hover .cv-index-thumb > img {
+    transform: scale(1.03);
+  }
+}
+
+.cv-index-thumb .cv-peek-track img {
+  flex: none;
+  width: 100%;
+  object-fit: cover;
+}
+
+.cv-index-tile .cv-index-name {
+  margin-top: 0.5rem;
+  font-size: 0.8125rem;
+  font-weight: 500;
+}
+
+@media (max-width: 30rem) {
+  .cv-index-panel {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.cv-index-panel[hidden] {
+  display: none;
+}
+
+@media (max-width: 40rem) {
+  .cv-index-groups {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 30rem) {
+  .cv-index-groups {
+    grid-template-columns: 1fr;
+  }
+
+  .cv-index-group {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: 1.25rem;
+  }
+
+  .cv-index-fan {
+    align-self: auto;
+    width: 5.5rem;
+    margin: 0.5rem 1rem 0.5rem 0.75rem;
+  }
+
+  .cv-index-group-n {
+    flex-basis: 100%;
+    margin: -1.75rem 0 0 8.5rem;
+  }
+}
+
+/* ---------- Loupe ---------- */
+
+.cv-loupe {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 30;
+  border: 3px solid #fff;
+  border-radius: 50%;
+  background-color: var(--cv-tile);
+  background-repeat: no-repeat;
+  box-shadow: 0 1rem 2.5rem rgba(0, 0, 0, 0.3), 0 0 0 1px rgba(0, 0, 0, 0.08);
+  opacity: 0;
+  scale: 0.6;
+  pointer-events: none;
+  transition: opacity 0.18s ease, scale 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.cv-loupe.is-on {
+  opacity: 1;
+  scale: 1;
+}
+
+/* Holding an image must not select it, drag it or open the system image menu. */
+.cv-modal-media,
+.cv-modal-shot {
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.cv-modal-media img,
+.cv-modal-shot img {
+  -webkit-user-drag: none;
+  pointer-events: none;
+}
+
+.cv-modal.is-zooming .cv-modal-fig {
+  cursor: none;
+}
+
+/* ---------- Detail preview ---------- */
+
+.cv-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+}
+
+.cv-modal[hidden] {
+  display: none;
+}
+
+.cv-modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(244, 243, 238, 0.9);
+  -webkit-backdrop-filter: blur(4rem) saturate(1.1);
+  backdrop-filter: blur(4rem) saturate(1.1);
+  opacity: 0;
+  transition: opacity 0.45s ease;
+  /* Own compositor layer, so scrolling the preview above never re-rasterizes it. */
+  transform: translateZ(0);
+}
+
+.cv-modal.is-open .cv-modal-backdrop {
+  opacity: 1;
+}
+
+/* The whole preview is one vertical scroller: a single shot sits centred, a project's shots stack below. */
+.cv-modal-fig {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 0;
+  padding: 4.5rem 0 8.5rem;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  cursor: zoom-out;
+}
+
+.cv-modal-fig::-webkit-scrollbar {
+  display: none;
+}
+
+.cv-modal-strip {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+  /* Auto margins centre a single shot and collapse once the stack is taller than the screen. */
+  margin: auto 0;
+}
+
+.cv-modal-media {
+  position: relative;
+  flex: none;
+  overflow: hidden;
+  border-radius: 1.25rem;
+  background: var(--cv-tile);
+  transform-origin: 0 0;
+  will-change: transform;
+}
+
+.cv-modal-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.cv-modal-shot {
+  flex: none;
+  overflow: hidden;
+  border-radius: 1.25rem;
+  background: var(--cv-tile);
+  opacity: 0;
+  transform: translateY(4rem);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+/* Study header — same structure as the old case-study page: Back + scope row, centred title,
+   intro, description and a credits line, then the shots at full width. */
+.cv-modal-text {
+  box-sizing: border-box;
+  padding: 0 0 3.5rem;
+  opacity: 0;
+  transform: translateY(-1.5rem);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  text-align: center;
+  cursor: default;
+}
+
+.cv-modal.is-open .cv-modal-text {
+  opacity: 1;
+  transform: none;
+  transition: opacity 0.6s ease 0.2s, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.2s;
+}
+
+.cv-modal.is-study .cv-modal-fig {
+  padding-top: 1.25rem;
+}
+
+.cv-modal.is-study .cv-modal-strip {
+  gap: 3rem;
+}
+
+.cv-modal.is-study .cv-modal-media,
+.cv-modal.is-study .cv-modal-shot {
+  border-radius: 1.5rem;
+}
+
+/* The Back button replaces the round close button on studies. */
+.cv-modal.is-study .cv-modal-close {
+  display: none;
+}
+
+/* Title-only header (Behance cases): tighter gap before the shots */
+.cv-modal-text.is-bare {
+  padding-bottom: 2.5rem;
+}
+
+/* Floating Back: fixed to the corner of the preview, above the scrolling case */
+.cv-modal-back {
+  position: absolute;
+  top: 1.25rem;
+  left: 1.25rem;
+  z-index: 2;
+  display: none;
+  box-shadow: 0 0.75rem 2rem -0.5rem rgba(0, 0, 0, 0.2);
+  opacity: 0;
+  transform: translateY(-0.5rem);
+  transition: opacity 0.3s ease, transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), background 0.2s ease, color 0.2s ease;
+}
+
+.cv-modal.is-study .cv-modal-back {
+  display: inline-flex;
+}
+
+.cv-modal.is-open .cv-modal-back {
+  opacity: 1;
+  transform: none;
+}
+
+.cv-study-top {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 1.5rem;
+  min-height: 2.75rem;
+}
+
+.cv-study-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  height: 2.75rem;
+  padding: 0 1.125rem 0 1rem;
+  border: 1px solid var(--cv-line);
+  border-radius: 999px;
+  background: var(--cv-card);
+  color: var(--cv-fg);
+  font: 500 0.875rem/1 'Inter', system-ui, sans-serif;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.cv-study-back:hover,
+.cv-study-back:focus-visible {
+  background: var(--cv-fg);
+  color: var(--cv-bg);
+}
+
+.cv-study-scope {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.25rem 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--cv-muted);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+}
+
+.cv-study-title {
+  margin: 4.5rem 0 0;
+  font-family: 'CalSansUI', 'Inter', system-ui, sans-serif;
+  font-size: clamp(3rem, 6vw, 5rem);
+  font-weight: 600;
+  line-height: 0.95;
+  letter-spacing: -0.01em;
+}
+
+.cv-study-intro {
+  margin: 1rem 0 0;
+  font-size: 0.875rem;
+  line-height: 1.6;
+  letter-spacing: 0.05em;
+  text-transform: capitalize;
+}
+
+.cv-study-body {
+  max-width: 56rem;
+  margin: 3rem auto 0;
+}
+
+.cv-study-body p {
+  margin: 0 0 1.25rem;
+  color: var(--cv-muted);
+  font-size: 1.125rem;
+  line-height: 1.6;
+}
+
+.cv-study-credits {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-top: 2.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--cv-line);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.cv-study-credits-label,
+.cv-study-credit-role {
+  color: var(--cv-muted);
+}
+
+.cv-study-credits a {
+  color: inherit;
+  text-decoration: none;
+  border-bottom: 1px solid var(--cv-line);
+  transition: border-color 0.2s ease;
+}
+
+.cv-study-credits a:hover,
+.cv-study-credits a:focus-visible {
+  border-color: currentColor;
+}
+
+.cv-study-credits-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.25rem 1.5rem;
+}
+
+@media (max-width: 48rem) {
+  .cv-study-scope {
+    display: none;
+  }
+
+  .cv-study-title {
+    margin-top: 2.5rem;
+  }
+
+  .cv-study-body p {
+    font-size: 1rem;
+  }
+}
+
+.cv-modal-shot video,
+.cv-modal-shot img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.cv-modal.is-open .cv-modal-shot {
+  opacity: 1;
+  transform: none;
+  transition: opacity 0.6s ease calc(0.25s + var(--i) * 0.06s), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1) calc(0.25s + var(--i) * 0.06s);
+}
+
+/* Source button: icon · label · arrow */
+.cv-source {
+  gap: 0.5rem;
+  height: 2.5rem;
+  padding: 0 0.875rem 0 0.625rem;
+  background: var(--cv-bg);
+  border-color: transparent;
+}
+
+.cv-source:hover,
+.cv-source:focus-visible {
+  background: var(--cv-fg);
+  color: var(--cv-bg);
+}
+
+.cv-source-icon {
+  display: grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.cv-source-icon:empty {
+  display: none;
+}
+
+.cv-source-arrow {
+  opacity: 0.55;
+  transition: transform 0.25s ease, opacity 0.25s ease;
+}
+
+.cv-source:hover .cv-source-arrow {
+  opacity: 1;
+  transform: translate(0.125rem, -0.125rem);
+}
+
+/* ---------- Video tiles ---------- */
+
+.cv-vid {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  pointer-events: none;
+}
+
+.cv-vid.is-playing {
+  opacity: 1;
+}
+
+.cv-play {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.45);
+  -webkit-backdrop-filter: blur(0.5rem);
+  backdrop-filter: blur(0.5rem);
+  color: #fff;
+  transition: opacity 0.25s ease;
+  pointer-events: none;
+}
+
+/* Case peek: the case's shots scrolling inside its tile while hovered */
+.cv-peek {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+  pointer-events: none;
+}
+
+.cv-peek.is-on {
+  opacity: 1;
+}
+
+.cv-peek-track {
+  display: flex;
+  flex-direction: column;
+  will-change: transform;
+}
+
+/* (more specific than `.cv-tile img`, which fades and sizes the cover image) */
+.cv-tile .cv-peek-track img {
+  flex: none;
+  width: 100%;
+  opacity: 1;
+  object-fit: cover;
+  transition: none;
+  transform: none;
+}
+
+.cv-case {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  height: 1.75rem;
+  padding: 0 0.625rem 0 0.5rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.92);
+  color: #000;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  line-height: 1;
+  pointer-events: none;
+}
+
+.cv-tile.is-playing .cv-play {
+  opacity: 0;
+}
+
+/* Caption bar: one line — title, details, link — floating at the bottom while the shots scroll. */
+.cv-modal-info {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  width: max-content;
+  max-width: calc(100vw - 2rem);
+  min-height: 3.25rem;
+  margin: 0 auto;
+  padding: 0.375rem 0.375rem 0.375rem 1.375rem;
+  border: 1px solid var(--cv-line);
+  border-radius: 999px;
+  background: var(--cv-card);
+  box-shadow: 0 1rem 2.5rem -0.75rem rgba(0, 0, 0, 0.22);
+  opacity: 0;
+  transform: translateY(0.75rem);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+  cursor: default;
+}
+
+/* No link button: balance the right-hand padding. */
+.cv-modal-info.is-plain {
+  padding-right: 1.375rem;
+}
+
+.cv-source[hidden] {
+  display: none;
+}
+
+.cv-modal.is-open .cv-modal-info {
+  opacity: 1;
+  transform: none;
+  transition: opacity 0.5s ease 0.22s, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.22s;
+}
+
+.cv-modal-line {
+  display: flex;
+  align-items: baseline;
+  gap: 0.625rem;
+  min-width: 0;
+  margin: 0;
+  font-size: 0.9375rem;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.cv-modal-title {
+  font-weight: 600;
+}
+
+.cv-modal-meta {
+  overflow: hidden;
+  color: var(--cv-muted);
+  text-overflow: ellipsis;
+}
+
+.cv-modal-meta:empty {
+  display: none;
+}
+
+.cv-modal-info .cv-btn {
+  flex: none;
+}
+
+.cv-modal-close {
+  position: absolute;
+  top: 1.25rem;
+  right: 1.25rem;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 1px solid var(--cv-line);
+  border-radius: 50%;
+  background: var(--cv-card);
+  color: var(--cv-fg);
+  cursor: pointer;
+  opacity: 0;
+  transform: scale(0.8);
+  transition: opacity 0.3s ease, transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cv-modal.is-open .cv-modal-close {
+  opacity: 1;
+  transform: none;
+}
+
+.cv-modal-close:hover,
+.cv-modal-close:focus-visible {
+  background: var(--cv-fg);
+  color: var(--cv-bg);
+}
+
+@media (max-width: 40rem) {
+  .cv-modal-info {
+    bottom: 0.75rem;
+  }
+
+  .cv-source #cv-modal-link-label {
+    display: none;
+  }
+}
+
+@media (max-width: 40rem) {
+  :root {
+    --cv-gap: 0.5rem;
+    --cv-radius: 0.5rem;
+  }
+
+  .cv-card {
+    min-height: 0;
+    padding: 1.75rem 1rem;
+  }
+
+  .cv-name {
+    font-size: 1.75rem;
+  }
+
+  .cv-bio {
+    font-size: 0.875rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cv-tile img,
+  .cv-cap {
+    transition: none;
+  }
+}
+
+.cv-fallback {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr));
+  gap: var(--cv-gap);
+  height: 80vh;
+  margin: 0;
+  padding: var(--cv-gap);
+  overflow: auto;
+  list-style: none;
+}
+
+.cv-fallback img {
+  width: 100%;
+  height: auto;
+  border-radius: var(--cv-radius);
+}
+
+.cv-fallback-intro {
+  padding: 2rem var(--cv-gap) 0;
+}

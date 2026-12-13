@@ -10,7 +10,8 @@ hero_image: /images/work/hydra_1_1.jpg
 mobile_first_slide: /images/work/hydra_1_1.jpg
 preview_extra:
   - /images/work/hydra_1_1.jpg
-shader_effect: soft-ripple
+# Effect removed: only the first project (Hydration) keeps one. Restore with: shader_effect: soft-ripple
+# shader_effect: soft-ripple
 shader_settings:
   # Overall image displacement strength. Higher = more watery/smeared image movement.
   distortion: 3.6

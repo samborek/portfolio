@@ -65,7 +65,7 @@
                                                         <%= credit.role %>
                                                     </span>
                                                     <span class="credit-name">
-                                                        <%= credit.name %>
+                                                        <% if (credit.url) { %><a href="<%= credit.url %>" target="_blank" rel="noopener noreferrer"><%= credit.name %></a><% } else { %><%= credit.name %><% } %>
                                                     </span>
                                                 </div>
                                                 <% }); %>

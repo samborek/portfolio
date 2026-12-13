@@ -10,7 +10,8 @@ hero_image: /images/work/basilisk_1.jpg
 mobile_first_slide: /images/work/basilisk_1.jpg
 preview_extra:
   - /images/work/basilisk_1.jpg
-shader_effect: pixel-falloff
+# Effect removed: only the first project (Hydration) keeps one. Restore with: shader_effect: pixel-falloff
+# shader_effect: pixel-falloff
 shader_settings:
   # Pixel block size around the cursor. Higher = larger pixels.
   pixel_size: 6

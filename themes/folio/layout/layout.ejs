@@ -15,9 +15,9 @@
         const metaKeywords = page.keywords || config.keywords;
         const metaImagePath = page.og_image || page.cover || page.hero_image || '/images/work/hydration_1.jpg';
         const metaImage = /^https?:\/\//.test(metaImagePath) ? metaImagePath : siteUrl + url_for(metaImagePath);
-        const canonicalPath = page.path === 'index.html' ? '/' : url_for(page.path || '');
+        const canonicalPath = url_for(page.path || '').replace(/index\.html$/, '');
         const canonicalUrl = siteUrl + canonicalPath;
-        const isHomePage = page.path === 'index.html';
+        const isHomePage = page.layout === 'index';
         const jsonLdGraph = [
             {
                 '@type': 'Person',
@@ -224,7 +224,7 @@
         <%- body %>
     </main>
 
-    <% if (!is_home()) { %>
+    <% if (page.layout !== 'index') { %>
         <footer class="site-footer">
             <div class="footer-content">
                 <div class="footer-cta">

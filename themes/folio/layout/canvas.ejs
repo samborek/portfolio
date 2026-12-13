@@ -1,0 +1,203 @@
+---
+layout: false
+---
+<!DOCTYPE html>
+<html lang="<%= config.language %>">
+<%
+    // Project covers open as the full study: pull headline, description and details from the
+    // matching page in source/work/ so the copy lives in one place.
+    const studies = {};
+    site.pages.forEach(function (p) {
+        if (p.layout !== 'project' || !p.title) return;
+        studies[p.title] = {
+            headline: p.intro || '',
+            text: String(p._content || '').split(/\n\s*\n/).map(function (t) { return t.trim(); }).filter(Boolean),
+            summary: p.solution || '',
+            role: p.role || '',
+            when: String(p.when || p.year || ''),
+            client: p.client || '',
+            scope: Array.isArray(p.scope) ? p.scope : [],
+            credits: Array.isArray(p.credits) ? p.credits.map(function (c) { return { role: c.role || '', name: c.name || '', url: c.url || '' }; }) : [],
+            website: p.website || ''
+        };
+    });
+    const items = (site.data.canvas || []).map(function (it) {
+        return it.shots && studies[it.title] ? Object.assign({}, it, { study: studies[it.title] }) : it;
+    });
+    const social = theme.social || {};
+    const email = theme.email || theme.connect?.email || 'contact@msambora.com';
+    const siteUrl = (config.url || '').replace(/\/$/, '');
+    const socials = [
+        ['Dribbble', social.dribbble],
+        ['Behance', social.behance],
+        ['X', social.twitter],
+        ['LinkedIn', social.linkedin]
+    ].filter(s => s[1]);
+%>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= config.title %></title>
+    <meta name="description" content="<%= page.meta_description || config.description %>">
+    <meta name="keywords" content="<%= page.keywords || config.keywords %>">
+    <meta name="author" content="<%= config.author %>">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <script type="application/ld+json"><%- JSON.stringify({
+        '@context': 'https://schema.org',
+        '@type': 'Person',
+        '@id': siteUrl + '/#person',
+        name: 'Michal Sambora',
+        alternateName: ['SAMBO', 'SAMBOREK', 'sambø'],
+        jobTitle: 'Senior Product Designer',
+        url: siteUrl + '/',
+        email: email,
+        address: { '@type': 'PostalAddress', addressLocality: 'Krakow', addressCountry: 'PL' },
+        sameAs: [social.linkedin, social.dribbble, social.behance, social.twitter].filter(Boolean)
+    }).replace(/</g, '\\u003c') %></script>
+    <link rel="canonical" href="<%= siteUrl + url_for(page.path).replace(/index\.html$/, '') %>">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="<%= config.title %>">
+    <meta property="og:description" content="<%= page.meta_description || config.description %>">
+    <meta property="og:image" content="<%= siteUrl %>/images/work/hydration_1.jpg">
+    <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <%- css('css/canvas') %>
+    <script defer src="/_vercel/insights/script.js"></script>
+</head>
+
+<body>
+    <div class="cv-stage" id="cv-stage"></div>
+
+    <!-- The info card is laid out as one tile of the grid; canvas.js clones it into its column. -->
+    <template id="cv-card-tpl">
+        <section class="cv-card">
+            <p class="cv-eyebrow">sambo — product designer</p>
+            <h1 class="cv-name">Michal Sambora</h1>
+            <p class="cv-bio">Senior product designer in Kraków, Poland. A decade of fintech, crypto, 3D and motion work — all of it laid out around you.</p>
+            <ul class="cv-socials">
+                <% socials.forEach(function (s) { %>
+                    <li><a href="<%= s[1] %>" target="_blank" rel="noopener"><%= s[0] %></a></li>
+                <% }) %>
+            </ul>
+            <div class="cv-actions">
+                <a class="cv-btn cv-btn--primary" href="#index" data-index-open>Index</a>
+                <a class="cv-btn" href="mailto:<%= email %>"><%= email %></a>
+            </div>
+        </section>
+    </template>
+
+    <!-- Entry point to the index: always in the same corner, wherever the canvas has travelled -->
+    <button class="cv-index-btn" id="cv-index-btn" type="button" aria-haspopup="dialog" aria-controls="cv-index">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+        <span>Index</span>
+    </button>
+
+    <!-- Zoom: flips between the normal grid and the zoomed-out lens view -->
+    <button class="cv-zoom" id="cv-zoom" type="button" aria-label="Zoom out">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5M8.5 11h5"/><path class="cv-zoom-plus" d="M11 8.5v5"/></svg>
+    </button>
+
+    <!-- Index: every piece as a plain list, full cases first, newest first. Filled in by canvas.js. -->
+    <div class="cv-index" id="cv-index" role="dialog" aria-modal="true" aria-labelledby="cv-index-title" hidden>
+        <div class="cv-modal-backdrop"></div>
+        <div class="cv-index-scroll" id="cv-index-scroll">
+            <div class="cv-index-inner">
+                <header class="cv-index-head">
+                    <span class="cv-index-kicker">Index</span>
+                    <button class="cv-study-back" type="button" data-index-close>
+                        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+                        Close
+                    </button>
+                </header>
+                <!-- The same introduction as the canvas card, so the index stands on its own -->
+                <section class="cv-index-about">
+                    <p class="cv-eyebrow">sambo — product designer</p>
+                    <h2 class="cv-index-title" id="cv-index-title">Michal Sambora</h2>
+                    <p class="cv-index-bio">Senior product designer in Kraków, Poland. A decade of fintech, crypto, 3D and motion work.</p>
+                    <ul class="cv-socials">
+                        <% socials.forEach(function (s) { %>
+                            <li><a href="<%= s[1] %>" target="_blank" rel="noopener"><%= s[0] %></a></li>
+                        <% }) %>
+                    </ul>
+                    <div class="cv-actions">
+                        <a class="cv-btn cv-btn--primary" href="<%- url_for('/portfolio/') %>">Full portfolio</a>
+                        <a class="cv-btn" href="mailto:<%= email %>"><%= email %></a>
+                    </div>
+                </section>
+                <section>
+                    <h3 class="cv-index-label">Cases <span id="cv-index-cases-n"></span></h3>
+                    <div class="cv-index-cases" id="cv-index-cases"></div>
+                </section>
+                <section>
+                    <h3 class="cv-index-label">Recent shots</h3>
+                    <div class="cv-index-shots" id="cv-index-shots"></div>
+                </section>
+                <section>
+                    <h3 class="cv-index-label">More work <span id="cv-index-shots-n"></span></h3>
+                    <div class="cv-index-groups" id="cv-index-groups"></div>
+                    <div id="cv-index-panels"></div>
+                </section>
+            </div>
+        </div>
+    </div>
+
+    <button class="cv-recenter" id="cv-recenter" type="button" aria-label="Back to centre" tabindex="-1">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg>
+        <span>Back to centre</span>
+    </button>
+
+    <!-- Magnifier shown while an image in the preview is held -->
+    <div class="cv-loupe" id="cv-loupe" aria-hidden="true"></div>
+
+    <!-- Full-screen detail preview -->
+    <div class="cv-modal" id="cv-modal" role="dialog" aria-modal="true" aria-labelledby="cv-modal-title" hidden>
+        <div class="cv-modal-backdrop" data-close></div>
+        <button class="cv-modal-close" type="button" aria-label="Close preview" data-close>
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+        <!-- Studies use this floating Back pill instead of the round close button; it stays put while the case scrolls -->
+        <button class="cv-study-back cv-modal-back" type="button" data-close>
+            <span aria-hidden="true">&larr;</span> Back
+        </button>
+        <figure class="cv-modal-fig" id="cv-modal-fig">
+            <!-- One shot for most pieces; projects append their related shots below and the view scrolls down -->
+            <div class="cv-modal-strip" id="cv-modal-strip">
+                <div class="cv-modal-media" id="cv-modal-media">
+                    <img class="cv-modal-img" id="cv-modal-img" alt="">
+                </div>
+            </div>
+            <figcaption class="cv-modal-info">
+                <p class="cv-modal-line">
+                    <strong class="cv-modal-title" id="cv-modal-title"></strong>
+                    <span class="cv-modal-meta" id="cv-modal-meta"></span>
+                </p>
+                <a class="cv-btn cv-source" id="cv-modal-link" href="#">
+                    <span class="cv-source-icon" id="cv-modal-link-icon" aria-hidden="true"></span>
+                    <span id="cv-modal-link-label"></span>
+                    <svg class="cv-source-arrow" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+                </a>
+            </figcaption>
+        </figure>
+    </div>
+
+    <noscript>
+        <div class="cv-fallback-intro">
+            <h1>Michal Sambora</h1>
+            <p>Senior product designer in Kraków, Poland. <a href="<%- url_for('/portfolio/') %>">Full portfolio</a> · <a href="mailto:<%= email %>"><%= email %></a></p>
+        </div>
+        <ul class="cv-fallback">
+            <% items.forEach(function (it) { %>
+                <li><a href="<%= it.href %>"><img src="<%= it.src %>" width="<%= it.w %>" height="<%= it.h %>" alt="<%= it.title %>" loading="lazy"></a></li>
+            <% }) %>
+        </ul>
+    </noscript>
+
+    <script id="cv-data" type="application/json"><%- JSON.stringify(items).replace(/</g, '\\u003c') %></script>
+    <%- js('js/canvas') %>
+</body>
+
+</html>

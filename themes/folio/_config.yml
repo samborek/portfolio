@@ -3,6 +3,9 @@
 # Site info
 email: contact@msambora.com
 
+# Where "Back" on project and content pages leads (the classic portfolio view; the site root is the canvas)
+back_url: /portfolio/
+
 # Hero section
 hero_title: "Building refined digital products in the age of AI"
 

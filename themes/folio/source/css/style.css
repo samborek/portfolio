@@ -297,6 +297,17 @@
   content: ":";
 }
 
+.credit-name a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--color-border);
+  text-underline-offset: 0.2em;
+}
+
+.credit-name a:hover {
+  text-decoration-color: currentColor;
+}
+
 .credit-name {
   color: var(--color-text);
   font-weight: 500;
@@ -2423,6 +2434,39 @@ body.index-page {
 }
 
 .tab-button:hover {
+  color: var(--color-text);
+}
+
+/* Link back to the canvas, sitting in the tab pill ahead of the tabs */
+.tab-link {
+  height: calc(var(--floating-control-height) - 0.5rem);
+  padding: 0 0.9rem 0 0.85rem;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  border-radius: var(--radius-full);
+  color: var(--glass-pill-label);
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 0.3s ease;
+  z-index: 1;
+  position: relative;
+}
+
+.tab-link::after {
+  content: '';
+  position: absolute;
+  top: 25%;
+  right: -0.125rem;
+  bottom: 25%;
+  width: 1px;
+  background: var(--glass-pill-border);
+}
+
+.tab-link:hover,
+.tab-link:focus-visible {
   color: var(--color-text);
 }
 

@@ -1,0 +1,2888 @@
+[
+ {
+  "src": "/images/canvas/d-27435658.webp",
+  "w": 1100,
+  "h": 825,
+  "title": "ChainSentry hero exploration",
+  "href": "https://dribbble.com/shots/27435658-ChainSentry-hero-exploration",
+  "source": "Dribbble",
+  "meta": "",
+  "p": 1,
+  "full": "/images/canvas/full/d-27435658.webp",
+  "fw": 1600,
+  "ui": 1,
+  "y": 2026.0,
+  "sm": "/images/canvas/s/d-27435658.webp"
+ },
+ {
+  "src": "/images/canvas/d-27422126.webp",
+  "w": 1100,
+  "h": 825,
+  "title": "Hydration UI mobile shots",
+  "href": "https://dribbble.com/shots/27422126-Hydration-UI-mobile-shots",
+  "source": "Dribbble",
+  "meta": "",
+  "p": 1,
+  "full": "/images/canvas/full/d-27422126.webp",
+  "fw": 1600,
+  "ui": 1,
+  "y": 2026.0,
+  "sm": "/images/canvas/s/d-27422126.webp"
+ },
+ {
+  "src": "/images/canvas/w-hydration-1.webp",
+  "w": 1100,
+  "h": 619,
+  "title": "Hydration",
+  "href": "/work/hydration.html",
+  "source": "Case study",
+  "meta": "DeFi",
+  "p": 1,
+  "shots": [
+   {
+    "src": "/images/canvas/w-hydration-1.webp",
+    "w": 1100,
+    "h": 619,
+    "full": "/images/work/hydration_1.jpg",
+    "fw": 3103
+   },
+   {
+    "src": "/images/canvas/w-hydration-2.webp",
+    "w": 1100,
+    "h": 619,
+    "full": "/images/work/hydration_2.jpg",
+    "fw": 2600
+   },
+   {
+    "src": "/images/canvas/w-hydration-3.webp",
+    "w": 1100,
+    "h": 619,
+    "full": "/images/work/hydration_3.jpg",
+    "fw": 2600
+   },
+   {
+    "src": "/images/canvas/w-hydration-4.webp",
+    "w": 1100,
+    "h": 619,
+    "full": "/images/work/hydration_4.jpg",
+    "fw": 2600
+   },
+   {
+    "src": "/images/canvas/w-hydration-5.webp",
+    "w": 1100,
+    "h": 619,
+    "full": "/images/work/hydration_5.jpg",
+    "fw": 2600
+   },
+   {
+    "src": "/images/canvas/w-hydration-6.webp",
+    "w": 1100,
+    "h": 619,
+    "full": "/images/work/hydration_6.jpg",
+    "fw": 2600
+   },
+   {
+    "src": "/images/canvas/d-27422126.webp",
+    "w": 1100,
+    "h": 825,
+    "full": "/images/canvas/full/d-27422126.webp",
+    "fw": 1600
+   }
+  ],
+  "full": "/images/work/hydration_1.jpg",
+  "fw": 3103,
+  "ui": 1,
+  "y": 2024.5,
+  "sm": "/images/canvas/s/w-hydration-1.webp",
+  "short": "New UI and a stronger design system across a DeFi platform."
+ },
+ {
+  "src": "/images/canvas/w-hydra-1.webp",
+  "w": 1100,
+  "h": 619,
+  "title": "HydraDX",
+  "href": "/work/hydradx.html",
+  "source": "Case study",
+  "meta": "Blockchain",
+  "p": 1,
+  "shots": [
+   {
+    "src": "/images/canvas/w-hydra-1.webp",
+    "w": 1100,
+    "h": 619,
+    "full": "/images/work/hydra_1.jpg",
+    "fw": 2600
+   },
+   {
+    "src": "/images/canvas/w-hydra-2.webp",
+    "w": 1100,
+    "h": 619,
+    "full": "/images/work/hydra_2.jpg",
+    "fw": 2600
+   },
+   {
+    "src": "/images/canvas/w-hydra-3.webp",
+    "w": 1100,
+    "h": 619,
+    "full": "/images/work/hydra_3.jpg",
+    "fw": 2600
+   },
+   {
+    "src": "/images/canvas/w-hydra-4.webp",
+    "w": 1100,
+    "h": 619,
+    "full": "/images/work/hydra_4.jpg",
+    "fw": 2600
+   },
+   {
+    "src": "/images/canvas/w-hydra-5.webp",
+    "w": 1100,
+    "h": 619,
+    "full": "/images/work/hydra_5.jpg",
+    "fw": 2600
+   },
+   {
+    "src": "/images/canvas/w-hydra-6.webp",
+    "w": 1100,
+    "h": 619,
+    "full": "/images/work/hydra_6.jpg",
+    "fw": 2600
+   },
+   {
+    "src": "/images/canvas/w-hydra-7.webp",
+    "w": 1100,
+    "h": 619,
+    "full": "/images/work/hydra_7.jpg",
+    "fw": 2600
+   },
+   {
+    "src": "/images/canvas/w-hydra-8.webp",
+    "w": 1100,
+    "h": 619,
+    "full": "/images/work/hydra_8.jpg",
+    "fw": 2600
+   }
+  ],
+  "full": "/images/work/hydra_1.jpg",
+  "fw": 2600,
+  "ui": 1,
+  "y": 2023,
+  "sm": "/images/canvas/s/w-hydra-1.webp",
+  "short": "Product UI and design system for a growing DeFi protocol."
+ },
+ {
+  "src": "/images/canvas/w-basilisk-1.webp",
+  "w": 1100,
+  "h": 619,
+  "title": "Basilisk",
+  "href": "/work/basilisk.html",
+  "source": "Case study",
+  "meta": "Blockchain",
+  "p": 1,
+  "shots": [
+   {
+    "src": "/images/canvas/w-basilisk-1.webp",
+    "w": 1100,
+    "h": 619,
+    "full": "/images/work/basilisk_1.jpg",
+    "fw": 2600
+   },
+   {
+    "src": "/images/canvas/w-basilisk-2.webp",
+    "w": 1100,
+    "h": 619,
+    "full": "/images/work/basilisk_2.jpg",
+    "fw": 2600
+   },
+   {
+    "src": "/images/canvas/w-basilisk-3.webp",
+    "w": 1100,
+    "h": 619,
+    "full": "/images/work/basilisk_3.jpg",
+    "fw": 2600
+   },
+   {
+    "src": "/images/canvas/w-basilisk-4.webp",
+    "w": 1100,
+    "h": 619,
+    "full": "/images/work/basilisk_4.jpg",
+    "fw": 2600
+   },
+   {
+    "src": "/images/canvas/w-basilisk-5.webp",
+    "w": 1100,
+    "h": 619,
+    "full": "/images/work/basilisk_5.jpg",
+    "fw": 2600
+   },
+   {
+    "src": "/images/canvas/w-basilisk-6.webp",
+    "w": 1100,
+    "h": 619,
+    "full": "/images/work/basilisk_6.jpg",
+    "fw": 2600
+   }
+  ],
+  "full": "/images/work/basilisk_1.jpg",
+  "fw": 2600,
+  "ui": 1,
+  "y": 2022.4,
+  "sm": "/images/canvas/s/w-basilisk-1.webp",
+  "short": "Trading, wallet and farming flows made easier to scan."
+ },
+ {
+  "src": "/images/canvas/d-17787996.webp",
+  "w": 1100,
+  "h": 825,
+  "title": "Raincards Landing Page",
+  "href": "https://dribbble.com/shots/17787996-Raincards-Landing-Page",
+  "source": "Dribbble",
+  "meta": "",
+  "p": 1,
+  "full": "/images/canvas/full/d-17787996.webp",
+  "fw": 1600,
+  "ui": 1,
+  "y": 2022.2,
+  "sm": "/images/canvas/s/d-17787996.webp"
+ },
+ {
+  "src": "/images/canvas/w-plaant-1.webp",
+  "w": 1100,
+  "h": 619,
+  "title": "Plaant",
+  "href": "/work/plaant.html",
+  "source": "Case study",
+  "meta": "Lifestyle",
+  "p": 1,
+  "shots": [
+   {
+    "src": "/images/canvas/w-plaant-1.webp",
+    "w": 1100,
+    "h": 619,
+    "full": "/images/work/plaant_1.jpg",
+    "fw": 2600
+   },
+   {
+    "src": "/images/canvas/w-plaant-2.webp",
+    "w": 1100,
+    "h": 619,
+    "full": "/images/work/plaant_2.jpg",
+    "fw": 2600
+   },
+   {
+    "src": "/images/canvas/w-plaant-3.webp",
+    "w": 1100,
+    "h": 619,
+    "full": "/images/work/plaant_3.jpg",
+    "fw": 2600
+   }
+  ],
+  "full": "/images/work/plaant_1.jpg",
+  "fw": 2600,
+  "ui": 1,
+  "y": 2022,
+  "sm": "/images/canvas/s/w-plaant-1.webp",
+  "short": "A calmer, clearer app for home hydroponics."
+ },
+ {
+  "src": "/images/canvas/d-15762676.webp",
+  "w": 1100,
+  "h": 825,
+  "title": "VUI Investment Wallet",
+  "href": "https://dribbble.com/shots/15762676-VUI-Investment-Wallet",
+  "source": "Dribbble",
+  "meta": "",
+  "p": 1,
+  "full": "/images/canvas/full/d-15762676.webp",
+  "fw": 1600,
+  "ui": 1,
+  "y": 2021.4,
+  "sm": "/images/canvas/s/d-15762676.webp"
+ },
+ {
+  "src": "/images/canvas/d-14211029.webp",
+  "w": 1100,
+  "h": 825,
+  "title": "4Solar Landing Page",
+  "href": "https://dribbble.com/shots/14211029-4Solar-Landing-Page",
+  "source": "Dribbble",
+  "meta": "",
+  "video": "/images/canvas/video/d-14211029.mp4",
+  "p": 1,
+  "videoHd": "/images/canvas/video/d-14211029-hd.mp4",
+  "full": "/images/canvas/full/d-14211029.webp",
+  "fw": 1600,
+  "ui": 1,
+  "y": 2020.8,
+  "sm": "/images/canvas/s/d-14211029.webp"
+ },
+ {
+  "src": "/images/canvas/d-13923537.webp",
+  "w": 1100,
+  "h": 825,
+  "title": "Credit Card Landing Page",
+  "href": "https://dribbble.com/shots/13923537-Credit-Card-Landing-Page",
+  "source": "Dribbble",
+  "meta": "",
+  "p": 1,
+  "full": "/images/canvas/full/d-13923537.webp",
+  "fw": 1600,
+  "ui": 1,
+  "y": 2020.7,
+  "sm": "/images/canvas/s/d-13923537.webp"
+ },
+ {
+  "src": "/images/canvas/d-10854070.webp",
+  "w": 1100,
+  "h": 825,
+  "title": "Medicine App",
+  "href": "https://dribbble.com/shots/10854070-Medicine-App",
+  "source": "Dribbble",
+  "meta": "",
+  "p": 1,
+  "full": "/images/canvas/full/d-10854070.webp",
+  "fw": 1600,
+  "ui": 1,
+  "y": 2020.2,
+  "sm": "/images/canvas/s/d-10854070.webp"
+ },
+ {
+  "src": "/images/canvas/d-10804106.webp",
+  "w": 1100,
+  "h": 825,
+  "title": "ApplePay Payment Redesign",
+  "href": "https://dribbble.com/shots/10804106-ApplePay-Payment-Redesign",
+  "source": "Dribbble",
+  "meta": "",
+  "video": "/images/canvas/video/d-10804106.mp4",
+  "p": 1,
+  "videoHd": "/images/canvas/video/d-10804106-hd.mp4",
+  "full": "/images/canvas/full/d-10804106.webp",
+  "fw": 1600,
+  "ui": 1,
+  "y": 2020.2,
+  "sm": "/images/canvas/s/d-10804106.webp"
+ },
+ {
+  "src": "/images/canvas/b-88306073.webp",
+  "w": 808,
+  "h": 632,
+  "title": "E-wallet Platform",
+  "href": "https://www.behance.net/gallery/88306073/E-wallet-Platform",
+  "source": "Behance",
+  "meta": "",
+  "full": "/images/canvas/full/b-88306073.webp",
+  "fw": 1616,
+  "shots": [
+   {
+    "src": "/images/canvas/b-88306073.webp",
+    "w": 808,
+    "h": 632,
+    "full": "/images/canvas/full/b-88306073.webp",
+    "fw": 1616
+   },
+   {
+    "src": "/images/canvas/b/88306073-00.webp",
+    "w": 1280,
+    "h": 1143
+   },
+   {
+    "video": "/images/canvas/b/88306073-01.mp4",
+    "src": "/images/canvas/b/88306073-01.webp",
+    "w": 1280,
+    "h": 439
+   },
+   {
+    "src": "/images/canvas/b/88306073-02.webp",
+    "w": 1280,
+    "h": 1570
+   },
+   {
+    "video": "/images/canvas/b/88306073-03.mp4",
+    "src": "/images/canvas/b/88306073-03.webp",
+    "w": 1280,
+    "h": 512
+   },
+   {
+    "src": "/images/canvas/b/88306073-04.webp",
+    "w": 1280,
+    "h": 962
+   },
+   {
+    "src": "/images/canvas/b/88306073-05.webp",
+    "w": 1280,
+    "h": 1636
+   },
+   {
+    "video": "/images/canvas/b/88306073-06.mp4",
+    "src": "/images/canvas/b/88306073-06.webp",
+    "w": 1280,
+    "h": 549
+   },
+   {
+    "src": "/images/canvas/b/88306073-07.webp",
+    "w": 1280,
+    "h": 859
+   },
+   {
+    "src": "/images/canvas/b/88306073-08.webp",
+    "w": 1280,
+    "h": 1253
+   }
+  ],
+  "ui": 1,
+  "y": 2019.9,
+  "sm": "/images/canvas/s/b-88306073.webp",
+  "credits": [
+   {
+    "name": "Kamil Koziel",
+    "url": "https://www.behance.net/kamilkoziel"
+   }
+  ],
+  "tools": [
+   "Sketch"
+  ],
+  "desc": "An e-wallet platform for managing crypto accounts in one place, with a dashboard of balances and a security-first onboarding.",
+  "short": "Crypto accounts and balances in one dashboard."
+ },
+ {
+  "src": "/images/canvas/d-9063395.webp",
+  "w": 1100,
+  "h": 825,
+  "title": "Be Brighter Language School",
+  "href": "https://dribbble.com/shots/9063395-Be-Brighter-Language-School",
+  "source": "Dribbble",
+  "meta": "",
+  "full": "/images/canvas/full/d-9063395.webp",
+  "fw": 1600,
+  "ui": 1,
+  "y": 2019.9,
+  "sm": "/images/canvas/s/d-9063395.webp"
+ },
+ {
+  "src": "/images/canvas/d-7109120.webp",
+  "w": 1100,
+  "h": 825,
+  "title": "Crypto 3D Landing Page",
+  "href": "https://dribbble.com/shots/7109120-Crypto-3D-Landing-Page",
+  "source": "Dribbble",
+  "meta": "",
+  "video": "/images/canvas/video/d-7109120.mp4",
+  "full": "/images/canvas/full/d-7109120.webp",
+  "fw": 1600,
+  "ui": 1,
+  "y": 2019.7,
+  "sm": "/images/canvas/s/d-7109120.webp"
+ },
+ {
+  "src": "/images/canvas/d-6802276.webp",
+  "w": 1100,
+  "h": 812,
+  "title": "Exodus Wallet",
+  "href": "https://dribbble.com/shots/6802276-Exodus-Wallet",
+  "source": "Dribbble",
+  "meta": "",
+  "full": "/images/canvas/full/d-6802276.webp",
+  "fw": 1528,
+  "ui": 1,
+  "y": 2019.5,
+  "sm": "/images/canvas/s/d-6802276.webp"
+ },
+ {
+  "src": "/images/canvas/b-78992065.webp",
+  "w": 808,
+  "h": 632,
+  "title": "CakeWallet - First Open Source Monero Wallet",
+  "href": "https://www.behance.net/gallery/78992065/CakeWallet-First-Open-Source-Monero-Wallet",
+  "source": "Behance",
+  "meta": "",
+  "full": "/images/canvas/full/b-78992065.webp",
+  "fw": 1600,
+  "shots": [
+   {
+    "src": "/images/canvas/b-78992065.webp",
+    "w": 808,
+    "h": 632,
+    "full": "/images/canvas/full/b-78992065.webp",
+    "fw": 1600
+   },
+   {
+    "src": "/images/canvas/b/78992065-00.webp",
+    "w": 1280,
+    "h": 3885
+   },
+   {
+    "src": "/images/canvas/b/78992065-01.webp",
+    "w": 1280,
+    "h": 6153
+   },
+   {
+    "src": "/images/canvas/b/78992065-02.webp",
+    "w": 1280,
+    "h": 2576
+   },
+   {
+    "src": "/images/canvas/b/78992065-03.webp",
+    "w": 1280,
+    "h": 622
+   }
+  ],
+  "ui": 1,
+  "y": 2019.3,
+  "sm": "/images/canvas/s/b-78992065.webp",
+  "credits": [
+   {
+    "name": "Krzysztof Krupa",
+    "url": "https://www.behance.net/krzysztofkrupa"
+   }
+  ],
+  "desc": "Complete design created for CakeWallet, along with all the 3D illustrations.",
+  "tools": [
+   "Sketch",
+   "Cinema 4D",
+   "Octane"
+  ],
+  "name": "CakeWallet",
+  "tagline": "First Open Source Monero Wallet",
+  "short": "App design and 3D illustrations for a Monero wallet."
+ },
+ {
+  "src": "/images/canvas/d-6408630.webp",
+  "w": 1100,
+  "h": 817,
+  "title": "CakeWallet: Restore & Send",
+  "href": "https://dribbble.com/shots/6408630-CakeWallet-Restore-Send",
+  "source": "Dribbble",
+  "meta": "",
+  "full": "/images/canvas/full/d-6408630.webp",
+  "fw": 1556,
+  "ui": 1,
+  "y": 2019.3,
+  "sm": "/images/canvas/s/d-6408630.webp"
+ },
+ {
+  "src": "/images/canvas/d-6390291.webp",
+  "w": 1100,
+  "h": 825,
+  "title": "CakeWallet - Exchange",
+  "href": "https://dribbble.com/shots/6390291-CakeWallet-Exchange",
+  "source": "Dribbble",
+  "meta": "",
+  "full": "/images/canvas/full/d-6390291.webp",
+  "fw": 1600,
+  "ui": 1,
+  "y": 2019.3,
+  "sm": "/images/canvas/s/d-6390291.webp"
+ },
+ {
+  "src": "/images/canvas/d-5800673.webp",
+  "w": 1100,
+  "h": 825,
+  "title": "MotionControl App Presentation",
+  "href": "https://dribbble.com/shots/5800673-MotionControl-App-Presentation",
+  "source": "Dribbble",
+  "meta": "",
+  "video": "/images/canvas/video/d-5800673.mp4",
+  "full": "/images/canvas/full/d-5800673.webp",
+  "fw": 1600,
+  "ui": 1,
+  "y": 2019.0,
+  "sm": "/images/canvas/s/d-5800673.webp"
+ },
+ {
+  "src": "/images/canvas/b-74163569.webp",
+  "w": 808,
+  "h": 632,
+  "title": "Soopa - Order fresh produce online",
+  "href": "https://www.behance.net/gallery/74163569/Soopa-Order-fresh-produce-online",
+  "source": "Behance",
+  "meta": "",
+  "full": "/images/canvas/full/b-74163569.webp",
+  "fw": 1620,
+  "shots": [
+   {
+    "src": "/images/canvas/b-74163569.webp",
+    "w": 808,
+    "h": 632,
+    "full": "/images/canvas/full/b-74163569.webp",
+    "fw": 1620
+   },
+   {
+    "src": "/images/canvas/b/74163569-00.webp",
+    "w": 1280,
+    "h": 1742
+   },
+   {
+    "video": "/images/canvas/b/74163569-01.mp4",
+    "src": "/images/canvas/b/74163569-01.webp",
+    "w": 1280,
+    "h": 733
+   },
+   {
+    "src": "/images/canvas/b/74163569-02.webp",
+    "w": 1280,
+    "h": 478
+   },
+   {
+    "video": "/images/canvas/b/74163569-03.mp4",
+    "src": "/images/canvas/b/74163569-03.webp",
+    "w": 1280,
+    "h": 982
+   },
+   {
+    "src": "/images/canvas/b/74163569-04.webp",
+    "w": 1280,
+    "h": 1251
+   },
+   {
+    "video": "/images/canvas/b/74163569-05.mp4",
+    "src": "/images/canvas/b/74163569-05.webp",
+    "w": 1280,
+    "h": 911
+   },
+   {
+    "src": "/images/canvas/b/74163569-06.webp",
+    "w": 1280,
+    "h": 7309
+   }
+  ],
+  "ui": 1,
+  "y": 2019.0,
+  "sm": "/images/canvas/s/b-74163569.webp",
+  "credits": [
+   {
+    "name": "Kamil Koziel",
+    "url": "https://www.behance.net/kamilkoziel"
+   }
+  ],
+  "tools": [
+   "Sketch",
+   "Principle",
+   "After Effects",
+   "Illustrator"
+  ],
+  "desc": "Soopa is a mobile app for ordering fresh produce online: build a shopping list, check out and have it delivered.",
+  "name": "Soopa",
+  "tagline": "Order Fresh Produce Online",
+  "short": "Fresh produce ordering app, from list to delivery."
+ },
+ {
+  "src": "/images/canvas/d-5693154.webp",
+  "w": 1100,
+  "h": 825,
+  "title": "NoHalftime Redesign Teaser",
+  "href": "https://dribbble.com/shots/5693154-NoHalftime-Redesign-Teaser",
+  "source": "Dribbble",
+  "meta": "",
+  "video": "/images/canvas/video/d-5693154.mp4",
+  "full": "/images/canvas/full/d-5693154.webp",
+  "fw": 1600,
+  "ui": 1,
+  "y": 2019.0,
+  "sm": "/images/canvas/s/d-5693154.webp"
+ },
+ {
+  "src": "/images/canvas/d-5552990.webp",
+  "w": 1100,
+  "h": 821,
+  "title": "Alden Dashboard",
+  "href": "https://dribbble.com/shots/5552990-Alden-Dashboard",
+  "source": "Dribbble",
+  "meta": "",
+  "full": "/images/canvas/full/d-5552990.webp",
+  "fw": 1578,
+  "ui": 1,
+  "y": 2018.9,
+  "sm": "/images/canvas/s/d-5552990.webp"
+ },
+ {
+  "src": "/images/canvas/b-73752767.webp",
+  "w": 808,
+  "h": 632,
+  "title": "MotionControl - Music Companion APP",
+  "href": "https://www.behance.net/gallery/73752767/MotionControl-Music-Companion-APP",
+  "source": "Behance",
+  "meta": "",
+  "full": "/images/canvas/full/b-73752767.webp",
+  "fw": 933,
+  "shots": [
+   {
+    "src": "/images/canvas/b-73752767.webp",
+    "w": 808,
+    "h": 632,
+    "full": "/images/canvas/full/b-73752767.webp",
+    "fw": 933
+   },
+   {
+    "video": "/images/canvas/b/73752767-00.mp4",
+    "src": "/images/canvas/b/73752767-00.webp",
+    "w": 1280,
+    "h": 880
+   },
+   {
+    "src": "/images/canvas/b/73752767-01.webp",
+    "w": 1280,
+    "h": 5577
+   },
+   {
+    "src": "/images/canvas/b/73752767-02.webp",
+    "w": 1280,
+    "h": 363
+   },
+   {
+    "video": "/images/canvas/b/73752767-03.mp4",
+    "src": "/images/canvas/b/73752767-03.webp",
+    "w": 1280,
+    "h": 1108
+   },
+   {
+    "src": "/images/canvas/b/73752767-04.webp",
+    "w": 1280,
+    "h": 2227
+   },
+   {
+    "src": "/images/canvas/b/73752767-05.webp",
+    "w": 1280,
+    "h": 2332
+   }
+  ],
+  "ui": 1,
+  "y": 2018.9,
+  "sm": "/images/canvas/s/b-73752767.webp",
+  "credits": [
+   {
+    "name": "Krzysztof Krupa",
+    "url": "https://www.behance.net/krzysztofkrupa"
+   },
+   {
+    "name": "Kamil Koziel",
+    "url": "https://www.behance.net/kamilkoziel"
+   }
+  ],
+  "desc": "A companion app for Bluetooth headphones made by the 66Audio brand. It was one of the first products to support a voice-recognition trigger in headphones.",
+  "tools": [
+   "Sketch",
+   "Photoshop",
+   "After Effects"
+  ],
+  "name": "MotionControl",
+  "tagline": "Music Companion App",
+  "short": "Companion app for 66Audio's voice-controlled headphones."
+ },
+ {
+  "src": "/images/canvas/d-5336905.webp",
+  "w": 800,
+  "h": 600,
+  "title": "CryptoPanic Redesign & Interaction",
+  "href": "https://dribbble.com/shots/5336905-CryptoPanic-Redesign-Interaction",
+  "source": "Dribbble",
+  "meta": "",
+  "ui": 1,
+  "y": 2018.8,
+  "sm": "/images/canvas/s/d-5336905.webp",
+  "video": "/images/canvas/video/d-5336905.mp4",
+  "videoHd": "/images/canvas/video/d-5336905.mp4"
+ },
+ {
+  "src": "/images/canvas/d-5298947.webp",
+  "w": 1100,
+  "h": 817,
+  "title": "Alden Mobile Wallet #2",
+  "href": "https://dribbble.com/shots/5298947-Alden-Mobile-Wallet-2",
+  "source": "Dribbble",
+  "meta": "",
+  "full": "/images/canvas/full/d-5298947.webp",
+  "fw": 1556,
+  "ui": 1,
+  "y": 2018.8,
+  "sm": "/images/canvas/s/d-5298947.webp"
+ },
+ {
+  "src": "/images/canvas/d-5199033.webp",
+  "w": 1100,
+  "h": 825,
+  "title": "Alden Mobile App #1",
+  "href": "https://dribbble.com/shots/5199033-Alden-Mobile-App-1",
+  "source": "Dribbble",
+  "meta": "",
+  "full": "/images/canvas/full/d-5199033.webp",
+  "fw": 1600,
+  "ui": 1,
+  "y": 2018.7,
+  "sm": "/images/canvas/s/d-5199033.webp"
+ },
+ {
+  "src": "/images/canvas/d-5167483.webp",
+  "w": 1100,
+  "h": 825,
+  "title": "Indoor Gardening App",
+  "href": "https://dribbble.com/shots/5167483-Indoor-Gardening-App",
+  "source": "Dribbble",
+  "meta": "",
+  "full": "/images/canvas/full/d-5167483.webp",
+  "fw": 1600,
+  "ui": 1,
+  "y": 2018.7,
+  "sm": "/images/canvas/s/d-5167483.webp"
+ },
+ {
+  "src": "/images/canvas/b-68789553.webp",
+  "w": 808,
+  "h": 632,
+  "title": "ParcelX ICO - Blockchain powered parcel network",
+  "href": "https://www.behance.net/gallery/68789553/ParcelX-ICO-Blockchain-powered-parcel-network",
+  "source": "Behance",
+  "meta": "",
+  "full": "/images/canvas/full/b-68789553.webp",
+  "fw": 1600,
+  "shots": [
+   {
+    "src": "/images/canvas/b-68789553.webp",
+    "w": 808,
+    "h": 632,
+    "full": "/images/canvas/full/b-68789553.webp",
+    "fw": 1600
+   },
+   {
+    "src": "/images/canvas/b/68789553-00.webp",
+    "w": 1280,
+    "h": 1752
+   },
+   {
+    "video": "/images/canvas/b/68789553-01.mp4",
+    "src": "/images/canvas/b/68789553-01.webp",
+    "w": 1280,
+    "h": 473
+   },
+   {
+    "src": "/images/canvas/b/68789553-02.webp",
+    "w": 1280,
+    "h": 5216
+   },
+   {
+    "video": "/images/canvas/b/68789553-03.mp4",
+    "src": "/images/canvas/b/68789553-03.webp",
+    "w": 1280,
+    "h": 698
+   },
+   {
+    "video": "/images/canvas/b/68789553-04.mp4",
+    "src": "/images/canvas/b/68789553-04.webp",
+    "w": 1280,
+    "h": 507
+   },
+   {
+    "video": "/images/canvas/b/68789553-05.mp4",
+    "src": "/images/canvas/b/68789553-05.webp",
+    "w": 1280,
+    "h": 719
+   },
+   {
+    "src": "/images/canvas/b/68789553-06.webp",
+    "w": 1280,
+    "h": 1014
+   }
+  ],
+  "ui": 1,
+  "y": 2018.6,
+  "sm": "/images/canvas/s/b-68789553.webp",
+  "credits": [
+   {
+    "name": "Kamil Koziel",
+    "url": "https://www.behance.net/kamilkoziel"
+   },
+   {
+    "name": "Bernadetta Pastuszka",
+    "url": "https://www.behance.net/bernadettapastuszka"
+   }
+  ],
+  "desc": "ParcelX is a cross-border logistics network based on blockchain. In addition to the site, we had the opportunity to work on the logo redesign.",
+  "tools": [
+   "Sketch",
+   "After Effects",
+   "Affinity Designer",
+   "Illustrator"
+  ],
+  "name": "ParcelX",
+  "tagline": "Blockchain Powered Parcel Network",
+  "short": "Site and logo for a blockchain logistics network."
+ },
+ {
+  "src": "/images/canvas/b-68093059.webp",
+  "w": 808,
+  "h": 632,
+  "title": "ALDEN - Multi Currency Crypto Wallet",
+  "href": "https://www.behance.net/gallery/68093059/ALDEN-Multi-Currency-Crypto-Wallet",
+  "source": "Behance",
+  "meta": "",
+  "shots": [
+   {
+    "src": "/images/canvas/b-68093059.webp",
+    "w": 808,
+    "h": 632
+   },
+   {
+    "src": "/images/canvas/b/68093059-00.webp",
+    "w": 1280,
+    "h": 1473
+   },
+   {
+    "src": "/images/canvas/b/68093059-01.webp",
+    "w": 1280,
+    "h": 1466
+   },
+   {
+    "video": "/images/canvas/b/68093059-02.mp4",
+    "src": "/images/canvas/b/68093059-02.webp",
+    "w": 1280,
+    "h": 460
+   },
+   {
+    "src": "/images/canvas/b/68093059-03.webp",
+    "w": 1280,
+    "h": 462
+   },
+   {
+    "video": "/images/canvas/b/68093059-04.mp4",
+    "src": "/images/canvas/b/68093059-04.webp",
+    "w": 1280,
+    "h": 774
+   },
+   {
+    "src": "/images/canvas/b/68093059-05.webp",
+    "w": 1280,
+    "h": 4334
+   },
+   {
+    "video": "/images/canvas/b/68093059-06.mp4",
+    "src": "/images/canvas/b/68093059-06.webp",
+    "w": 1280,
+    "h": 584
+   },
+   {
+    "src": "/images/canvas/b/68093059-07.webp",
+    "w": 1280,
+    "h": 2267
+   },
+   {
+    "video": "/images/canvas/b/68093059-08.mp4",
+    "src": "/images/canvas/b/68093059-08.webp",
+    "w": 1280,
+    "h": 721
+   },
+   {
+    "src": "/images/canvas/b/68093059-09.webp",
+    "w": 1280,
+    "h": 1832
+   }
+  ],
+  "ui": 1,
+  "y": 2018.6,
+  "sm": "/images/canvas/s/b-68093059.webp",
+  "credits": [
+   {
+    "name": "Bernadetta Pastuszka",
+    "url": "https://www.behance.net/bernadettapastuszka"
+   }
+  ],
+  "desc": "Colorful and alive design for an iOS and desktop multi-currency crypto wallet, made together with the maise.io team.",
+  "tools": [
+   "Sketch",
+   "Illustrator",
+   "After Effects",
+   "Photoshop"
+  ],
+  "name": "ALDEN",
+  "tagline": "Multi Currency Crypto Wallet",
+  "creditsLabel": "Illustrations",
+  "short": "Colorful multi-currency crypto wallet for iOS and desktop."
+ },
+ {
+  "src": "/images/canvas/d-4788422.webp",
+  "w": 800,
+  "h": 600,
+  "title": "ApplePay Redesigned",
+  "href": "https://dribbble.com/shots/4788422-ApplePay-Redesigned",
+  "source": "Dribbble",
+  "meta": "",
+  "ui": 1,
+  "y": 2018.4,
+  "sm": "/images/canvas/s/d-4788422.webp",
+  "video": "/images/canvas/video/d-4788422.mp4",
+  "videoHd": "/images/canvas/video/d-4788422.mp4"
+ },
+ {
+  "src": "/images/canvas/d-4617722.webp",
+  "w": 800,
+  "h": 600,
+  "title": "Alden Wallet: Login",
+  "href": "https://dribbble.com/shots/4617722-Alden-Wallet-Login",
+  "source": "Dribbble",
+  "meta": "",
+  "ui": 1,
+  "y": 2018.3,
+  "sm": "/images/canvas/s/d-4617722.webp"
+ },
+ {
+  "src": "/images/canvas/d-4601030.webp",
+  "w": 800,
+  "h": 600,
+  "title": "Alden Wallet: Dashboard",
+  "href": "https://dribbble.com/shots/4601030-Alden-Wallet-Dashboard",
+  "source": "Dribbble",
+  "meta": "",
+  "ui": 1,
+  "y": 2018.3,
+  "sm": "/images/canvas/s/d-4601030.webp"
+ },
+ {
+  "src": "/images/canvas/d-4538686.webp",
+  "w": 800,
+  "h": 600,
+  "title": "Augmented Reality Food/Recipe App",
+  "href": "https://dribbble.com/shots/4538686-Augmented-Reality-Food-Recipe-App",
+  "source": "Dribbble",
+  "meta": "",
+  "ui": 1,
+  "y": 2018.3,
+  "sm": "/images/canvas/s/d-4538686.webp"
+ },
+ {
+  "src": "/images/canvas/d-4450285.webp",
+  "w": 800,
+  "h": 598,
+  "title": "Electrum Desktop Wallet",
+  "href": "https://dribbble.com/shots/4450285-Electrum-Desktop-Wallet",
+  "source": "Dribbble",
+  "meta": "",
+  "ui": 1,
+  "y": 2018.2,
+  "sm": "/images/canvas/s/d-4450285.webp"
+ },
+ {
+  "src": "/images/canvas/d-4414365.webp",
+  "w": 800,
+  "h": 600,
+  "title": "CakeWallet: Monero Wallet for iOS",
+  "href": "https://dribbble.com/shots/4414365-CakeWallet-Monero-Wallet-for-iOS",
+  "source": "Dribbble",
+  "meta": "",
+  "ui": 1,
+  "y": 2018.2,
+  "sm": "/images/canvas/s/d-4414365.webp"
+ },
+ {
+  "src": "/images/canvas/d-4421602.webp",
+  "w": 800,
+  "h": 598,
+  "title": "Electrum Wallet Landing Mobile",
+  "href": "https://dribbble.com/shots/4421602-Electrum-Wallet-Landing-Mobile",
+  "source": "Dribbble",
+  "meta": "",
+  "ui": 1,
+  "y": 2018.2,
+  "sm": "/images/canvas/s/d-4421602.webp"
+ },
+ {
+  "src": "/images/canvas/b-62252031.webp",
+  "w": 808,
+  "h": 632,
+  "title": "PRO Voice Site Design & Product Design",
+  "href": "https://www.behance.net/gallery/62252031/PRO-Voice-Site-Design-Product-Design",
+  "source": "Behance",
+  "meta": "",
+  "shots": [
+   {
+    "src": "/images/canvas/b-62252031.webp",
+    "w": 808,
+    "h": 632
+   },
+   {
+    "src": "/images/canvas/b/62252031-00.webp",
+    "w": 1280,
+    "h": 1045
+   },
+   {
+    "src": "/images/canvas/b/62252031-01.webp",
+    "w": 1280,
+    "h": 4190
+   },
+   {
+    "src": "/images/canvas/b/62252031-02.webp",
+    "w": 1280,
+    "h": 4053
+   },
+   {
+    "src": "/images/canvas/b/62252031-03.webp",
+    "w": 1280,
+    "h": 7745
+   }
+  ],
+  "ui": 1,
+  "y": 2018.2,
+  "sm": "/images/canvas/s/b-62252031.webp",
+  "credits": [
+   {
+    "name": "Krzysztof Krupa",
+    "url": "https://www.behance.net/krzysztofkrupa"
+   },
+   {
+    "name": "Joaquin Herlein",
+    "url": "https://www.behance.net/Joaquinherlein"
+   },
+   {
+    "name": "Kamil Koziel",
+    "url": "https://www.behance.net/kamilkoziel"
+   }
+  ],
+  "desc": "Website design and marketing materials for the 66AUDIO brand, made for the world's first headphones with voice recognition and Amazon Alexa.",
+  "tools": [
+   "Photoshop",
+   "Sketch",
+   "Rhino 3D",
+   "Illustrator",
+   "Adobe XD"
+  ],
+  "name": "PRO Voice",
+  "tagline": "Site Design & Product Design",
+  "short": "Site and marketing for 66AUDIO's Alexa headphones."
+ },
+ {
+  "src": "/images/canvas/d-4410161.webp",
+  "w": 800,
+  "h": 600,
+  "title": "Electrum Bitcoin Wallet - Landing",
+  "href": "https://dribbble.com/shots/4410161-Electrum-Bitcoin-Wallet-Landing",
+  "source": "Dribbble",
+  "meta": "",
+  "ui": 1,
+  "y": 2018.2,
+  "sm": "/images/canvas/s/d-4410161.webp"
+ },
+ {
+  "src": "/images/canvas/d-4255808.webp",
+  "w": 800,
+  "h": 600,
+  "title": "MotionControl: Alexa Assistant Interface",
+  "href": "https://dribbble.com/shots/4255808-MotionControl-Alexa-Assistant-Interface",
+  "source": "Dribbble",
+  "meta": "",
+  "ui": 1,
+  "y": 2018.1,
+  "sm": "/images/canvas/s/d-4255808.webp",
+  "video": "/images/canvas/video/d-4255808.mp4",
+  "videoHd": "/images/canvas/video/d-4255808.mp4"
+ },
+ {
+  "src": "/images/canvas/d-4249646.webp",
+  "w": 800,
+  "h": 598,
+  "title": "PRO Voice Headphones Product Page",
+  "href": "https://dribbble.com/shots/4249646-PRO-Voice-Headphones-Product-Page",
+  "source": "Dribbble",
+  "meta": "",
+  "ui": 1,
+  "y": 2018.0,
+  "sm": "/images/canvas/s/d-4249646.webp"
+ },
+ {
+  "src": "/images/canvas/d-4199050.webp",
+  "w": 800,
+  "h": 600,
+  "title": "Takeaway App Redesign (Pyszne.pl)",
+  "href": "https://dribbble.com/shots/4199050-Takeaway-App-Redesign-Pyszne-pl",
+  "source": "Dribbble",
+  "meta": "",
+  "ui": 1,
+  "y": 2018.0,
+  "sm": "/images/canvas/s/d-4199050.webp",
+  "video": "/images/canvas/video/d-4199050.mp4",
+  "videoHd": "/images/canvas/video/d-4199050.mp4"
+ },
+ {
+  "src": "/images/canvas/d-4164569.webp",
+  "w": 796,
+  "h": 596,
+  "title": "MotionControl Redesign",
+  "href": "https://dribbble.com/shots/4164569-MotionControl-Redesign",
+  "source": "Dribbble",
+  "meta": "",
+  "ui": 1,
+  "y": 2018.0,
+  "sm": "/images/canvas/s/d-4164569.webp"
+ },
+ {
+  "src": "/images/canvas/d-4101837.webp",
+  "w": 800,
+  "h": 600,
+  "title": "Crypto Casino",
+  "href": "https://dribbble.com/shots/4101837-Crypto-Casino",
+  "source": "Dribbble",
+  "meta": "",
+  "ui": 1,
+  "y": 2017.9,
+  "sm": "/images/canvas/s/d-4101837.webp",
+  "video": "/images/canvas/video/d-4101837.mp4",
+  "videoHd": "/images/canvas/video/d-4101837.mp4"
+ },
+ {
+  "src": "/images/canvas/d-3903787.webp",
+  "w": 800,
+  "h": 600,
+  "title": "Real Weather UI#4 Heat",
+  "href": "https://dribbble.com/shots/3903787-Real-Weather-UI-4-Heat",
+  "source": "Dribbble",
+  "meta": "",
+  "ui": 1,
+  "y": 2017.7,
+  "sm": "/images/canvas/s/d-3903787.webp",
+  "video": "/images/canvas/video/d-3903787.mp4",
+  "videoHd": "/images/canvas/video/d-3903787.mp4"
+ },
+ {
+  "src": "/images/canvas/b-55311611.webp",
+  "w": 808,
+  "h": 632,
+  "title": "RealWeather - 3D Animated Weather App",
+  "href": "https://www.behance.net/gallery/55311611/RealWeather-3D-Animated-Weather-App",
+  "source": "Behance",
+  "meta": "",
+  "full": "/images/canvas/full/b-55311611.webp",
+  "fw": 1623,
+  "shots": [
+   {
+    "src": "/images/canvas/b-55311611.webp",
+    "w": 808,
+    "h": 632,
+    "full": "/images/canvas/full/b-55311611.webp",
+    "fw": 1623
+   },
+   {
+    "video": "/images/canvas/b/55311611-00.mp4",
+    "src": "/images/canvas/b/55311611-00.webp",
+    "w": 1000,
+    "h": 750
+   },
+   {
+    "src": "/images/canvas/b/55311611-01.webp",
+    "w": 1280,
+    "h": 353
+   },
+   {
+    "video": "/images/canvas/b/55311611-02.mp4",
+    "src": "/images/canvas/b/55311611-02.webp",
+    "w": 1000,
+    "h": 750
+   },
+   {
+    "video": "/images/canvas/b/55311611-03.mp4",
+    "src": "/images/canvas/b/55311611-03.webp",
+    "w": 1000,
+    "h": 750
+   },
+   {
+    "video": "/images/canvas/b/55311611-04.mp4",
+    "src": "/images/canvas/b/55311611-04.webp",
+    "w": 1000,
+    "h": 750
+   },
+   {
+    "video": "/images/canvas/b/55311611-05.mp4",
+    "src": "/images/canvas/b/55311611-05.webp",
+    "w": 1000,
+    "h": 750
+   },
+   {
+    "video": "/images/canvas/b/55311611-06.mp4",
+    "src": "/images/canvas/b/55311611-06.webp",
+    "w": 1000,
+    "h": 750
+   },
+   {
+    "video": "/images/canvas/b/55311611-07.mp4",
+    "src": "/images/canvas/b/55311611-07.webp",
+    "w": 1000,
+    "h": 750
+   },
+   {
+    "src": "/images/canvas/b/55311611-08.webp",
+    "w": 1280,
+    "h": 960
+   },
+   {
+    "video": "/images/canvas/b/55311611-09.mp4",
+    "src": "/images/canvas/b/55311611-09.webp",
+    "w": 1280,
+    "h": 960
+   },
+   {
+    "src": "/images/canvas/b/55311611-10.webp",
+    "w": 750,
+    "h": 1334
+   },
+   {
+    "video": "/images/canvas/b/55311611-11.mp4",
+    "src": "/images/canvas/b/55311611-11.webp",
+    "w": 800,
+    "h": 600
+   },
+   {
+    "video": "/images/canvas/b/55311611-12.mp4",
+    "src": "/images/canvas/b/55311611-12.webp",
+    "w": 1280,
+    "h": 960
+   },
+   {
+    "src": "/images/canvas/b/55311611-13.webp",
+    "w": 1280,
+    "h": 367
+   }
+  ],
+  "ui": 1,
+  "y": 2017.6,
+  "sm": "/images/canvas/s/b-55311611.webp",
+  "desc": "A concept for a very simple and clean weather app with realistic 3D weather conditions. It doesn't matter that there are plenty of weather apps already: I had to try making those lovely clouds and animating them in Houdini and C4D + Octane myself.",
+  "tools": [
+   "Photoshop",
+   "Houdini",
+   "Sketch",
+   "Cinema 4D",
+   "Principle"
+  ],
+  "credits": [
+   {
+    "name": "Josef Bsharah",
+    "url": "http://www.josefbsharah.net/"
+   }
+  ],
+  "name": "RealWeather",
+  "tagline": "3D Animated Weather App",
+  "short": "Weather app concept with realistic 3D conditions."
+ },
+ {
+  "src": "/images/canvas/d-3440900.webp",
+  "w": 800,
+  "h": 600,
+  "title": "RealWeather UI #3 Snow",
+  "href": "https://dribbble.com/shots/3440900-RealWeather-UI-3-Snow",
+  "source": "Dribbble",
+  "meta": "",
+  "ui": 1,
+  "y": 2017.2,
+  "sm": "/images/canvas/s/d-3440900.webp",
+  "video": "/images/canvas/video/d-3440900.mp4",
+  "videoHd": "/images/canvas/video/d-3440900.mp4"
+ },
+ {
+  "src": "/images/canvas/d-3421728.webp",
+  "w": 800,
+  "h": 600,
+  "title": "UI Play #1: Uber Stats & Stuff",
+  "href": "https://dribbble.com/shots/3421728-UI-Play-1-Uber-Stats-Stuff",
+  "source": "Dribbble",
+  "meta": "",
+  "ui": 1,
+  "y": 2017.2,
+  "sm": "/images/canvas/s/d-3421728.webp",
+  "video": "/images/canvas/video/d-3421728.mp4",
+  "videoHd": "/images/canvas/video/d-3421728.mp4"
+ },
+ {
+  "src": "/images/canvas/d-3392730.webp",
+  "w": 800,
+  "h": 600,
+  "title": "RealWeather UI #2",
+  "href": "https://dribbble.com/shots/3392730-RealWeather-UI-2",
+  "source": "Dribbble",
+  "meta": "",
+  "ui": 1,
+  "y": 2017.2,
+  "sm": "/images/canvas/s/d-3392730.webp",
+  "video": "/images/canvas/video/d-3392730.mp4",
+  "videoHd": "/images/canvas/video/d-3392730.mp4"
+ },
+ {
+  "src": "/images/canvas/b-47898751.webp",
+  "w": 808,
+  "h": 632,
+  "title": "Flwless eSport Betting App",
+  "href": "https://www.behance.net/gallery/47898751/Flwless-eSport-Betting-App",
+  "source": "Behance",
+  "meta": "",
+  "full": "/images/canvas/full/b-47898751.webp",
+  "fw": 970,
+  "shots": [
+   {
+    "src": "/images/canvas/b-47898751.webp",
+    "w": 808,
+    "h": 632,
+    "full": "/images/canvas/full/b-47898751.webp",
+    "fw": 970
+   },
+   {
+    "video": "/images/canvas/b/47898751-00.mp4",
+    "src": "/images/canvas/b/47898751-00.webp",
+    "w": 1280,
+    "h": 951
+   },
+   {
+    "video": "/images/canvas/b/47898751-01.mp4",
+    "src": "/images/canvas/b/47898751-01.webp",
+    "w": 1280,
+    "h": 88
+   },
+   {
+    "src": "/images/canvas/b/47898751-02.webp",
+    "w": 1280,
+    "h": 3928
+   },
+   {
+    "src": "/images/canvas/b/47898751-03.webp",
+    "w": 1280,
+    "h": 2333
+   },
+   {
+    "video": "/images/canvas/b/47898751-04.mp4",
+    "src": "/images/canvas/b/47898751-04.webp",
+    "w": 1280,
+    "h": 906
+   },
+   {
+    "src": "/images/canvas/b/47898751-05.webp",
+    "w": 1280,
+    "h": 2339
+   }
+  ],
+  "ui": 1,
+  "y": 2017.1,
+  "sm": "/images/canvas/s/b-47898751.webp",
+  "desc": "FLWLESS is a betting app focused on eSports. It follows No Halftime and is based on the same framework, but features a refreshed UI with minimalistic gaming touches.",
+  "tools": [
+   "Sketch",
+   "Photoshop",
+   "Principle"
+  ],
+  "name": "Flwless",
+  "tagline": "eSport Betting App",
+  "short": "eSports betting app with a minimal gaming feel."
+ },
+ {
+  "src": "/images/canvas/d-3286649.webp",
+  "w": 800,
+  "h": 600,
+  "title": "RealWeather UI",
+  "href": "https://dribbble.com/shots/3286649-RealWeather-UI",
+  "source": "Dribbble",
+  "meta": "",
+  "ui": 1,
+  "y": 2017.1,
+  "sm": "/images/canvas/s/d-3286649.webp",
+  "video": "/images/canvas/video/d-3286649.mp4",
+  "videoHd": "/images/canvas/video/d-3286649.mp4"
+ },
+ {
+  "src": "/images/canvas/d-3261389.webp",
+  "w": 800,
+  "h": 600,
+  "title": "Flwless eSport App #2",
+  "href": "https://dribbble.com/shots/3261389-Flwless-eSport-App-2",
+  "source": "Dribbble",
+  "meta": "",
+  "ui": 1,
+  "y": 2017.0,
+  "sm": "/images/canvas/s/d-3261389.webp"
+ },
+ {
+  "src": "/images/canvas/d-3255823.webp",
+  "w": 800,
+  "h": 600,
+  "title": "Flwless eSport App",
+  "href": "https://dribbble.com/shots/3255823-Flwless-eSport-App",
+  "source": "Dribbble",
+  "meta": "",
+  "ui": 1,
+  "y": 2017.0,
+  "sm": "/images/canvas/s/d-3255823.webp",
+  "video": "/images/canvas/video/d-3255823.mp4",
+  "videoHd": "/images/canvas/video/d-3255823.mp4"
+ },
+ {
+  "src": "/images/canvas/d-2749318.webp",
+  "w": 800,
+  "h": 600,
+  "title": "66Audio Site & Revolution Product Page",
+  "href": "https://dribbble.com/shots/2749318-66Audio-Site-Revolution-Product-Page",
+  "source": "Dribbble",
+  "meta": "",
+  "ui": 1,
+  "y": 2016.5,
+  "sm": "/images/canvas/s/d-2749318.webp"
+ },
+ {
+  "src": "/images/canvas/b-37357861.webp",
+  "w": 404,
+  "h": 316,
+  "title": "66AUDIO Site & Revolution Product Page Design",
+  "href": "https://www.behance.net/gallery/37357861/66AUDIO-Site-Revolution-Product-Page-Design",
+  "source": "Behance",
+  "meta": "",
+  "full": "/images/canvas/full/b-37357861.webp",
+  "fw": 800,
+  "shots": [
+   {
+    "src": "/images/canvas/b-37357861.webp",
+    "w": 404,
+    "h": 316,
+    "full": "/images/canvas/full/b-37357861.webp",
+    "fw": 800
+   },
+   {
+    "src": "/images/canvas/b/37357861-00.webp",
+    "w": 1280,
+    "h": 2172
+   },
+   {
+    "src": "/images/canvas/b/37357861-01.webp",
+    "w": 1280,
+    "h": 4765
+   },
+   {
+    "src": "/images/canvas/b/37357861-02.webp",
+    "w": 1280,
+    "h": 6803
+   }
+  ],
+  "ui": 1,
+  "y": 2016.4,
+  "credits": [
+   {
+    "name": "Kamil Koziel",
+    "url": "https://www.behance.net/kamilkoziel"
+   },
+   {
+    "name": "Joaquin Herlein",
+    "url": "https://www.behance.net/Joaquinherlein"
+   },
+   {
+    "name": "Kristian Kay",
+    "url": "https://www.behance.net/KayMode"
+   }
+  ],
+  "desc": "66Audio site redesign and product page for the Revolution headphones. 66Audio creates sport and lifestyle headsets for active people. The goal was to refresh the whole site and make an energetic yet very simple design that is easy for the user.",
+  "tools": [
+   "Photoshop",
+   "Illustrator"
+  ],
+  "name": "66AUDIO",
+  "tagline": "Site & Revolution Product Page Design",
+  "short": "Site redesign and product page for Revolution headphones."
+ },
+ {
+  "src": "/images/canvas/d-2654404.webp",
+  "w": 800,
+  "h": 600,
+  "title": "Renderlove Training UI",
+  "href": "https://dribbble.com/shots/2654404-Renderlove-Training-UI",
+  "source": "Dribbble",
+  "meta": "",
+  "ui": 1,
+  "y": 2016.3,
+  "sm": "/images/canvas/s/d-2654404.webp"
+ },
+ {
+  "src": "/images/canvas/d-2590442.webp",
+  "w": 800,
+  "h": 600,
+  "title": "Cash Deposit Animation",
+  "href": "https://dribbble.com/shots/2590442-Cash-Deposit-Animation",
+  "source": "Dribbble",
+  "meta": "",
+  "ui": 1,
+  "y": 2016.2,
+  "sm": "/images/canvas/s/d-2590442.webp",
+  "video": "/images/canvas/video/d-2590442.mp4",
+  "videoHd": "/images/canvas/video/d-2590442.mp4"
+ },
+ {
+  "src": "/images/canvas/d-2571420.webp",
+  "w": 800,
+  "h": 600,
+  "title": "NH: Tiles & Sorting",
+  "href": "https://dribbble.com/shots/2571420-NH-Tiles-Sorting",
+  "source": "Dribbble",
+  "meta": "",
+  "ui": 1,
+  "y": 2016.1,
+  "sm": "/images/canvas/s/d-2571420.webp",
+  "video": "/images/canvas/video/d-2571420.mp4",
+  "videoHd": "/images/canvas/video/d-2571420.mp4"
+ },
+ {
+  "src": "/images/canvas/b-30746271.webp",
+  "w": 808,
+  "h": 632,
+  "title": "No Halftime - Fantasy Sports Matchups",
+  "href": "https://www.behance.net/gallery/30746271/No-Halftime-Fantasy-Sports-Matchups",
+  "source": "Behance",
+  "meta": "",
+  "full": "/images/canvas/full/b-30746271.webp",
+  "fw": 1200,
+  "shots": [
+   {
+    "src": "/images/canvas/b-30746271.webp",
+    "w": 808,
+    "h": 632,
+    "full": "/images/canvas/full/b-30746271.webp",
+    "fw": 1200
+   },
+   {
+    "src": "/images/canvas/b/30746271-00.webp",
+    "w": 1280,
+    "h": 2412
+   },
+   {
+    "src": "/images/canvas/b/30746271-01.webp",
+    "w": 1280,
+    "h": 5016
+   },
+   {
+    "src": "/images/canvas/b/30746271-02.webp",
+    "w": 1280,
+    "h": 3169
+   },
+   {
+    "src": "/images/canvas/b/30746271-03.webp",
+    "w": 1280,
+    "h": 567
+   }
+  ],
+  "ui": 1,
+  "y": 2015.8,
+  "sm": "/images/canvas/s/b-30746271.webp",
+  "desc": "No Halftime is a fantasy sports betting app that lets you create player-vs-player or team matchups and make bets for real money.",
+  "name": "No Halftime",
+  "tagline": "Fantasy Sports Matchups"
+ },
+ {
+  "src": "/images/canvas/d-2399874.webp",
+  "w": 800,
+  "h": 600,
+  "title": "No Halftime Accept Challenge",
+  "href": "https://dribbble.com/shots/2399874-No-Halftime-Accept-Challenge",
+  "source": "Dribbble",
+  "meta": "",
+  "ui": 1,
+  "y": 2015.8,
+  "sm": "/images/canvas/s/d-2399874.webp",
+  "video": "/images/canvas/video/d-2399874.mp4",
+  "videoHd": "/images/canvas/video/d-2399874.mp4"
+ },
+ {
+  "src": "/images/canvas/d-2367765.webp",
+  "w": 800,
+  "h": 600,
+  "title": "Sign Up Process UI",
+  "href": "https://dribbble.com/shots/2367765-Sign-Up-Process-UI",
+  "source": "Dribbble",
+  "meta": "",
+  "ui": 1,
+  "y": 2015.7,
+  "sm": "/images/canvas/s/d-2367765.webp"
+ },
+ {
+  "src": "/images/canvas/d-2362141.webp",
+  "w": 800,
+  "h": 600,
+  "title": "66Audio Buy Page Experience",
+  "href": "https://dribbble.com/shots/2362141-66Audio-Buy-Page-Experience",
+  "source": "Dribbble",
+  "meta": "",
+  "ui": 1,
+  "y": 2015.7,
+  "sm": "/images/canvas/s/d-2362141.webp",
+  "video": "/images/canvas/video/d-2362141.mp4",
+  "videoHd": "/images/canvas/video/d-2362141.mp4"
+ },
+ {
+  "src": "/images/canvas/d-2358349.webp",
+  "w": 800,
+  "h": 600,
+  "title": "Daily Shmaily UI #1: Game Login",
+  "href": "https://dribbble.com/shots/2358349-Daily-Shmaily-UI-1-Game-Login",
+  "source": "Dribbble",
+  "meta": "",
+  "ui": 1,
+  "y": 2015.7,
+  "sm": "/images/canvas/s/d-2358349.webp"
+ },
+ {
+  "src": "/images/canvas/d-2263508.webp",
+  "w": 800,
+  "h": 600,
+  "title": "Plane Boarding Animation",
+  "href": "https://dribbble.com/shots/2263508-Plane-Boarding-Animation",
+  "source": "Dribbble",
+  "meta": "",
+  "ui": 1,
+  "y": 2015.5,
+  "sm": "/images/canvas/s/d-2263508.webp",
+  "video": "/images/canvas/video/d-2263508.mp4",
+  "videoHd": "/images/canvas/video/d-2263508.mp4"
+ },
+ {
+  "src": "/images/canvas/d-2240599.webp",
+  "w": 800,
+  "h": 600,
+  "title": "Playing with Principle app",
+  "href": "https://dribbble.com/shots/2240599-Playing-with-Principle-app",
+  "source": "Dribbble",
+  "meta": "",
+  "ui": 1,
+  "y": 2015.5,
+  "sm": "/images/canvas/s/d-2240599.webp",
+  "video": "/images/canvas/video/d-2240599.mp4",
+  "videoHd": "/images/canvas/video/d-2240599.mp4"
+ },
+ {
+  "src": "/images/canvas/d-2135165.webp",
+  "w": 800,
+  "h": 600,
+  "title": "Calendar Glance",
+  "href": "https://dribbble.com/shots/2135165-Calendar-Glance",
+  "source": "Dribbble",
+  "meta": "",
+  "ui": 1,
+  "y": 2015.3,
+  "sm": "/images/canvas/s/d-2135165.webp"
+ },
+ {
+  "src": "/images/canvas/b-19678177.webp",
+  "w": 404,
+  "h": 316,
+  "title": "Ticket",
+  "href": "https://www.behance.net/gallery/19678177/Ticket",
+  "source": "Behance",
+  "meta": "",
+  "shots": [
+   {
+    "src": "/images/canvas/b-19678177.webp",
+    "w": 404,
+    "h": 316
+   },
+   {
+    "src": "/images/canvas/b/19678177-00.webp",
+    "w": 600,
+    "h": 1177
+   },
+   {
+    "video": "/images/canvas/b/19678177-01.mp4",
+    "src": "/images/canvas/b/19678177-01.webp",
+    "w": 600,
+    "h": 824
+   },
+   {
+    "src": "/images/canvas/b/19678177-02.webp",
+    "w": 600,
+    "h": 2418
+   },
+   {
+    "video": "/images/canvas/b/19678177-03.mp4",
+    "src": "/images/canvas/b/19678177-03.webp",
+    "w": 588,
+    "h": 356
+   }
+  ],
+  "ui": 1,
+  "y": 2014.7,
+  "desc": "Ticket is a concept for an app that speeds up buying tickets for public transportation and makes everyday life a bit more effortless."
+ },
+ {
+  "src": "/images/canvas/d-1724717.webp",
+  "w": 800,
+  "h": 600,
+  "title": "Ticket UI Animation",
+  "href": "https://dribbble.com/shots/1724717-Ticket-UI-Animation",
+  "source": "Dribbble",
+  "meta": "",
+  "ui": 1,
+  "y": 2014.6,
+  "sm": "/images/canvas/s/d-1724717.webp",
+  "video": "/images/canvas/video/d-1724717.mp4",
+  "videoHd": "/images/canvas/video/d-1724717.mp4"
+ },
+ {
+  "src": "/images/canvas/d-1723717.webp",
+  "w": 800,
+  "h": 600,
+  "title": "Ticket App",
+  "href": "https://dribbble.com/shots/1723717-Ticket-App",
+  "source": "Dribbble",
+  "meta": "",
+  "ui": 1,
+  "y": 2014.6,
+  "sm": "/images/canvas/s/d-1723717.webp"
+ },
+ {
+  "src": "/images/canvas/d-1699821.webp",
+  "w": 800,
+  "h": 600,
+  "title": "Train Ticket app",
+  "href": "https://dribbble.com/shots/1699821-Train-Ticket-app",
+  "source": "Dribbble",
+  "meta": "",
+  "ui": 1,
+  "y": 2014.5,
+  "sm": "/images/canvas/s/d-1699821.webp"
+ },
+ {
+  "src": "/images/canvas/d-1641401.webp",
+  "w": 800,
+  "h": 600,
+  "title": "Simple portfolio",
+  "href": "https://dribbble.com/shots/1641401-Simple-portfolio",
+  "source": "Dribbble",
+  "meta": "",
+  "ui": 1,
+  "y": 2014.4,
+  "sm": "/images/canvas/s/d-1641401.webp"
+ },
+ {
+  "src": "/images/canvas/b-14937917.webp",
+  "w": 404,
+  "h": 316,
+  "title": "TimeIt - Challenge Yourself",
+  "href": "https://www.behance.net/gallery/14937917/TimeIt-Challenge-Yourself",
+  "source": "Behance",
+  "meta": "",
+  "shots": [
+   {
+    "src": "/images/canvas/b-14937917.webp",
+    "w": 404,
+    "h": 316
+   },
+   {
+    "src": "/images/canvas/b/14937917-00.webp",
+    "w": 600,
+    "h": 5955
+   }
+  ],
+  "ui": 1,
+  "y": 2014.2,
+  "desc": "TimeIt is a simple timer concept that combines challenges and a to-do app to help you become more productive, without any need for calendar reminders. The point is to keep the flow of work and keep track of your time.",
+  "name": "TimeIt",
+  "tagline": "Challenge Yourself"
+ },
+ {
+  "src": "/images/canvas/d-1438113.webp",
+  "w": 800,
+  "h": 600,
+  "title": "TimeIt Presentation WIP",
+  "href": "https://dribbble.com/shots/1438113-TimeIt-Presentation-WIP",
+  "source": "Dribbble",
+  "meta": "",
+  "ui": 1,
+  "y": 2014.1,
+  "sm": "/images/canvas/s/d-1438113.webp"
+ },
+ {
+  "src": "/images/canvas/d-1436299.webp",
+  "w": 800,
+  "h": 600,
+  "title": "Sleep Stats",
+  "href": "https://dribbble.com/shots/1436299-Sleep-Stats",
+  "source": "Dribbble",
+  "meta": "",
+  "ui": 1,
+  "y": 2014.1,
+  "sm": "/images/canvas/s/d-1436299.webp"
+ },
+ {
+  "src": "/images/canvas/b-11834649.webp",
+  "w": 404,
+  "h": 316,
+  "title": "Sleep Alarm",
+  "href": "https://www.behance.net/gallery/11834649/Sleep-Alarm",
+  "source": "Behance",
+  "meta": "",
+  "shots": [
+   {
+    "src": "/images/canvas/b-11834649.webp",
+    "w": 404,
+    "h": 316
+   },
+   {
+    "src": "/images/canvas/b/11834649-00.webp",
+    "w": 652,
+    "h": 3432
+   }
+  ],
+  "ui": 1,
+  "y": 2013.9,
+  "desc": "A little experiment with an alarm clock. It started as a commission but ended as a personal experiment with UI."
+ },
+ {
+  "src": "/images/canvas/d-1293874.webp",
+  "w": 800,
+  "h": 600,
+  "title": "AlarmClock final",
+  "href": "https://dribbble.com/shots/1293874-AlarmClock-final",
+  "source": "Dribbble",
+  "meta": "",
+  "ui": 1,
+  "y": 2013.8,
+  "sm": "/images/canvas/s/d-1293874.webp"
+ },
+ {
+  "src": "/images/canvas/d-1174154.webp",
+  "w": 800,
+  "h": 600,
+  "title": "Lucid Dreaming app updated",
+  "href": "https://dribbble.com/shots/1174154-Lucid-Dreaming-app-updated",
+  "source": "Dribbble",
+  "meta": "",
+  "ui": 1,
+  "y": 2013.5,
+  "sm": "/images/canvas/s/d-1174154.webp"
+ },
+ {
+  "src": "/images/canvas/d-1166908.webp",
+  "w": 800,
+  "h": 600,
+  "title": "Date Select wip",
+  "href": "https://dribbble.com/shots/1166908-Date-Select-wip",
+  "source": "Dribbble",
+  "meta": "",
+  "ui": 1,
+  "y": 2013.5,
+  "sm": "/images/canvas/s/d-1166908.webp"
+ },
+ {
+  "src": "/images/canvas/d-1136435.webp",
+  "w": 800,
+  "h": 600,
+  "title": "Lucid Dreaming App Stats",
+  "href": "https://dribbble.com/shots/1136435-Lucid-Dreaming-App-Stats",
+  "source": "Dribbble",
+  "meta": "",
+  "ui": 1,
+  "y": 2013.5,
+  "sm": "/images/canvas/s/d-1136435.webp"
+ },
+ {
+  "src": "/images/canvas/b-8893237.webp",
+  "w": 404,
+  "h": 316,
+  "title": "Bikester APP",
+  "href": "https://www.behance.net/gallery/8893237/Bikester-APP",
+  "source": "Behance",
+  "meta": "",
+  "shots": [
+   {
+    "src": "/images/canvas/b-8893237.webp",
+    "w": 404,
+    "h": 316
+   },
+   {
+    "src": "/images/canvas/b/8893237-00.webp",
+    "w": 600,
+    "h": 982
+   },
+   {
+    "src": "/images/canvas/b/8893237-01.webp",
+    "w": 600,
+    "h": 1473
+   },
+   {
+    "src": "/images/canvas/b/8893237-02.webp",
+    "w": 600,
+    "h": 982
+   },
+   {
+    "src": "/images/canvas/b/8893237-03.webp",
+    "w": 600,
+    "h": 964
+   },
+   {
+    "src": "/images/canvas/b/8893237-04.webp",
+    "w": 600,
+    "h": 964
+   },
+   {
+    "src": "/images/canvas/b/8893237-05.webp",
+    "w": 600,
+    "h": 964
+   },
+   {
+    "src": "/images/canvas/b/8893237-06.webp",
+    "w": 600,
+    "h": 1968
+   },
+   {
+    "src": "/images/canvas/b/8893237-07.webp",
+    "w": 600,
+    "h": 408
+   }
+  ],
+  "ui": 1,
+  "y": 2013.4,
+  "desc": "Bikester is a fictional application I did for fun. The goal was to present basic info for cyclists and use technology to make cycling more fun, with social features and augmented reality."
+ },
+ {
+  "src": "/images/canvas/d-1088063.webp",
+  "w": 800,
+  "h": 600,
+  "title": "Bikester Finall App",
+  "href": "https://dribbble.com/shots/1088063-Bikester-Finall-App",
+  "source": "Dribbble",
+  "meta": "",
+  "ui": 1,
+  "y": 2013.4,
+  "sm": "/images/canvas/s/d-1088063.webp"
+ },
+ {
+  "src": "/images/canvas/d-1071977.webp",
+  "w": 800,
+  "h": 600,
+  "title": "Bikester #2 wip",
+  "href": "https://dribbble.com/shots/1071977-Bikester-2-wip",
+  "source": "Dribbble",
+  "meta": "",
+  "ui": 1,
+  "y": 2013.3,
+  "sm": "/images/canvas/s/d-1071977.webp"
+ },
+ {
+  "src": "/images/canvas/b-7885721.webp",
+  "w": 404,
+  "h": 316,
+  "title": "Lucid Dreaming APP",
+  "href": "https://www.behance.net/gallery/7885721/Lucid-Dreaming-APP",
+  "source": "Behance",
+  "meta": "",
+  "shots": [
+   {
+    "src": "/images/canvas/b-7885721.webp",
+    "w": 404,
+    "h": 316
+   },
+   {
+    "src": "/images/canvas/b/7885721-00.webp",
+    "w": 600,
+    "h": 974
+   },
+   {
+    "src": "/images/canvas/b/7885721-01.webp",
+    "w": 600,
+    "h": 1277
+   },
+   {
+    "src": "/images/canvas/b/7885721-02.webp",
+    "w": 600,
+    "h": 850
+   },
+   {
+    "src": "/images/canvas/b/7885721-03.webp",
+    "w": 600,
+    "h": 818
+   },
+   {
+    "src": "/images/canvas/b/7885721-04.webp",
+    "w": 600,
+    "h": 850
+   },
+   {
+    "src": "/images/canvas/b/7885721-05.webp",
+    "w": 600,
+    "h": 860
+   },
+   {
+    "src": "/images/canvas/b/7885721-06.webp",
+    "w": 600,
+    "h": 817
+   },
+   {
+    "src": "/images/canvas/b/7885721-07.webp",
+    "w": 601,
+    "h": 849
+   },
+   {
+    "src": "/images/canvas/b/7885721-08.webp",
+    "w": 601,
+    "h": 786
+   },
+   {
+    "src": "/images/canvas/b/7885721-09.webp",
+    "w": 601,
+    "h": 809
+   },
+   {
+    "src": "/images/canvas/b/7885721-10.webp",
+    "w": 601,
+    "h": 652
+   }
+  ],
+  "ui": 1,
+  "y": 2013.2,
+  "desc": "An iOS/Android app with a dream journal and guides to achieving lucid dreams."
+ },
+ {
+  "src": "/images/canvas/d-1009319.webp",
+  "w": 800,
+  "h": 600,
+  "title": "Lucid Dream App Finall",
+  "href": "https://dribbble.com/shots/1009319-Lucid-Dream-App-Finall",
+  "source": "Dribbble",
+  "meta": "",
+  "ui": 1,
+  "y": 2013.2,
+  "sm": "/images/canvas/s/d-1009319.webp"
+ },
+ {
+  "src": "/images/canvas/d-993533.webp",
+  "w": 800,
+  "h": 600,
+  "title": "Lucid Dream app callendar",
+  "href": "https://dribbble.com/shots/993533-Lucid-Dream-app-callendar",
+  "source": "Dribbble",
+  "meta": "",
+  "ui": 1,
+  "y": 2013.2,
+  "sm": "/images/canvas/s/d-993533.webp"
+ },
+ {
+  "src": "/images/canvas/d-21192557.webp",
+  "w": 1100,
+  "h": 825,
+  "title": "3D Telegram Icon",
+  "href": "https://dribbble.com/shots/21192557-3D-Telegram-Icon",
+  "source": "Dribbble",
+  "meta": "",
+  "video": "/images/canvas/video/d-21192557.mp4",
+  "videoHd": "/images/canvas/video/d-21192557-hd.mp4",
+  "full": "/images/canvas/full/d-21192557.webp",
+  "fw": 1600,
+  "y": 2023.4,
+  "sm": "/images/canvas/s/d-21192557.webp"
+ },
+ {
+  "src": "/images/canvas/p-spotify6.webp",
+  "w": 1024,
+  "h": 1024,
+  "title": "Spotify",
+  "href": "/portfolio/",
+  "source": "Playground",
+  "meta": "3D & motion",
+  "video": "/playground/3TnVVtbRGc81oG7i-spotify6.mp4",
+  "videoHd": "/playground/3TnVVtbRGc81oG7i-spotify6.mp4",
+  "y": 2023.0,
+  "sm": "/images/canvas/s/p-spotify6.webp"
+ },
+ {
+  "src": "/images/canvas/p-spline-globe-fin-new.webp",
+  "w": 1100,
+  "h": 1100,
+  "title": "Spline globe fin",
+  "href": "/portfolio/",
+  "source": "Playground",
+  "meta": "3D & motion",
+  "video": "/playground/6luiGS6HomsrGqhP-spline-globe-fin-new.mp4",
+  "videoHd": "/playground/6luiGS6HomsrGqhP-spline-globe-fin-new.mp4",
+  "y": 2023.0,
+  "sm": "/images/canvas/s/p-spline-globe-fin-new.webp"
+ },
+ {
+  "src": "/images/canvas/p-telegram.webp",
+  "w": 1080,
+  "h": 1080,
+  "title": "Telegram",
+  "href": "/portfolio/",
+  "source": "Playground",
+  "meta": "3D & motion",
+  "video": "/playground/CooeBgvmvFYvDAoO-telegram.mp4",
+  "videoHd": "/playground/CooeBgvmvFYvDAoO-telegram.mp4",
+  "y": 2023.0,
+  "sm": "/images/canvas/s/p-telegram.webp"
+ },
+ {
+  "src": "/images/canvas/p-gameon-foil-render.webp",
+  "w": 1080,
+  "h": 1080,
+  "title": "Gameon foil render",
+  "href": "/portfolio/",
+  "source": "Playground",
+  "meta": "3D & motion",
+  "video": "/playground/DkFBhbq1rQM99H24-gameon-foil-render.mp4",
+  "videoHd": "/playground/DkFBhbq1rQM99H24-gameon-foil-render.mp4",
+  "y": 2023.0,
+  "sm": "/images/canvas/s/p-gameon-foil-render.webp"
+ },
+ {
+  "src": "/images/canvas/p-chair-final4.webp",
+  "w": 1100,
+  "h": 1100,
+  "title": "Chair",
+  "href": "/portfolio/",
+  "source": "Playground",
+  "meta": "3D & motion",
+  "video": "/playground/EMYd2V3C1F9o9RjP-chair-final4.mp4",
+  "videoHd": "/playground/EMYd2V3C1F9o9RjP-chair-final4.mp4",
+  "y": 2023.0,
+  "sm": "/images/canvas/s/p-chair-final4.webp"
+ },
+ {
+  "src": "/images/canvas/p-glass-crazy.webp",
+  "w": 1100,
+  "h": 1100,
+  "title": "Glass crazy",
+  "href": "/portfolio/",
+  "source": "Playground",
+  "meta": "3D & motion",
+  "video": "/playground/LUrt7ghywo6GtBFD-glass-crazy.mp4",
+  "videoHd": "/playground/LUrt7ghywo6GtBFD-glass-crazy.mp4",
+  "y": 2023.0,
+  "sm": "/images/canvas/s/p-glass-crazy.webp"
+ },
+ {
+  "src": "/images/canvas/p-fons-test-final4.webp",
+  "w": 1100,
+  "h": 1100,
+  "title": "Fons test",
+  "href": "/portfolio/",
+  "source": "Playground",
+  "meta": "3D & motion",
+  "video": "/playground/NmRHgrXKOmLOiV5g-fons-test-final4.mp4",
+  "videoHd": "/playground/NmRHgrXKOmLOiV5g-fons-test-final4.mp4",
+  "y": 2023.0,
+  "sm": "/images/canvas/s/p-fons-test-final4.webp"
+ },
+ {
+  "src": "/images/canvas/p-kubi.webp",
+  "w": 1100,
+  "h": 1100,
+  "title": "Kubi",
+  "href": "/portfolio/",
+  "source": "Playground",
+  "meta": "3D & motion",
+  "video": "/playground/QgXyYGOsO8VgS1lz-kubi.mp4",
+  "videoHd": "/playground/QgXyYGOsO8VgS1lz-kubi.mp4",
+  "y": 2023.0,
+  "sm": "/images/canvas/s/p-kubi.webp"
+ },
+ {
+  "src": "/images/canvas/p-notion-3-d.webp",
+  "w": 1080,
+  "h": 1080,
+  "title": "Notion 3 d",
+  "href": "/portfolio/",
+  "source": "Playground",
+  "meta": "3D & motion",
+  "video": "/playground/S1YWUlCGLZu4o183-notion-3-d.mp4",
+  "videoHd": "/playground/S1YWUlCGLZu4o183-notion-3-d.mp4",
+  "y": 2023.0,
+  "sm": "/images/canvas/s/p-notion-3-d.webp"
+ },
+ {
+  "src": "/images/canvas/p-eau-du-splinette-final.webp",
+  "w": 1080,
+  "h": 1080,
+  "title": "Eau du splinette",
+  "href": "/portfolio/",
+  "source": "Playground",
+  "meta": "3D & motion",
+  "video": "/playground/TxmuoDsqqh0dn2G9-eau-du-splinette-final.mp4",
+  "videoHd": "/playground/TxmuoDsqqh0dn2G9-eau-du-splinette-final.mp4",
+  "y": 2023.0,
+  "sm": "/images/canvas/s/p-eau-du-splinette-final.webp"
+ },
+ {
+  "src": "/images/canvas/p-microbe-socials-final.webp",
+  "w": 1100,
+  "h": 1100,
+  "title": "Microbe socials",
+  "href": "/portfolio/",
+  "source": "Playground",
+  "meta": "3D & motion",
+  "video": "/playground/XHRHjinz7k6GiXSf-microbe-socials-final.mp4",
+  "videoHd": "/playground/XHRHjinz7k6GiXSf-microbe-socials-final.mp4",
+  "y": 2023.0,
+  "sm": "/images/canvas/s/p-microbe-socials-final.webp"
+ },
+ {
+  "src": "/images/canvas/p-blob4.webp",
+  "w": 1100,
+  "h": 1100,
+  "title": "Blob",
+  "href": "/portfolio/",
+  "source": "Playground",
+  "meta": "3D & motion",
+  "video": "/playground/arD7ErUOeHCIsLnT-blob4.mp4",
+  "videoHd": "/playground/arD7ErUOeHCIsLnT-blob4.mp4",
+  "y": 2023.0,
+  "sm": "/images/canvas/s/p-blob4.webp"
+ },
+ {
+  "src": "/images/canvas/p-apple-wallet-white-3.webp",
+  "w": 1080,
+  "h": 1080,
+  "title": "Apple wallet white",
+  "href": "/portfolio/",
+  "source": "Playground",
+  "meta": "3D & motion",
+  "video": "/playground/gieWCHmqJESUhGwF-apple-wallet-white-3.mp4",
+  "videoHd": "/playground/gieWCHmqJESUhGwF-apple-wallet-white-3.mp4",
+  "y": 2023.0,
+  "sm": "/images/canvas/s/p-apple-wallet-white-3.webp"
+ },
+ {
+  "src": "/images/canvas/p-game-onifinal.webp",
+  "w": 1100,
+  "h": 1100,
+  "title": "Game oni",
+  "href": "/portfolio/",
+  "source": "Playground",
+  "meta": "3D & motion",
+  "video": "/playground/hdL9DcDVbO32TSTP-game-onifinal.mp4",
+  "videoHd": "/playground/hdL9DcDVbO32TSTP-game-onifinal.mp4",
+  "y": 2023.0,
+  "sm": "/images/canvas/s/p-game-onifinal.webp"
+ },
+ {
+  "src": "/images/canvas/p-metal3-final.webp",
+  "w": 1100,
+  "h": 1100,
+  "title": "Metal",
+  "href": "/portfolio/",
+  "source": "Playground",
+  "meta": "3D & motion",
+  "video": "/playground/lr2iA8EjKcRhDg1U-metal3-final.mp4",
+  "videoHd": "/playground/lr2iA8EjKcRhDg1U-metal3-final.mp4",
+  "y": 2023.0,
+  "sm": "/images/canvas/s/p-metal3-final.webp"
+ },
+ {
+  "src": "/images/canvas/p-glass-cube3.webp",
+  "w": 1100,
+  "h": 1100,
+  "title": "Glass cube",
+  "href": "/portfolio/",
+  "source": "Playground",
+  "meta": "3D & motion",
+  "video": "/playground/lwnHB7Q7y8bpx2iF-glass-cube3.mp4",
+  "videoHd": "/playground/lwnHB7Q7y8bpx2iF-glass-cube3.mp4",
+  "y": 2023.0,
+  "sm": "/images/canvas/s/p-glass-cube3.webp"
+ },
+ {
+  "src": "/images/canvas/p-layers2.webp",
+  "w": 1100,
+  "h": 1100,
+  "title": "Layers",
+  "href": "/portfolio/",
+  "source": "Playground",
+  "meta": "3D & motion",
+  "video": "/playground/nTmzl5CzTR2qZPkV-layers2.mp4",
+  "videoHd": "/playground/nTmzl5CzTR2qZPkV-layers2.mp4",
+  "y": 2023.0,
+  "sm": "/images/canvas/s/p-layers2.webp"
+ },
+ {
+  "src": "/images/canvas/p-new-blob2.webp",
+  "w": 1080,
+  "h": 1080,
+  "title": "New blob",
+  "href": "/portfolio/",
+  "source": "Playground",
+  "meta": "3D & motion",
+  "video": "/playground/nYD88DI5nHVCVQll-new-blob2.mp4",
+  "videoHd": "/playground/nYD88DI5nHVCVQll-new-blob2.mp4",
+  "y": 2023.0,
+  "sm": "/images/canvas/s/p-new-blob2.webp"
+ },
+ {
+  "src": "/images/canvas/p-arc.webp",
+  "w": 1080,
+  "h": 1080,
+  "title": "Arc",
+  "href": "/portfolio/",
+  "source": "Playground",
+  "meta": "3D & motion",
+  "video": "/playground/yZ0EA9h6EVQWPbPT-arc.mp4",
+  "videoHd": "/playground/yZ0EA9h6EVQWPbPT-arc.mp4",
+  "y": 2023.0,
+  "sm": "/images/canvas/s/p-arc.webp"
+ },
+ {
+  "src": "/images/canvas/d-14650757.webp",
+  "w": 1100,
+  "h": 825,
+  "title": "3D Frosted Glass Credit Cards",
+  "href": "https://dribbble.com/shots/14650757-3D-Frosted-Glass-Credit-Cards",
+  "source": "Dribbble",
+  "meta": "",
+  "full": "/images/canvas/full/d-14650757.webp",
+  "fw": 1600,
+  "y": 2021.0,
+  "sm": "/images/canvas/s/d-14650757.webp"
+ },
+ {
+  "src": "/images/canvas/d-14601518.webp",
+  "w": 1100,
+  "h": 825,
+  "title": "3D Virtual Cards Mockups",
+  "href": "https://dribbble.com/shots/14601518-3D-Virtual-Cards-Mockups",
+  "source": "Dribbble",
+  "meta": "",
+  "full": "/images/canvas/full/d-14601518.webp",
+  "fw": 1600,
+  "y": 2020.9,
+  "sm": "/images/canvas/s/d-14601518.webp"
+ },
+ {
+  "src": "/images/canvas/b-108167081.webp",
+  "w": 808,
+  "h": 632,
+  "title": "3D Translucent Credit Cards Mockups for Figma",
+  "href": "https://www.behance.net/gallery/108167081/3D-Translucent-Credit-Cards-Mockups-for-Figma",
+  "source": "Behance",
+  "meta": "",
+  "shots": [
+   {
+    "src": "/images/canvas/b-108167081.webp",
+    "w": 808,
+    "h": 632
+   },
+   {
+    "src": "/images/canvas/b/108167081-00.webp",
+    "w": 1280,
+    "h": 10934
+   },
+   {
+    "src": "/images/canvas/b/108167081-01.webp",
+    "w": 1280,
+    "h": 176
+   }
+  ],
+  "y": 2020.9,
+  "sm": "/images/canvas/s/b-108167081.webp",
+  "tools": [
+   "Figma",
+   "Blender 3D"
+  ],
+  "desc": "A set of 3D translucent credit card mockups for Figma, available on Gumroad and UI8.",
+  "name": "3D Translucent Credit Cards",
+  "tagline": "Mockups for Figma",
+  "short": "3D translucent credit card mockups for Figma.",
+  "indexGroup": "3d"
+ },
+ {
+  "src": "/images/canvas/b-90433865.webp",
+  "w": 808,
+  "h": 632,
+  "title": "DesignWays Conf Designs",
+  "href": "https://www.behance.net/gallery/90433865/DesignWays-Conf-Designs",
+  "source": "Behance",
+  "meta": "",
+  "full": "/images/canvas/full/b-90433865.webp",
+  "fw": 1600,
+  "shots": [
+   {
+    "src": "/images/canvas/b-90433865.webp",
+    "w": 808,
+    "h": 632,
+    "full": "/images/canvas/full/b-90433865.webp",
+    "fw": 1600
+   },
+   {
+    "src": "/images/canvas/b/90433865-00.webp",
+    "w": 1280,
+    "h": 6954
+   },
+   {
+    "src": "/images/canvas/b/90433865-01.webp",
+    "w": 1280,
+    "h": 7419
+   }
+  ],
+  "y": 2020.1,
+  "sm": "/images/canvas/s/b-90433865.webp",
+  "credits": [
+   {
+    "name": "Kacper Murzyn",
+    "url": "https://www.behance.net/kacpermurzyn"
+   },
+   {
+    "name": "Kamil Koziel",
+    "url": "https://www.behance.net/kamilkoziel"
+   },
+   {
+    "name": "Tomasz Osowski",
+    "url": "https://www.behance.net/3backup"
+   }
+  ],
+  "desc": "Key visuals and other design elements for the DesignWays conference we hosted in Kraków.",
+  "tools": [
+   "Figma",
+   "Cinema 4D",
+   "Redshift"
+  ],
+  "short": "Key visuals for the DesignWays conference in Kraków."
+ },
+ {
+  "src": "/images/canvas/d-9403994.webp",
+  "w": 1100,
+  "h": 825,
+  "title": "DesignWays Conf 3D Designs",
+  "href": "https://dribbble.com/shots/9403994-DesignWays-Conf-3D-Designs",
+  "source": "Dribbble",
+  "meta": "",
+  "full": "/images/canvas/full/d-9403994.webp",
+  "fw": 1600,
+  "y": 2020.0,
+  "sm": "/images/canvas/s/d-9403994.webp"
+ },
+ {
+  "src": "/images/canvas/d-9403747.webp",
+  "w": 1100,
+  "h": 825,
+  "title": "DesignWays Conf",
+  "href": "https://dribbble.com/shots/9403747-DesignWays-Conf",
+  "source": "Dribbble",
+  "meta": "",
+  "full": "/images/canvas/full/d-9403747.webp",
+  "fw": 1600,
+  "y": 2020.0,
+  "sm": "/images/canvas/s/d-9403747.webp"
+ },
+ {
+  "src": "/images/canvas/d-9333524.webp",
+  "w": 1100,
+  "h": 825,
+  "title": "Sweet Dribbblin'",
+  "href": "https://dribbble.com/shots/9333524-Sweet-Dribbblin",
+  "source": "Dribbble",
+  "meta": "",
+  "full": "/images/canvas/full/d-9333524.webp",
+  "fw": 1600,
+  "y": 2020.0,
+  "sm": "/images/canvas/s/d-9333524.webp"
+ },
+ {
+  "src": "/images/canvas/d-9052383.webp",
+  "w": 1100,
+  "h": 825,
+  "title": "XBOX Series X",
+  "href": "https://dribbble.com/shots/9052383-XBOX-Series-X",
+  "source": "Dribbble",
+  "meta": "",
+  "video": "/images/canvas/video/d-9052383.mp4",
+  "full": "/images/canvas/full/d-9052383.webp",
+  "fw": 1600,
+  "y": 2019.9,
+  "sm": "/images/canvas/s/d-9052383.webp"
+ },
+ {
+  "src": "/images/canvas/d-7134696.webp",
+  "w": 1100,
+  "h": 825,
+  "title": "Nimiq 3D Icons",
+  "href": "https://dribbble.com/shots/7134696-Nimiq-3D-Icons",
+  "source": "Dribbble",
+  "meta": "",
+  "full": "/images/canvas/full/d-7134696.webp",
+  "fw": 1600,
+  "y": 2019.7,
+  "sm": "/images/canvas/s/d-7134696.webp"
+ },
+ {
+  "src": "/images/canvas/d-7134796.webp",
+  "w": 1100,
+  "h": 825,
+  "title": "Blockchain Icon",
+  "href": "https://dribbble.com/shots/7134796-Blockchain-Icon",
+  "source": "Dribbble",
+  "meta": "",
+  "video": "/images/canvas/video/d-7134796.mp4",
+  "full": "/images/canvas/full/d-7134796.webp",
+  "fw": 1600,
+  "y": 2019.7,
+  "sm": "/images/canvas/s/d-7134796.webp"
+ },
+ {
+  "src": "/images/canvas/d-7134761.webp",
+  "w": 1100,
+  "h": 825,
+  "title": "Get Ready 4 Next BullRun",
+  "href": "https://dribbble.com/shots/7134761-Get-Ready-4-Next-BullRun",
+  "source": "Dribbble",
+  "meta": "",
+  "video": "/images/canvas/video/d-7134761.mp4",
+  "full": "/images/canvas/full/d-7134761.webp",
+  "fw": 1600,
+  "y": 2019.7,
+  "sm": "/images/canvas/s/d-7134761.webp"
+ },
+ {
+  "src": "/images/canvas/d-7134789.webp",
+  "w": 1100,
+  "h": 825,
+  "title": "Get Ready 4 Next BullRun",
+  "href": "https://dribbble.com/shots/7134789-Get-Ready-4-Next-BullRun",
+  "source": "Dribbble",
+  "meta": "",
+  "video": "/images/canvas/video/d-7134789.mp4",
+  "full": "/images/canvas/full/d-7134789.webp",
+  "fw": 1600,
+  "y": 2019.7,
+  "sm": "/images/canvas/s/d-7134789.webp"
+ },
+ {
+  "src": "/images/canvas/d-6542292.webp",
+  "w": 1100,
+  "h": 824,
+  "title": "CakeWallet Illustrations",
+  "href": "https://dribbble.com/shots/6542292-CakeWallet-Illustrations",
+  "source": "Dribbble",
+  "meta": "",
+  "full": "/images/canvas/full/d-6542292.webp",
+  "fw": 1600,
+  "y": 2019.3,
+  "sm": "/images/canvas/s/d-6542292.webp"
+ },
+ {
+  "src": "/images/canvas/d-6144122.webp",
+  "w": 1100,
+  "h": 813,
+  "title": "To the Moon!",
+  "href": "https://dribbble.com/shots/6144122-To-the-Moon",
+  "source": "Dribbble",
+  "meta": "",
+  "full": "/images/canvas/full/d-6144122.webp",
+  "fw": 1536,
+  "y": 2019.2,
+  "sm": "/images/canvas/s/d-6144122.webp"
+ },
+ {
+  "src": "/images/canvas/d-2759444.webp",
+  "w": 800,
+  "h": 600,
+  "title": "Trippy Burger",
+  "href": "https://dribbble.com/shots/2759444-Trippy-Burger",
+  "source": "Dribbble",
+  "meta": "",
+  "y": 2016.5,
+  "sm": "/images/canvas/s/d-2759444.webp",
+  "video": "/images/canvas/video/d-2759444.mp4",
+  "videoHd": "/images/canvas/video/d-2759444.mp4"
+ },
+ {
+  "src": "/images/canvas/d-2725481.webp",
+  "w": 800,
+  "h": 600,
+  "title": "Sky Jelly",
+  "href": "https://dribbble.com/shots/2725481-Sky-Jelly",
+  "source": "Dribbble",
+  "meta": "",
+  "y": 2016.4,
+  "sm": "/images/canvas/s/d-2725481.webp"
+ },
+ {
+  "src": "/images/canvas/d-2275436.webp",
+  "w": 800,
+  "h": 600,
+  "title": "Bank Robbery",
+  "href": "https://dribbble.com/shots/2275436-Bank-Robbery",
+  "source": "Dribbble",
+  "meta": "",
+  "y": 2015.6,
+  "sm": "/images/canvas/s/d-2275436.webp",
+  "video": "/images/canvas/video/d-2275436.mp4",
+  "videoHd": "/images/canvas/video/d-2275436.mp4"
+ },
+ {
+  "src": "/images/canvas/b-26503179.webp",
+  "w": 404,
+  "h": 316,
+  "title": "Roket",
+  "href": "https://www.behance.net/gallery/26503179/Roket",
+  "source": "Behance",
+  "meta": "",
+  "shots": [
+   {
+    "src": "/images/canvas/b-26503179.webp",
+    "w": 404,
+    "h": 316
+   },
+   {
+    "src": "/images/canvas/b/26503179-00.webp",
+    "w": 777,
+    "h": 1874
+   },
+   {
+    "src": "/images/canvas/b/26503179-01.webp",
+    "w": 865,
+    "h": 2179
+   },
+   {
+    "src": "/images/canvas/b/26503179-02.webp",
+    "w": 889,
+    "h": 4115
+   }
+  ],
+  "y": 2015.4,
+  "desc": "A health and fitness app I designed for a client who never ended up using the UI. I liked how it came out, so I'm sharing it.",
+  "credits": [
+   {
+    "name": "Boutaib Yassine"
+   }
+  ]
+ },
+ {
+  "src": "/images/canvas/d-2161982.webp",
+  "w": 800,
+  "h": 600,
+  "title": "Roket",
+  "href": "https://dribbble.com/shots/2161982-Roket",
+  "source": "Dribbble",
+  "meta": "",
+  "y": 2015.4,
+  "sm": "/images/canvas/s/d-2161982.webp",
+  "video": "/images/canvas/video/d-2161982.mp4",
+  "videoHd": "/images/canvas/video/d-2161982.mp4"
+ },
+ {
+  "src": "/images/canvas/d-1457487.webp",
+  "w": 800,
+  "h": 600,
+  "title": "#1 Low Poly Experiment",
+  "href": "https://dribbble.com/shots/1457487--1-Low-Poly-Experiment",
+  "source": "Dribbble",
+  "meta": "",
+  "y": 2014.1,
+  "sm": "/images/canvas/s/d-1457487.webp"
+ },
+ {
+  "src": "/images/canvas/d-1140040.webp",
+  "w": 800,
+  "h": 600,
+  "title": "Icon Wip",
+  "href": "https://dribbble.com/shots/1140040-Icon-Wip",
+  "source": "Dribbble",
+  "meta": "",
+  "y": 2013.5,
+  "sm": "/images/canvas/s/d-1140040.webp"
+ },
+ {
+  "src": "/images/canvas/b-7913999.webp",
+  "w": 404,
+  "h": 316,
+  "title": "Dream Journal Icons",
+  "href": "https://www.behance.net/gallery/7913999/Dream-Journal-Icons",
+  "source": "Behance",
+  "meta": "",
+  "shots": [
+   {
+    "src": "/images/canvas/b-7913999.webp",
+    "w": 404,
+    "h": 316
+   },
+   {
+    "src": "/images/canvas/b/7913999-00.webp",
+    "w": 800,
+    "h": 600
+   },
+   {
+    "src": "/images/canvas/b/7913999-01.webp",
+    "w": 800,
+    "h": 600
+   },
+   {
+    "src": "/images/canvas/b/7913999-02.webp",
+    "w": 800,
+    "h": 600
+   }
+  ],
+  "y": 2013.2,
+  "desc": "Three icons made for the Lucid Dream app; one of them is a concept for another app."
+ },
+ {
+  "src": "/images/canvas/d-1008799.webp",
+  "w": 800,
+  "h": 600,
+  "title": "LD App last icon",
+  "href": "https://dribbble.com/shots/1008799-LD-App-last-icon",
+  "source": "Dribbble",
+  "meta": "",
+  "y": 2013.2,
+  "sm": "/images/canvas/s/d-1008799.webp"
+ },
+ {
+  "src": "/images/canvas/d-998783.webp",
+  "w": 800,
+  "h": 600,
+  "title": "Dream Journall Icon",
+  "href": "https://dribbble.com/shots/998783-Dream-Journall-Icon",
+  "source": "Dribbble",
+  "meta": "",
+  "y": 2013.2,
+  "sm": "/images/canvas/s/d-998783.webp"
+ },
+ {
+  "src": "/images/canvas/b-6139009.webp",
+  "w": 404,
+  "h": 316,
+  "title": "Like a paper Ship",
+  "href": "https://www.behance.net/gallery/6139009/Like-a-paper-Ship",
+  "source": "Behance",
+  "meta": "",
+  "shots": [
+   {
+    "src": "/images/canvas/b-6139009.webp",
+    "w": 404,
+    "h": 316
+   },
+   {
+    "src": "/images/canvas/b/6139009-00.webp",
+    "w": 640,
+    "h": 408
+   },
+   {
+    "src": "/images/canvas/b/6139009-01.webp",
+    "w": 601,
+    "h": 98
+   }
+  ],
+  "y": 2012.9,
+  "desc": "Made for fun as a rebound on Dribbble."
+ },
+ {
+  "src": "/images/canvas/d-835510.webp",
+  "w": 400,
+  "h": 300,
+  "title": "Like a paper Ship",
+  "href": "https://dribbble.com/shots/835510-Like-a-paper-Ship",
+  "source": "Dribbble",
+  "meta": "",
+  "y": 2012.7
+ },
+ {
+  "src": "/images/canvas/d-833337.webp",
+  "w": 400,
+  "h": 300,
+  "title": "Singularity",
+  "href": "https://dribbble.com/shots/833337-Singularity",
+  "source": "Dribbble",
+  "meta": "",
+  "y": 2012.7
+ },
+ {
+  "src": "/images/canvas/d-832571.webp",
+  "w": 800,
+  "h": 600,
+  "title": "Lost Valley",
+  "href": "https://dribbble.com/shots/832571-Lost-Valley",
+  "source": "Dribbble",
+  "meta": "",
+  "y": 2012.7,
+  "sm": "/images/canvas/s/d-832571.webp"
+ }
+]
