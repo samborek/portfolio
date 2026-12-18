@@ -1532,10 +1532,31 @@ document.addEventListener('DOMContentLoaded', () => {
   };
 
   // Unicorn Studio Handler
-  if (window.UnicornStudio && !reducedMotion) {
+  // The SDK loads async (see layout.ejs) so it no longer holds back DOMContentLoaded;
+  // start it as soon as it arrives, whichever happens first.
+  const initUnicornStudio = () => {
+    if (!window.UnicornStudio || reducedMotion) return;
     enableDesktopUnicornScenes();
 
+    // Buttons show a CSS pill (.unicorn-btn::before) until their canvas has painted.
+    const markButtonsWhenPainted = () => {
+      document.querySelectorAll('.unicorn-btn').forEach(btn => {
+        const markLoaded = () => requestAnimationFrame(() => requestAnimationFrame(() => {
+          setTimeout(() => btn.classList.add('loaded'), 150);
+        }));
+        if (btn.querySelector('canvas')) return markLoaded();
+        const observer = new MutationObserver(() => {
+          if (!btn.querySelector('canvas')) return;
+          observer.disconnect();
+          markLoaded();
+        });
+        observer.observe(btn, { childList: true, subtree: true });
+        setTimeout(() => observer.disconnect(), 8000);
+      });
+    };
+
     UnicornStudio.init().then(() => {
+      markButtonsWhenPainted();
       document.querySelectorAll('.unicorn-scene').forEach(scene => {
         let sceneLoaded = false;
 
@@ -1649,6 +1670,28 @@ document.addEventListener('DOMContentLoaded', () => {
         }
       }, { passive: true });
     });
+  };
+
+  // WebGL setup is heavy; keep it out of the entrance animation (layout.ejs) so
+  // the entrance stays smooth. Buttons show their CSS pill in the meantime.
+  const afterEntrance = (callback) => {
+    const root = document.documentElement;
+    const isEntering = () => root.classList.contains('entrance-pending') || root.classList.contains('entrance-running');
+    if (!isEntering()) return callback();
+    const observer = new MutationObserver(() => {
+      if (isEntering()) return;
+      observer.disconnect();
+      callback();
+    });
+    observer.observe(root, { attributes: true, attributeFilter: ['class'] });
+  };
+
+  const startUnicornStudio = () => afterEntrance(initUnicornStudio);
+  if (window.UnicornStudio) {
+    startUnicornStudio();
+  } else {
+    const unicornScript = document.getElementById('unicorn-studio-sdk');
+    if (unicornScript) unicornScript.addEventListener('load', startUnicornStudio, { once: true });
   }
 
   // --- Sidebar & ScrollSpy ---

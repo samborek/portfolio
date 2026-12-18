@@ -968,6 +968,21 @@ body.index-page {
   }
 }
 
+/* layout.ejs holds the entrance on its first frame until the page is ready to
+   paint it, then lets it run; the layers are prepared only for that window. */
+html.entrance-pending body * {
+  animation-play-state: paused !important;
+}
+
+html.entrance-pending .index-page .sidebar-header,
+html.entrance-pending .index-page .sidebar-description-wrapper,
+html.entrance-pending .index-page .sidebar-cta-wrapper,
+html.entrance-running .index-page .sidebar-header,
+html.entrance-running .index-page .sidebar-description-wrapper,
+html.entrance-running .index-page .sidebar-cta-wrapper {
+  will-change: transform, opacity, filter;
+}
+
 /* Restore the entrance sequence with gentle motion and closely grouped starts. */
 .index-page .sidebar-accordion-toggle,
 .index-page .sidebar-social-icons a,
@@ -1098,6 +1113,28 @@ body.index-page {
 [data-theme="dark"] .sidebar .unicorn-btn canvas {
   /* Keep dark/black on dark mode - no inversion needed */
   filter: none !important;
+}
+
+/* Static pill under the label until the WebGL canvas has painted (main.js adds
+   .loaded). Also the button's look when WebGL is off or motion is reduced.
+   Insets match the pill drawn inside button.json / button-sidebar.json. */
+.unicorn-btn::before {
+  content: '';
+  position: absolute;
+  inset: 16.5% 11.75% 16.5% 8%;
+  border-radius: 999px;
+  background: #000;
+  pointer-events: none;
+  transition: opacity 0.3s ease-out;
+}
+
+[data-theme="dark"] .unicorn-btn::before,
+#connect .unicorn-btn::before {
+  background: #fff;
+}
+
+.unicorn-btn.loaded::before {
+  opacity: 0;
 }
 
 /* Text styling for both modes */

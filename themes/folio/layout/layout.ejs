@@ -165,6 +165,38 @@
             }
         })();
 
+        // Hold the CSS entrance animations (paused on their first frame, see style.css)
+        // until the page content is styled and its fonts are in, so a cold first load
+        // plays them on screen instead of while the browser is still busy loading.
+        (function () {
+            if (window.folioReducedMotion) return;
+            const root = document.documentElement;
+            root.classList.add('entrance-pending');
+            let started = false;
+            let waiting = false;
+            const start = () => {
+                if (started) return;
+                started = true;
+                requestAnimationFrame(() => requestAnimationFrame(() => {
+                    root.classList.remove('entrance-pending');
+                    root.classList.add('entrance-running');
+                    setTimeout(() => root.classList.remove('entrance-running'), 1200);
+                }));
+            };
+            const whenReady = () => {
+                if (waiting) return;
+                waiting = true;
+                const fonts = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
+                Promise.race([fonts, new Promise(resolve => setTimeout(resolve, 600))]).then(start);
+            };
+            // Called right after the page markup (below), once style.css has applied:
+            // no need to wait for the scripts and images that follow it.
+            window.folioEntranceReady = whenReady;
+            document.addEventListener('DOMContentLoaded', whenReady, { once: true });
+            // Never keep the page waiting longer than this, even if a script is slow or fails.
+            setTimeout(start, 3000);
+        })();
+
     </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no">
     <title>
@@ -199,6 +231,11 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
+    <!-- Heading font weights used above the fold: fetch now instead of after style.css -->
+    <link rel="preload" href="/font/CalSans/CalSansUI-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/font/CalSans/CalSansUI-Bold.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/font/CalSans/CalSansUI-Medium.woff2" as="font" type="font/woff2" crossorigin>
+
     <!-- Preload skeleton thumbnail -->
     <link rel="preload" href="/images/work/hydrationblur.jpg" as="image">
 
@@ -223,6 +260,7 @@
     <main class="main-content">
         <%- body %>
     </main>
+    <script>window.folioEntranceReady && window.folioEntranceReady();</script>
 
     <% if (!is_home()) { %>
         <footer class="site-footer">
@@ -262,7 +300,7 @@
             <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
 
             <!-- Unicorn Studio SDK -->
-            <script src="/js/unicorn/unicornStudio.umd.js"></script>
+            <script id="unicorn-studio-sdk" src="/js/unicorn/unicornStudio.umd.js" async></script>
             <%- js('js/embla-carousel') %>
                 <%- js('js/main') %>
 </body>
