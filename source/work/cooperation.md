@@ -1,4 +1,5 @@
 ---
+updated: 2026-06-02
 title: Offer
 layout: page
 meta_title: Product Design Offer

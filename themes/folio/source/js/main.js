@@ -155,6 +155,9 @@ document.addEventListener('DOMContentLoaded', () => {
   document.addEventListener('click', (e) => {
     const link = e.target.closest('a');
     if (!link) return;
+    // Links that act in place (e.g. the collaborate toggle, which keeps a real
+    // href for crawlers) have already cancelled the click: don't navigate.
+    if (e.defaultPrevented) return;
 
     const url = link.href;
     const isInternal = url &&

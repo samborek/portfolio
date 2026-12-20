@@ -1,4 +1,5 @@
 ---
+updated: 2026-12-18
 title: Basilisk
 short_title: Basilisk
 layout: project

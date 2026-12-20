@@ -1,4 +1,5 @@
 ---
+updated: 2026-06-27
 title: Plaant
 short_title: Plaant
 layout: project

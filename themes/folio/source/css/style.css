@@ -10,6 +10,13 @@
 
 /* Custom Fonts */
 
+/* Build adds intrinsic width/height to <img> (scripts/image-dimensions.js) so
+   space is reserved before load. Zero specificity: any other rule still wins,
+   this only stops the height attribute from acting as a fixed height. */
+:where(img[width][height]) {
+  height: auto;
+}
+
 @font-face {
   font-family: 'CalSansUI';
   src: url('/font/CalSans/CalSansUI-Regular.woff2') format('woff2');
@@ -4481,6 +4488,12 @@ body.project-page {
 
 .page-header .section-header {
   --section-header-gap: var(--space-md);
+}
+
+/* Offer page: the markdown title is an h2 (the page title is the only h1);
+   keep the size it had as an h1. */
+.page-content > h2:first-child {
+  font-size: 2em;
 }
 
 .page-content {

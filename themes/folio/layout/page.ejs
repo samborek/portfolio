@@ -17,6 +17,6 @@
     </header>
 
     <div class="page-content">
-        <%- page.content %>
+        <%- (page.content || '').replace(/<h1(\s|>)/g, '<h2$1').replace(/<\/h1>/g, '</h2>') %>
     </div>
 </article>

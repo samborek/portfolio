@@ -27,6 +27,7 @@
                 jobTitle: 'Senior Product Designer',
                 description: 'Senior product designer, UI/UX designer, startup design partner, and AI-assisted design engineering collaborator based in Poland, working from Krakow on digital products, design systems, fintech, crypto, Web3, SaaS, mobile apps, web apps, and prototypes.',
                 url: siteUrl + '/',
+                image: siteUrl + '/images/avatar.jpg',
                 email: theme.email || theme.connect?.email || 'contact@msambora.com',
                 address: {
                     '@type': 'PostalAddress',
@@ -142,8 +143,19 @@
             url: canonicalUrl,
             image: metaImage,
             creator: { '@id': siteUrl + '/#person' },
+            ...(page.year ? { dateCreated: String(page.year) } : {}),
+            ...(page.category ? { genre: page.category } : {}),
+            ...(page.client ? { sourceOrganization: { '@type': 'Organization', name: page.client } } : {}),
             mainEntityOfPage: { '@id': canonicalUrl + '#webpage' },
             ...(page.website ? { about: { '@type': 'WebSite', name: page.title, url: page.website } } : {})
+        });
+        if (!isHomePage) jsonLdGraph.push({
+            '@type': 'BreadcrumbList',
+            '@id': canonicalUrl + '#breadcrumb',
+            itemListElement: [
+                { '@type': 'ListItem', position: 1, name: 'Portfolio', item: siteUrl + '/' },
+                { '@type': 'ListItem', position: 2, name: page.meta_title || page.title, item: canonicalUrl }
+            ]
         });
         const structuredData = {
             '@context': 'https://schema.org',
@@ -216,6 +228,8 @@
     <meta property="og:title" content="<%= metaTitle %>">
     <meta property="og:description" content="<%= metaDescription %>">
     <meta property="og:image" content="<%= metaImage %>">
+    <meta property="og:image:alt" content="<%= pageTitle || config.title %>">
+    <meta property="og:locale" content="en_US">
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image">
@@ -240,6 +254,10 @@
     <link rel="preload" href="/images/work/hydrationblur.jpg" as="image">
 
     <!-- Favicons -->
+    <link rel="icon" href="/favicon.ico" sizes="48x48">
+    <link rel="icon" type="image/png" sizes="192x192" href="/images/favicon-192x192.png">
+    <link rel="icon" type="image/png" sizes="96x96" href="/images/favicon-96x96.png">
+    <link rel="icon" type="image/png" sizes="48x48" href="/images/favicon-48x48.png">
     <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16.png">
     <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png">

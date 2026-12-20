@@ -1,4 +1,5 @@
 ---
+updated: 2026-12-18
 title: HydraDX
 short_title: HydraDX
 layout: project
