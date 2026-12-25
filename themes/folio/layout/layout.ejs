@@ -263,7 +263,9 @@
 
     <!-- Styles -->
     <%# Local preview only: a new address after every edit, so phones never keep an old script or stylesheet. Builds stay as they were. %>
-    <% const fresh = tag => typeof env !== 'undefined' && /^s/.test(env.cmd || '') ? tag.replace(/\.(js|css)"/, `.$1?v=${Date.now()}"`) : tag; %>
+    <%  // The number is the time of the last edit, the same on every page, so opening another page reuses the files
+        const editTime = file => { try { return Math.round(process.getBuiltinModule('fs').statSync(`${config.theme_dir || process.cwd() + '/themes/' + config.theme + '/'}source${file}`).mtimeMs); } catch (e) { return Date.now(); } };
+        const fresh = tag => typeof env !== 'undefined' && /^s/.test(env.cmd || '') ? tag.replace(/"(\/[^"]+\.(?:js|css))"/, (m, file) => `"${file}?v=${editTime(file)}"`) : tag; %>
     <%- fresh(css('css/style')) %>
     <% if (page.layout === 'project') { %><%- fresh(css('css/hold-zoom')) %><% } %>
     <%- css('css/reduced-motion') %>

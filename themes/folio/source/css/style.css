@@ -1033,6 +1033,19 @@ html.entrance-running .index-page .sidebar-cta-wrapper {
   animation-delay: 0.38s;
 }
 
+/* Project pages open with a click, so their entrance is the same but quicker */
+.project-page .project-header-top,
+.project-page .header-content-centered,
+.project-page .project-content,
+.project-page .project-image-stack,
+.project-page .project-gallery {
+  animation-duration: 0.45s;
+}
+.project-page .header-content-centered { animation-delay: 0.02s; }
+.project-page .project-content { animation-delay: 0.08s; }
+.project-page .project-image-stack,
+.project-page .project-gallery { animation-delay: 0.12s; }
+
 #project-0 .project-info {
   animation: folioTopContentInFlat 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both;
 }
@@ -5342,6 +5355,19 @@ body.project-page {
   max-width: 100%;
 }
 
+/* Laptops and up: the credits run as wide as the images below, the text above them keeps its narrow column */
+@media (min-width: 1024px) {
+  .project-page .project-content {
+    max-width: none;
+    padding-inline: 0;
+  }
+
+  .project-page .project-body > :not(.project-credits) {
+    max-width: min(56rem, 100% - 2 * var(--space-lg));
+    margin-inline: auto;
+  }
+}
+
 .project-page .project-body p {
   font-size: var(--size-md);
   line-height: 1.6;
@@ -5427,11 +5453,16 @@ body.project-page {
   gap: 0.5rem;
 }
 
+/* A step quieter than the text above it, so the two don't blend together */
 .scope-pill {
   font-size: var(--size-xs);
-  color: var(--color-text-muted);
+  color: #808080;
   font-weight: 500;
   letter-spacing: 0.04em;
+}
+
+[data-theme="dark"] .scope-pill {
+  color: #707070;
 }
 
 /* Scope reads as a list: "Design System, Design Tokens, UI/UX Design" */

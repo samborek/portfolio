@@ -12,9 +12,9 @@ hero_image: /images/work/hydration_1.webp
 mobile_first_slide: /images/work/hydration_1.webp
 preview_extra:
   - /images/work/hydration_1.webp
-# Trial: static image plus raw WebGL shader. Revert first carousel item to
-# /images/work/hydration.json and remove shader_effect to restore Unicorn.
-shader_effect: soft-ripple
+# Water ripples on the laptop slide: off, because they drew the picture softer than the still.
+# Remove the # to turn them back on (settings below).
+# shader_effect: soft-ripple
 # Hexo dev server applies these after save/refresh; static /public output needs `npm run build`.
 shader_settings:
   # Overall image displacement strength. Higher = more watery/smeared image movement.
@@ -45,18 +45,24 @@ shader_settings:
   ripple_smoothing: 0.7
   # RGB channel split near active distortion. Higher = stronger chromatic fringe.
   chromatic_aberration: 0.23
-# Project page starts from the second slide; the home carousel still opens with the first.
-hide_first_slide: true
 # Phones: the product screens are zoomed squares you can drag around (desktop unchanged).
 mobile_drag: true
 # Home slider: the text under it follows the active slide. Slides with a `note` show that note,
 # the others show the intro below the front matter. `home_caption: { title, text }` overrides one slide on home only.
 carousel:
-  - /images/work/hydration_1.webp
-  # Cans, icons and social posts come right after the first slide, so they show up on its right. The last slide of this list is on its left.
+  # Opens the main slider with "Hydration" and the intro under it. On the project page it follows the social posts.
+  - light: /images/work/hydration_5.webp
+    dark: /images/work/hydration_5_dark.webp
+    page_order: 3
+  # Laptop in the pool, a plain still. shader: the slide that gets the water ripples when shader_effect (above) is on.
+  - light: /images/work/hydration_1.webp
+    shader: true
+    image_scale: 1 # no 5% zoom, so the top edge of the laptop stays in the picture
+    home_only: true
+  # Cans and icons follow, on the right. The last slide of this list shows on the left of the first one.
   # 3D cans, drawn live by js/cans.js (no video): they follow the pointer, and a click on the project page brings the next flavours.
   # The still shows first. Shape and light come from the YesWeCan renderer; bake scripts: HydrationProjects/portfolio-caps/live/cans.
-  # page_order: place at the top of the project page. Remove all three to put these sections back at the bottom.
+  # page_order: place at the top of the project page. The slides without it follow in list order.
   - light: /images/work/hydration_8_cans_still.webp
     still_mobile: /images/work/hydration_8_cans_still_mobile.webp
     # Phones on the main page: the slide is square, so the cans stand closer together
@@ -71,7 +77,7 @@ carousel:
       text: "Hydration’s cans used to come from a 3D studio. The work was great, but marketing needed lower costs and faster iterations. So <strong>I&nbsp;built my own 3D renderer</strong> in Three.js: drop in a new label, pick an angle and export campaign-ready cans."
   - light: /images/work/hydration_7_icons.svg
     dark: /images/work/hydration_7_icons_dark.svg
-    page_order: 3
+    page_order: 4
     # Phones on the project page: square, with bigger icons. The home carousel keeps the wide one.
     mobile:
       light: /images/work/hydration_7_icons_mobile.svg
@@ -80,23 +86,6 @@ carousel:
     note:
       title: "Custom 3D icons"
       text: "I first made the icons by hand in <strong>Figma and Blender</strong>. Later I built my own <strong>Blender skill</strong>: AI models each new icon in 3D and renders it there, instead of generating a flat image."
-  # The ten social posts as one picture (made by HydrationProjects/portfolio-social-slide/make.py).
-  # home_only: the project page has the swipeable row of posts instead (social_strip below), with the same title and text.
-  - light: /images/work/hydration_9_social.webp
-    dark: /images/work/hydration_9_social_dark.webp
-    mobile:
-      light: /images/work/hydration_9_social_mobile.webp
-      dark: /images/work/hydration_9_social_mobile_dark.webp
-    home_only: true
-    # Main page: the posts drift slowly up and down in columns, instead of the still picture above (index.ejs, .social-wall in style.css).
-    # Each name is hydration_social_<name>_wall.webp (560 px copies). wide: desktop, square: phones. With reduced motion the columns stand still.
-    social_wall:
-      wide: [["01_spy", "08_gigahdx"], ["05_zec", "02_giga", "07_bil"], ["04_btc-juicer", "03_hype"], ["10_apyusd", "09_stablecoins", "06_eurc"]]
-      square: [["05_zec", "08_gigahdx", "01_spy"], ["06_eurc", "02_giga", "07_bil", "10_apyusd"], ["03_hype", "04_btc-juicer", "09_stablecoins"]]
-    home_caption:
-      title: &wild_title "Cans in the wild"
-      # The cans on their own, then as references for AI scenes; <strong> marks the uses.
-      text: &wild_text "New listings get their own flavour. The cans work on their own in <strong>launch posts</strong>, <strong>group shots</strong> and <strong>videos</strong>. As references, they also make <strong>AI&nbsp;scenes</strong> more precise."
   - light: /images/work/hydration_looper_strategies.webp
     dark: /images/work/hydration_looper_strategies_dark.webp
     # Main page: headline and text under all the product screens. The first slide keeps "Hydration" and the intro.
@@ -131,12 +120,27 @@ carousel:
   - light: /images/work/hydration_4.webp
     dark: /images/work/hydration_4_dark.webp
     home_caption: *ui
-  - light: /images/work/hydration_5.webp
-    dark: /images/work/hydration_5_dark.webp
-    home_caption: *ui
   # Hidden: the still icons are now part of the moving ones below. Uncomment to bring the slide back.
   # - light: /images/work/hydration_6.jpg
   #   dark: /images/work/hydration_6_dark.jpg
+  # Last in the main slider
+  # The ten social posts as one picture (made by HydrationProjects/portfolio-social-slide/make.py).
+  # home_only: the project page has the swipeable row of posts instead (social_strip below), with the same title and text.
+  - light: /images/work/hydration_9_social.webp
+    dark: /images/work/hydration_9_social_dark.webp
+    mobile:
+      light: /images/work/hydration_9_social_mobile.webp
+      dark: /images/work/hydration_9_social_mobile_dark.webp
+    home_only: true
+    # Main page: the posts drift slowly up and down in columns, instead of the still picture above (index.ejs, .social-wall in style.css).
+    # Each name is hydration_social_<name>_wall.webp (560 px copies). wide: desktop, square: phones. With reduced motion the columns stand still.
+    social_wall:
+      wide: [["01_spy", "08_gigahdx"], ["05_zec", "02_giga", "07_bil"], ["04_btc-juicer", "03_hype"], ["10_apyusd", "09_stablecoins", "06_eurc"]]
+      square: [["05_zec", "08_gigahdx", "01_spy"], ["06_eurc", "02_giga", "07_bil", "10_apyusd"], ["03_hype", "04_btc-juicer", "09_stablecoins"]]
+    home_caption:
+      title: &wild_title "Cans in the wild"
+      # The cans on their own, then as references for AI scenes; <strong> marks the uses.
+      text: &wild_text "New listings get their own flavour. The cans work on their own in <strong>launch posts</strong>, <strong>group shots</strong> and <strong>videos</strong>. As references, they also make <strong>AI&nbsp;scenes</strong> more precise."
 # Social posts with the cans, from the Social Media file in Figma. Project page only.
 social_strip:
   page_order: 2

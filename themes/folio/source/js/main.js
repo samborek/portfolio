@@ -177,9 +177,8 @@ document.addEventListener('DOMContentLoaded', () => {
       pageCover.offsetHeight;
       pageCover.style.opacity = '1';
 
-      setTimeout(() => {
-        window.location.href = url;
-      }, 150); // Fast 150ms exit
+      // Load right away: the cover fades in while the browser waits for the next page
+      window.location.href = url;
     }
   });
 
@@ -194,11 +193,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // --- Performance: Instant Link Prefetching ---
   const prefetchUrls = new Set();
-  document.addEventListener('mouseover', (e) => {
-    const link = e.target.closest('a');
-    if (!link) return;
-
-    const url = link.href;
+  const prefetch = (link) => {
+    const url = link && link.href;
     if (url && url.startsWith(window.location.origin) && !prefetchUrls.has(url) && !url.includes('#')) {
       const prefetchLink = document.createElement('link');
       prefetchLink.rel = 'prefetch';
@@ -206,7 +202,17 @@ document.addEventListener('DOMContentLoaded', () => {
       document.head.appendChild(prefetchLink);
       prefetchUrls.add(url);
     }
-  }, { passive: true });
+  };
+  document.addEventListener('mouseover', (e) => prefetch(e.target.closest('a')), { passive: true });
+  // Touch screens have no hover: fetch a project page (about 10 KB) once its link has been on screen for a moment
+  if (window.matchMedia('(hover: none)').matches && window.IntersectionObserver && !navigator.connection?.saveData) {
+    const waiting = new Map();
+    const inView = new IntersectionObserver((entries) => entries.forEach(({ target, isIntersecting }) => {
+      clearTimeout(waiting.get(target));
+      if (isIntersecting) waiting.set(target, setTimeout(() => { inView.unobserve(target); prefetch(target); }, 300));
+    }));
+    document.querySelectorAll('a[href*="/work/"]:not([target])').forEach((link) => inView.observe(link));
+  }
 
   // --- Theme Toggle ---
   const themeToggles = document.querySelectorAll('.theme-toggle'); // project pages have two

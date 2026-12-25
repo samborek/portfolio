@@ -214,11 +214,13 @@ src="<%- previewSrcs[0] || '' %>"
                                                                         && slideIndex===0) ?
                                                                         `style="\--carousel-object-position:${project.carousel_first_object_position};"
                                                                         ` : '' ; %>
+                                                                    <%# The slide with the shader and the phone still: the first one, or the one marked `shader: true` %>
+                                                                    <% const isLeadSlide = project.carousel.some(function(i) { return i && i.shader; }) ? Boolean(imgUrl && imgUrl.shader) : slideIndex === 0; %>
                                                                     <% const mobileStaticItem=(project.mobile_first_slide
-                                                                        && slideIndex===0) ? project.mobile_first_slide :
+                                                                        && isLeadSlide) ? project.mobile_first_slide :
                                                                         null; %>
                                                                         <div class="<%= useCustomShaderCarousel ? 'custom-shader-slide' : 'embla__slide' %><%= (!project.preview_slideshow && slideIndex === 0) ? ' is-active-slide' : '' %>" data-caption="<%= captionIndexFor(imgUrl) %>" <%=firstStyle %>>
-                                                                            <div class="project-slide-item<%= mobileStaticItem ? ' has-mobile-static-first' : '' %>">
+                                                                            <div class="project-slide-item<%= mobileStaticItem ? ' has-mobile-static-first' : '' %>"<% if (imgUrl && imgUrl.image_scale) { %> style="--carousel-image-scale:<%= imgUrl.image_scale %>;"<% } %>>
                                                                                 <% const isObject=typeof
                                                                                     imgUrl==='object' && imgUrl !==null;
                                                                                     const lightItem=isObject ?
@@ -271,7 +273,7 @@ src="<%- previewSrcs[0] || '' %>"
                                                                                             </div>
                                                                                         </div>
                                                                                         <% } else { %>
-                                                                                            <% const useShaderImage = project.shader_effect && slideIndex === 0 && !darkItem; %>
+                                                                                            <% const useShaderImage = project.shader_effect && isLeadSlide && !darkItem; %>
                                                                                             <% if (useShaderImage) { %>
                                                                                                 <% if (mobileStaticItem) { %>
                                                                                                     <div class="image-container mobile-static-first-slide loaded">
