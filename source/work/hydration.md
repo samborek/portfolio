@@ -50,11 +50,7 @@ mobile_drag: true
 # Home slider: the text under it follows the active slide. Slides with a `note` show that note,
 # the others show the intro below the front matter. `home_caption: { title, text }` overrides one slide on home only.
 carousel:
-  # Opens the main slider with "Hydration" and the intro under it. On the project page it follows the social posts.
-  - light: /images/work/hydration_5.webp
-    dark: /images/work/hydration_5_dark.webp
-    page_order: 3
-  # Laptop in the pool, a plain still. shader: the slide that gets the water ripples when shader_effect (above) is on.
+  # Laptop in the pool, a plain still. Opens the main slider with "Hydration" and the intro under it. shader: the slide that gets the water ripples when shader_effect (above) is on.
   - light: /images/work/hydration_1.webp
     shader: true
     image_scale: 1 # no 5% zoom, so the top edge of the laptop stays in the picture
@@ -77,7 +73,7 @@ carousel:
       text: "Hydration’s cans used to come from a 3D studio. The work was great, but marketing needed lower costs and faster iterations. So <strong>I&nbsp;built my own 3D renderer</strong> in Three.js: drop in a new label, pick an angle and export campaign-ready cans."
   - light: /images/work/hydration_7_icons.svg
     dark: /images/work/hydration_7_icons_dark.svg
-    page_order: 4
+    page_order: 3
     # Phones on the project page: square, with bigger icons. The home carousel keeps the wide one.
     mobile:
       light: /images/work/hydration_7_icons_mobile.svg
@@ -86,12 +82,21 @@ carousel:
     note:
       title: "Custom 3D icons"
       text: "I first made the icons by hand in <strong>Figma and Blender</strong>. Later I built my own <strong>Blender skill</strong>: AI models each new icon in 3D and renders it there, instead of generating a flat image."
-  - light: /images/work/hydration_looper_strategies.webp
-    dark: /images/work/hydration_looper_strategies_dark.webp
+  # Wallet: right after the icons, in the main slider and on the project page
+  - light: /images/work/hydration_5.webp
+    dark: /images/work/hydration_5_dark.webp
+    page_order: 4
     # Main page: headline and text under all the product screens. The first slide keeps "Hydration" and the intro.
     home_caption: &ui
       title: "UI & design system"
       text: "Created the UI and design system for the whole platform: all its pages, on desktop and mobile, built on one shared set of components and design tokens."
+  # Staking dashboard: second product screen, after the wallet
+  - light: /images/work/hydration_4.webp
+    dark: /images/work/hydration_4_dark.webp
+    home_caption: *ui
+  - light: /images/work/hydration_looper_strategies.webp
+    dark: /images/work/hydration_looper_strategies_dark.webp
+    home_caption: *ui
   - light: /images/work/hydration_looper_main.webp
     dark: /images/work/hydration_looper_main_dark.webp
     home_caption: *ui
@@ -117,9 +122,6 @@ carousel:
   - light: /images/work/hydration_3.webp
     dark: /images/work/hydration_3_dark.webp
     home_caption: *ui
-  - light: /images/work/hydration_4.webp
-    dark: /images/work/hydration_4_dark.webp
-    home_caption: *ui
   # Hidden: the still icons are now part of the moving ones below. Uncomment to bring the slide back.
   # - light: /images/work/hydration_6.jpg
   #   dark: /images/work/hydration_6_dark.jpg
@@ -138,9 +140,9 @@ carousel:
       wide: [["01_spy", "08_gigahdx"], ["05_zec", "02_giga", "07_bil"], ["04_btc-juicer", "03_hype"], ["10_apyusd", "09_stablecoins", "06_eurc"]]
       square: [["05_zec", "08_gigahdx", "01_spy"], ["06_eurc", "02_giga", "07_bil", "10_apyusd"], ["03_hype", "04_btc-juicer", "09_stablecoins"]]
     home_caption:
-      title: &wild_title "Cans in the wild"
-      # The cans on their own, then as references for AI scenes; <strong> marks the uses.
-      text: &wild_text "New listings get their own flavour. The cans work on their own in <strong>launch posts</strong>, <strong>group shots</strong> and <strong>videos</strong>. As references, they also make <strong>AI&nbsp;scenes</strong> more precise."
+      title: &wild_title "Cans for social media"
+      # Who did what first (cans: me, posts: the social team), then where the cans ended up; <strong> marks the key words.
+      text: &wild_text "I <strong>produced the cans</strong>, the social team gave them a life of their own: <strong>launch posts</strong>, <strong>group shots</strong>, <strong>videos</strong> and even <strong>AI&nbsp;scenes</strong> built from my renders."
 # Social posts with the cans, from the Social Media file in Figma. Project page only.
 social_strip:
   page_order: 2

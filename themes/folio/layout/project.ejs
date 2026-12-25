@@ -27,55 +27,43 @@
                             </a>
                         <% } %>
                     </div>
-
-                    <!-- Centered Header Content (Default Now) -->
-                    <div class="header-content-centered" style="display: flex;">
-                        <h1 class="project-title-centered">
-                            <%= page.title %>
-                        </h1>
-                        <div class="centered-intro-wrapper">
-                            <p class="centered-intro">
-                                <%= page.intro || '' %>
-                            </p>
-                        </div>
-                    </div>
                 </header>
 
 
                 <div class="project-content">
                     <div class="project-body">
-                        <%- page.content %>
-                            <% if (page.scope) { %>
-                                <% const scopes = Array.isArray(page.scope) ? page.scope : String(page.scope).split(','); %>
-                                <div class="project-scope">
-                                    <% scopes.forEach(function(scope) { %><span class="scope-pill"><%= scope.trim() %></span> <% }); %>
+                        <%# Left: title and text. Right: scope, credits and anything extra, each with its icon (.project-hero in style.css).
+                            Extra ones go in the front matter as facts: [{ title: Role, text: Lead Product Designer }]. Icons by title: _partial/hugeicon.ejs %>
+                        <% const facts = [];
+                        const scopes = !page.scope ? [] : [].concat(Array.isArray(page.scope) ? page.scope : String(page.scope).split(',')).map(function(item) { return item.trim().replace(/ /g, '\u00a0'); });
+                        if (scopes.length) facts.push({ title: 'Scope', text: scopes.join(', ') });
+                        if (page.credits) facts.push({ title: 'Credits', people: Array.isArray(page.credits) ? page.credits : [{ name: page.credits }] });
+                        if (page.personal) facts.push({ title: 'Personal project', quiet: true }); // one small line, no text under it
+                        facts.push.apply(facts, page.facts || []); %>
+                        <div class="project-hero">
+                            <h1 class="hero-title"><%= page.title %></h1>
+                            <div class="hero-main">
+                                <% if (page.intro) { %><p class="hero-intro"><%= page.intro %></p><% } %>
+                                <%- page.content %>
+                            </div>
+                            <% if (facts.length) { %>
+                                <div class="hero-facts">
+                                    <% facts.forEach(function(fact) { %>
+                                        <section class="hero-fact<%= fact.quiet ? ' hero-fact--quiet' : '' %>">
+                                            <%- partial('_partial/hugeicon', { name: fact.title.toLowerCase() }) %>
+                                            <h2><%= fact.title %></h2>
+                                            <% if (!fact.quiet) { %><div class="hero-fact-text">
+                                                <% if (fact.people) { fact.people.forEach(function(person) { %>
+                                                    <p><% if (person.role) { %><%= person.role.replace(/-/g, '\u2011') %>: <% } %><strong><%= person.name %></strong></p>
+                                                <% }); } else { %>
+                                                    <p><%= fact.text %></p>
+                                                <% } %>
+                                            </div><% } %>
+                                        </section>
+                                    <% }); %>
                                 </div>
                             <% } %>
-                            <% if (page.credits) { %>
-                                <div class="project-credits">
-                                    <h4 class="credits-heading">Credits</h4>
-                                    <div class="credits-list">
-                                        <% if (Array.isArray(page.credits)) { %>
-                                            <% page.credits.forEach(function(credit) { %>
-                                                <div class="credits-row">
-                                                    <span class="credit-role">
-                                                        <%= credit.role %>
-                                                    </span>
-                                                    <span class="credit-name">
-                                                        <%= credit.name %>
-                                                    </span>
-                                                </div>
-                                                <% }); %>
-                                                    <% } else { %>
-                                                        <div class="credits-row">
-                                                            <span class="credit-name">
-                                                                <%= page.credits %>
-                                                            </span>
-                                                        </div>
-                                                        <% } %>
-                                    </div>
-                                </div>
-                                <% } %>
+                        </div>
 
                                     <% if (false && (page.problem || page.solution)) { %>
                                         <div class="project-details--top">

@@ -83,9 +83,10 @@ carousel:
     piece: knot
     alt: "Gradient knot with thin orbit lines"
 role: 3D Design, Motion
+personal: true # quiet "Personal" beside the title on the main page, "Personal project" next to the scope on its own page
 tech: Spline
 intro: "Black, neon and a bit of motion"
-solution: "Personal 3D series made in Spline: gradient objects and a GradiMals bunny, each with its own motion. Here they run live in the browser."
+solution: "3D series made in Spline: gradient objects and a GradiMals bunny, each with its own motion. Here they run live in the browser."
 scope:
   - 3D Design
   - Motion

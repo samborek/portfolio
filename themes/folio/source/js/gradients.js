@@ -150,14 +150,15 @@ precision highp float;uniform sampler2D tN,tD;uniform vec4 q;out vec4 C;void mai
   let gl, P, U = {}, empty, shapes, data;
   const use = p => { gl.useProgram(p.p); U = p.u; };
   const canvas = document.createElement('canvas');
-  const setup = file => {
+  const calm = window.folioCalm || (job => job()), each = calm.each || ((list, run) => list.map(run)); let onScreen = () => false; // calm.js: heavy work runs in small steps while nobody scrolls
+  const setup = async file => {
     const size = new DataView(file).getUint32(0, true), json = JSON.parse(new TextDecoder().decode(new Uint8Array(file, 4, size))), buffer = file, start = 4 + size;
-    data = json; gl = canvas.getContext('webgl2', { alpha: false, antialias: false, depth: false }); if (!gl) return false;
+    data = json; gl = await calm(() => canvas.getContext('webgl2', { alpha: false, antialias: false, depth: false }), onScreen); if (!gl) return false;
     if ('drawingBufferColorSpace' in gl) gl.drawingBufferColorSpace = 'display-p3'; // Spline draws in this wider colour range too
-    const build = (vs, fs) => { const p = gl.createProgram(), u = {}; [[gl.VERTEX_SHADER, vs], [gl.FRAGMENT_SHADER, fs]].forEach(([t, s]) => { const x = gl.createShader(t); gl.shaderSource(x, s); gl.compileShader(x); if (!gl.getShaderParameter(x, gl.COMPILE_STATUS)) console.error(gl.getShaderInfoLog(x)); gl.attachShader(p, x); });
+    const build = calm.program ? (vs, fs) => calm.program(gl, vs, fs, ['p', 'n'], onScreen) : (vs, fs) => { const p = gl.createProgram(), u = {}; [[gl.VERTEX_SHADER, vs], [gl.FRAGMENT_SHADER, fs]].forEach(([t, s]) => { const x = gl.createShader(t); gl.shaderSource(x, s); gl.compileShader(x); if (!gl.getShaderParameter(x, gl.COMPILE_STATUS)) console.error(gl.getShaderInfoLog(x)); gl.attachShader(p, x); });
       gl.bindAttribLocation(p, 0, 'p'); gl.bindAttribLocation(p, 1, 'n'); gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS)) { console.error(gl.getProgramInfoLog(p)); throw 0; }
       for (let i = 0, k = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS); i < k; i++) { const x = gl.getActiveUniform(p, i); u[x.name.replace('[0]', '')] = gl.getUniformLocation(p, x.name); } return { p, u }; };
-    P = { main: build(VS, FS), shape: build(VS, NS), ao: build(FULL, AO), blur: build(FULL, BLUR), glow: build(FULL, GLOW), last: build(FULL, LAST) }; empty = gl.createVertexArray();
+    const [main, flat, ao, blur, glow, last] = await Promise.all([[VS, FS], [VS, NS], [FULL, AO], [FULL, BLUR], [FULL, GLOW], [FULL, LAST]].map(x => build(...x))); P = { main, shape: flat, ao, blur, glow, last }; empty = gl.createVertexArray();
     const shape = code => {
       // a soft shape gets a net for each of six moments, made when it is first needed. They all land on the same skin, so changing nets never shows
       if (code[0] === 'm' && code.length < 6) { const L = [], c = code.slice(); if (matchMedia('(max-width: 768px)').matches) c[1] *= 1.3; return { soft: code[4], g: [0, 0, 0, 1], net: u => { const k = Math.round(u * 5); return L[k] || (L[k] = shape([...c, k / 5])); } }; }
@@ -174,7 +175,7 @@ precision highp float;uniform sampler2D tN,tD;uniform vec4 q;out vec4 C;void mai
       gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint8Array(buffer, start + at + points * 8, count * 2), gl.STATIC_DRAW);
       return { v, count, g };
     };
-    shapes = json.geos.map(shape);
+    shapes = await each(json.geos, shape, onScreen);
     return true;
   };
   const f4 = (n, v) => U[n] && gl.uniform4f(U[n], ...v), f3 = (n, v) => U[n] && gl.uniform3f(U[n], ...v);
@@ -356,8 +357,13 @@ precision highp float;uniform sampler2D tN,tD;uniform vec4 q;out vec4 C;void mai
     let down = [0, 0]; addEventListener('pointerdown', e => { down = [e.clientX, e.clientY]; const it = under(e); if (it) it.s.tap = 0; }, { passive: true });
     addEventListener('click', e => { if (Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 10) return; const it = under(e); if (it) { it.s.press = (it.s.press || 0) + 1; it.s.tap = 0; } }); // a real press, not the start of a swipe
     const ratio = Math.min(devicePixelRatio || 1, phone ? 2 : 1.5);
-    let loading, ready = false, frame = 0, last = 0;
-    const load = () => loading || (loading = fetch(boxes[0].dataset.gradientFile).then(r => { if (!r.ok) throw 0; return r.arrayBuffer(); }).then(setup).catch(() => false).then(ok => { ready = ok; sync(); return ok; }));
+    let loading, ready = false, frame = 0, last = 0; const warmed = new Set();
+    const load = () => loading || (loading = fetch(boxes[0].dataset.gradientFile).then(r => { if (!r.ok) throw 0; return r.arrayBuffer(); }).then(setup).catch(() => false).then(ok => { ready = ok; if (ok) ready_(); return ok; }));
+    // Every piece draws a few times at a tiny size first, one new shader at a time, so its real first picture is quick. Pieces on screen go first
+    const ready_ = async () => {
+      const names = [...new Set(items.map(i => i.name))], shown = n => items.some(i => i.seen > .02 && i.name === n); onScreen = () => items.some(i => i.seen > .02 && !warmed.has(i.name));
+      while (names.length) { const n = names.splice(Math.max(0, names.findIndex(shown)), 1)[0]; if (calm.warm) await calm.warm(gl, () => draw(n, 0, 64, 64, REACT[n](0, { x: 0, y: 0, over: 0, tap: 9, t: 0 })), () => shown(n)); if (gl.isContextLost()) return; warmed.add(n); sync(); }
+    };
     const paint = (it, w, h) => {
       const { name, s } = it;
       if (!it.c) {
@@ -384,9 +390,10 @@ precision highp float;uniform sampler2D tN,tD;uniform vec4 q;out vec4 C;void mai
     const tick = now => {
       frame = requestAnimationFrame(tick);
       if (gl.isContextLost()) return;
+      if (calm.fast?.()) { last = now; return; } // racing past: hold still, scrolling goes first
       const step = now - (last || now); last = now; if (step > 0 && step < 100) beat += (step - beat) * .1;
       let room = 3.4; // about three full slides per frame; a tile in the grid counts as a third
-      const live = items.filter(i => i.seen > .02).sort((a, b) => b.seen - a.seen).filter(i => (room -= i.part) >= 0), lead = {}; live.forEach(i => { lead[i.name] = lead[i.name] || i; });
+      const live = items.filter(i => i.seen > .02 && warmed.has(i.name)).sort((a, b) => b.seen - a.seen).filter(i => (room -= i.part) >= 0), lead = {}; live.forEach(i => { lead[i.name] = lead[i.name] || i; });
       for (const it of turns(live, now)) {
         const { box, name, s } = it, r = box.getBoundingClientRect(), w = Math.round(r.width * ratio), h = Math.round(r.height * ratio); if (!w || !h) continue;
         it.at = now;
@@ -399,10 +406,10 @@ precision highp float;uniform sampler2D tN,tD;uniform vec4 q;out vec4 C;void mai
         paint(it, w, h);
       }
     };
-    const sync = () => { const on = ready && !document.hidden && items.some(i => i.seen > .02); if (on && !frame) frame = requestAnimationFrame(tick); if (!on) { cancelAnimationFrame(frame); frame = last = 0; } };
+    const sync = () => { const on = ready && !document.hidden && items.some(i => i.seen > .02 && warmed.has(i.name)); if (on && !frame) frame = requestAnimationFrame(tick); if (!on) { cancelAnimationFrame(frame); frame = last = 0; } };
     const seen = new IntersectionObserver(list => { list.forEach(e => { items.find(i => i.box === e.target).seen = e.isIntersecting ? Math.max(.03, e.intersectionRatio) : 0; }); sync(); }, { threshold: [0, .1, .3, .5, .7, .9, 1] });
-    const near = new IntersectionObserver(list => { if (list.some(e => e.isIntersecting)) { near.disconnect(); load(); } }, { rootMargin: '100% 0px' });
-    boxes.forEach(b => { seen.observe(b); near.observe(b); });
+    const near = new IntersectionObserver(list => { if (list.some(e => e.isIntersecting)) { near.disconnect(); load(); } }, { rootMargin: '200% 0px' });
+    boxes.forEach(b => { seen.observe(b); near.observe(b); }); calm.early?.(load);
     document.addEventListener('visibilitychange', sync);
     // Back button or low memory: the phone may clear the pictures or take the 3D drawing away.
     // The stills show at once (no black tiles); after a back step the pieces fade in again once drawn. A lost drawing keeps the stills until the next visit

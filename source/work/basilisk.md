@@ -13,7 +13,12 @@ mobile_first_slide: /images/work/basilisk_1.webp
 preview_extra:
   - /images/work/basilisk_1.webp
 carousel:
-  - /images/work/basilisk_1.webp
+  - light: /images/work/basilisk_1.webp
+    # Text above the first screen, project page only. The empty home_caption keeps it off the main page.
+    note:
+      title: "Built from the ground up"
+      text: "I designed the <strong>exchange UI</strong> that let the team launch its first product after bootstrapping the project. I also built the <strong>design system</strong> and kept improving the interface, adding new subproducts and pages with our internal team and community feedback."
+    home_caption: {}
   - /images/work/basilisk_3.webp
   - /images/work/basilisk_7.webp
   - /images/work/basilisk_8.webp
@@ -45,5 +50,3 @@ website: https://bsx.fi/
 ---
 
 Basilisk is a liquidity protocol built for the Kusama ecosystem. Its mission is to enable frictionless liquidity that caters to the evolving needs of crypto assets – both fungible, and non-fungible (NFTs).
-
-I was responsible for building UI for exchange from ground up to allow the team of lanuching their first product after bootstraping the project. I was also responsible for building the new Design System and continue improving the exchange interface, create new sub products and pages along with our internal team and community feedback.

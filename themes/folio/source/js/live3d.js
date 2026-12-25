@@ -10,7 +10,8 @@
   ['touchend', 'touchcancel'].forEach(name => addEventListener(name, () => { mouse.seen = false; }, { passive: true }));
   document.documentElement.addEventListener('pointerleave', () => { mouse.seen = false; });
 
-  // name: the data attribute. build(image, canvas) returns the WebGL context. draw(time, pointer, w, h). tap(time) returns seconds to skip ahead.
+  // name: the data attribute. build(picture, canvas, step) returns the WebGL context, step() runs one part of the work in a calm moment (calm.js). draw(time, pointer, w, h). tap(time) returns seconds to skip ahead.
+  const calm = window.folioCalm;
   window.folioLive3d = (name, { build, draw, tap }) => {
     const start = () => {
       const boxes = [...document.querySelectorAll(`[data-${name}]`)];
@@ -20,10 +21,10 @@
       canvas.setAttribute('aria-hidden', 'true');
       const pointer = { x: 0, y: 0 }; // -1 to 1 across the slide
       let gl, loading, home = null, frame = 0, last = 0, time = 0, skip = 0;
-      const load = () => loading || (loading = new Promise((done, fail) => {
-        const image = new Image(); image.onload = () => done(image); image.onerror = fail;
-        image.src = boxes[0].getAttribute(`data-${name}${phone ? '-small' : ''}`);
-      }).then(image => build(image, canvas)).then(context => { gl = context; return !!gl; }).catch(() => false));
+      const urgent = () => boxes.some(box => share.get(box) > .15);
+      const load = () => loading || (loading = calm.picture(boxes[0].getAttribute(`data-${name}${phone ? '-small' : ''}`))
+        .then(picture => build(picture, canvas, job => calm(job, urgent), urgent))
+        .then(async context => { if (!context) return false; await calm.warm(context, () => draw(0, { x: 0, y: 0 }, canvas.width = 64, canvas.height = 36), urgent); gl = context; return true; }).catch(e => { console.error(e); return false; }));
       const follow = dt => {
         const r = home.getBoundingClientRect(), x = (mouse.x - r.left) / r.width, y = (mouse.y - r.top) / r.height;
         const on = mouse.seen && x >= 0 && x <= 1 && y >= 0 && y <= 1, k = 1 - Math.exp(-dt * SMOOTH);
@@ -32,10 +33,11 @@
         pointer.x += ((on ? x * 2 - 1 : 0) - pointer.x) * k; pointer.y += ((on ? y * 2 - 1 : scroll) - pointer.y) * k;
       };
       // At most 60 pictures a second, also on 120 Hz screens. The caps only float slowly: 30 are enough until the pointer moves
-      const calm = () => name === 'caps' && !(performance.now() - mouse.t < 1200) && Math.abs(pointer.x) < .01;
+      const slow = () => name === 'caps' && !(performance.now() - mouse.t < 1200) && Math.abs(pointer.x) < .01;
       const tick = now => {
         frame = requestAnimationFrame(tick);
-        if (last && now - last < (calm() ? 33.3 : 16.7) - 4) return;
+        if (calm.fast()) { last = now; return; } // racing past: hold still, scrolling goes first
+        if (last && now - last < (slow() ? 33.3 : 16.7) - 4) return;
         const dt = Math.min(.1, (now - (last || now)) / 1e3), rush = skip * (1 - Math.exp(-dt * 7)); time += dt + rush; skip -= rush; last = now;
         paint(dt);
       };
@@ -66,12 +68,13 @@
         });
       };
       const seen = new IntersectionObserver(list => { list.forEach(e => share.set(e.target, e.isIntersecting ? e.intersectionRatio : 0)); sync(); }, { threshold: [0, .16, .4, .6, .9] });
-      const near = new IntersectionObserver(list => { if (list.some(e => e.isIntersecting)) { near.disconnect(); boxes.forEach(box => { box.querySelector('img').loading = 'eager'; }); load(); } }, { rootMargin: '150% 0px' });
+      const near = new IntersectionObserver(list => { if (list.some(e => e.isIntersecting)) { near.disconnect(); boxes.forEach(box => { box.querySelector('img').loading = 'eager'; }); load(); } }, { rootMargin: '200% 0px' });
       boxes.forEach(box => {
         seen.observe(box); near.observe(box);
         // On the project page only: on the main page a click moves the slider or opens the project
         if (tap && box.closest('.project-page')) { box.style.cursor = 'pointer'; box.addEventListener('click', () => { if (frame && skip < .02) skip = tap(time); }); }
       });
+      calm.early(load);
       document.addEventListener('visibilitychange', sync);
       addEventListener('folio:slide-loop', carry); // the slider just swapped a copy for the real slide (main.js)
       (window.folioLive3dTest = window.folioLive3dTest || {})[name] = (t, p, w, h) => load().then(() => { canvas.width = w; canvas.height = h; draw(t, { x: 0, y: 0, ...p }, w, h); return canvas; }); // for checks

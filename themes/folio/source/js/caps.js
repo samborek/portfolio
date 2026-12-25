@@ -62,23 +62,12 @@ float g=fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233)))*43758.5453);c=vec4(
   const soft = u => u * u * (3 - 2 * u);
 
   let gl, sky, cap, sheet;
-  const build = (image, canvas) => {
-    gl = canvas.getContext('webgl2', { alpha: false, antialias: true, powerPreference: 'low-power' });
+  const build = async (image, canvas, step, urgent) => {
+    gl = await step(() => canvas.getContext('webgl2', { alpha: false, antialias: true, powerPreference: 'low-power' }));
     if (!gl) return null;
-    const program = (vs, fs) => {
-      const p = gl.createProgram();
-      [[gl.VERTEX_SHADER, vs], [gl.FRAGMENT_SHADER, fs]].forEach(([type, code]) => {
-        const s = gl.createShader(type); gl.shaderSource(s, code); gl.compileShader(s); gl.attachShader(p, s);
-      });
-      ['p', 'n', 'o'].forEach((name, i) => gl.bindAttribLocation(p, i, name));
-      gl.linkProgram(p);
-      if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p) || 'caps: shader');
-      const u = {};
-      for (let i = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS); i--;) { const { name } = gl.getActiveUniform(p, i); u[name] = gl.getUniformLocation(p, name); }
-      return { p, u };
-    };
-    sky = program(SKY_VS, SKY_FS); cap = program(VS, FS);
-    const [P, I] = mesh();
+    const program = (vs, fs) => window.folioCalm.program(gl, vs, fs, ['p', 'n', 'o'], urgent);
+    [sky, cap] = await Promise.all([program(SKY_VS, SKY_FS), program(VS, FS)]);
+    const [P, I] = await step(mesh);
     cap.vao = gl.createVertexArray(); cap.count = I.length; sky.vao = gl.createVertexArray();
     gl.bindVertexArray(cap.vao);
     gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, P, gl.STATIC_DRAW);
@@ -101,11 +90,12 @@ float g=fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233)))*43758.5453);c=vec4(
       return texture(c, mips, repeat);
     };
     gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
-    sheet = {
-      labels: CAPS.map((_, i) => cut(i % 3 * 1024, i > 2 ? 1024 : 0, 1024, 1024, true)),
+    const labels = []; for (let i = 0; i < CAPS.length; i++) labels.push(await step(() => cut(i % 3 * 1024, i > 2 ? 1024 : 0, 1024, 1024, true)));
+    sheet = await step(() => ({
+      labels,
       light: cut(2048, 1024, 1016, 200), sheen: texture({ data: bytes(SOFT), w: 120, h: 24 }), scratches: cut(2048, 1332, 768, 512, true, true),
       caption: cut(2048, 1854, 448, 130, true), sky: texture({ data: bytes(SKY), w: 1, h: 64 })
-    };
+    }));
     gl.useProgram(cap.p); ['A', 'B', 'C', 'D'].forEach((name, i) => gl.uniform1i(cap.u[name], i));
     gl.enable(gl.CULL_FACE); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
     return gl;

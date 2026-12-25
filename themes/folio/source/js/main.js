@@ -167,6 +167,13 @@ document.addEventListener('DOMContentLoaded', () => {
       !url.includes('#') &&
       !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey;
 
+    // Project pages: the browser keeps this page on screen until the next one is ready, then blends them
+    // (@view-transition in style.css). No cover, so there is no empty screen in between.
+    if (isInternal && new URL(url).pathname.startsWith('/work/')) {
+      saveScrollState();
+      return;
+    }
+
     if (isInternal && pageCover && !reducedMotion) {
       // Save scroll position before navigating away
       saveScrollState();
@@ -180,6 +187,14 @@ document.addEventListener('DOMContentLoaded', () => {
       // Load right away: the cover fades in while the browser waits for the next page
       window.location.href = url;
     }
+  });
+
+  // Only the way into a project page is blended; the others keep the cover above
+  window.addEventListener('pageswap', (e) => {
+    const next = e.activation?.entry?.url;
+    if (!e.viewTransition || (next && new URL(next).pathname.startsWith('/work/'))) return;
+    e.viewTransition.ready.catch(() => {}); // skipping is not an error
+    e.viewTransition.skipTransition();
   });
 
   // Also save on beforeunload for browser back/forward buttons and refreshes

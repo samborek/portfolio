@@ -417,24 +417,26 @@ src="<%- previewSrcs[0] || '' %>"
                                                             <% } else { %>
                                                             <a href="<%- url_for(project.path) %>" class="project-title-link"><%= project.title %></a>
                                                             <% } %>
+                                                            <% if (project.personal) { %><span class="project-personal">Personal</span><% } %>
                                                         </h3>
-                                                        <% if (projectSiteUrl) { %>
-                                                        <a href="<%= projectSiteUrl %>" target="_blank" rel="noopener noreferrer"
-                                                            class="project-pill-button project-pill-button--site" aria-label="Open <%= project.title %> live site">
-                                                            <span>Live site</span>
-                                                            <%- partial('_partial/globe-icon', { id: pindex }) %>
-                                                        </a>
-                                                        <% } else { %>
-                                                        <a href="<%- url_for(project.path) %>" class="project-pill-button" aria-label="Expand <%= project.title %>">
-                                                            <span>Expand</span>
-                                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                                                stroke-width="2.5" stroke-linecap="round"
-                                                                stroke-linejoin="round" aria-hidden="true">
-                                                                <line x1="7" y1="17" x2="17" y2="7"></line>
-                                                                <polyline points="7 7 17 7 17 17"></polyline>
-                                                            </svg>
-                                                        </a>
-                                                        <% } %>
+                                                        <%# Same main button on every project: opens its page. Live site, where there is one, is the quieter one beside it %>
+                                                        <div class="project-actions">
+                                                            <% if (projectSiteUrl) { %>
+                                                            <a href="<%= projectSiteUrl %>" target="_blank" rel="noopener noreferrer"
+                                                                class="project-pill-button project-pill-button--site" aria-label="Open <%= project.title %> live site">
+                                                                <span>Live site</span>
+                                                                <%- partial('_partial/globe-icon', { id: pindex }) %>
+                                                            </a>
+                                                            <% } %>
+                                                            <a href="<%- url_for(project.path) %>" class="project-pill-button project-pill-button--view" aria-label="View project: <%= project.title %>">
+                                                                <span>View<span class="view-word"> project</span></span>
+                                                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                                                                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                                                    <line x1="4" y1="12" x2="20" y2="12"></line>
+                                                                    <polyline points="13 5 20 12 13 19"></polyline>
+                                                                </svg>
+                                                            </a>
+                                                        </div>
                                                     </div>
                                                     <% if (project.solution || project.intro || (project.scope && project.scope.length)) { %>
                                                         <div class="project-text-body">

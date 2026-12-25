@@ -162,6 +162,8 @@
             '@graph': jsonLdGraph
         };
     %>
+    <%# Page colour before style.css arrives (--color-bg there), so dark mode never flashes white %>
+    <style>html { background: #F4F3EE; } html[data-theme="dark"] { background: #111; }</style>
     <script>
         // Reinitialize all media when the OS preference changes. beforeunload
         // preserves the selected panel and scroll position in main.js.
@@ -170,18 +172,24 @@
         motionPreference.addEventListener('change', () => window.location.reload());
         // Initialize theme BEFORE any content renders to prevent flash
         (function () {
-            const storedTheme = localStorage.getItem('theme');
-            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-            if (storedTheme === 'dark' || (!storedTheme && prefersDark)) {
-                document.documentElement.setAttribute('data-theme', 'dark');
-            }
+            const applyTheme = () => {
+                const storedTheme = localStorage.getItem('theme');
+                const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+                document.documentElement.toggleAttribute('data-theme', false);
+                if (storedTheme === 'dark' || (!storedTheme && prefersDark)) {
+                    document.documentElement.setAttribute('data-theme', 'dark');
+                }
+            };
+            applyTheme();
+            // Prepared in the background (speculation rules below): the theme may have changed since
+            if (document.prerendering) document.addEventListener('prerenderingchange', applyTheme, { once: true });
         })();
 
         // Hold the CSS entrance animations (paused on their first frame, see style.css)
         // until the page content is styled and its fonts are in, so a cold first load
         // plays them on screen instead of while the browser is still busy loading.
         (function () {
-            if (window.folioReducedMotion) return;
+            if (window.folioReducedMotion || <%= page.layout === 'project' %>) return; // project pages show at once
             const root = document.documentElement;
             root.classList.add('entrance-pending');
             let started = false;
@@ -243,11 +251,9 @@
     <script type="application/ld+json"><%- JSON.stringify(structuredData).replace(/</g, '\\u003c') %></script>
 
     <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-
-    <!-- Heading font weights used above the fold: fetch now instead of after style.css -->
+    <%# Our own copies (Inter from Google Fonts, all weights in one file; faces in style.css), so no page waits for another server %>
+    <!-- Fonts used above the fold: fetch now instead of after style.css -->
+    <link rel="preload" href="/font/Inter/Inter-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/font/CalSans/CalSansUI-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/font/CalSans/CalSansUI-Bold.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/font/CalSans/CalSansUI-Medium.woff2" as="font" type="font/woff2" crossorigin>
@@ -272,7 +278,16 @@
     <noscript><%- css('css/no-js') %></noscript>
 
         <!-- Vercel Analytics -->
-        <script defer src="/_vercel/insights/script.js"></script>
+        <%# A page prepared in the background counts as a visit only once it is opened %>
+        <script>
+            (() => {
+                const load = () => document.head.append(Object.assign(document.createElement('script'), { src: '/_vercel/insights/script.js', defer: true }));
+                if (document.prerendering) document.addEventListener('prerenderingchange', load, { once: true }); else load();
+            })();
+        </script>
+
+        <!-- Chrome and Edge: prepare a project page while the pointer rests on its link, so it opens at once. Other browsers skip this. -->
+        <script type="speculationrules">{"prerender":[{"where":{"href_matches":"/work/*"},"eagerness":"moderate"}]}</script>
 </head>
 
 <body class="<%= page.layout %>-page">
@@ -301,7 +316,7 @@
 
 
             <!-- Lenis smooth scroll -->
-            <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+            <%- js('js/lenis.min') %>
 
             <%# Unicorn Studio SDK, only on pages that have a scene or an animated button %>
             <% if (/class="[^"]*unicorn-(scene|btn)/.test(body)) { %><script id="unicorn-studio-sdk" src="/js/unicorn/unicornStudio.umd.js" async></script><% } %>

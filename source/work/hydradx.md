@@ -13,18 +13,23 @@ mobile_first_slide: /images/work/hydra_1_1.webp
 preview_extra:
   - /images/work/hydra_1_1.webp
 carousel:
-  - /images/work/hydra_1_1.webp
+  - light: /images/work/hydra_1_1.webp
+    # Large text above the first picture, project page only. The empty home_caption keeps it off the main page.
+    note:
+      title: "Retro direction"
+      text: "The interface had to speak to its founders and community, and the team loved the <strong>retro direction</strong>: pixel type, neon pink and classical statues. It grew into a full <strong>design system</strong> with tokens in Tokens Studio, carried across web and mobile apps, the landing page and social posts."
+    home_caption: {}
   - /images/work/hydra_2.webp
   - /images/work/hydra_3.webp
   - /images/work/hydra_4.webp
   - /images/work/hydra_5.webp
+  - /images/work/hydra_7.webp
   # 3D bottle caps, drawn live by js/caps.js (no video). They start on the same layout as the old still,
   # /images/work/hydra_6.jpg. Source and bake scripts: HydrationProjects/portfolio-caps/live.
   - light: /images/work/hydration_9_caps_still.webp
     still_mobile: /images/work/hydration_9_caps_still_mobile.webp
     live: caps
     live_images: /images/work/hydration_9_caps
-  - /images/work/hydra_7.webp
 carousel_object_fit: cover
 carousel_object_position: "top center"
 carousel_image_scale: 1.05
@@ -46,5 +51,3 @@ when: "January 2023"
 
 
 HydraDX is a next-generation DeFi protocol designed to bring an ocean of liquidity to Polkadot. The Omnipool is the core innovation - a single pool that contains all assets, enabling efficient trading with minimal slippage.
-
-The project required a specific design style for the interface, aimed at the founders and community invested in it. This was complemented by a full design system with design tokens built on Token Studio, plus a fully scalable UI for native mobile and web apps, landing page, social media post templates, and more.

@@ -62,7 +62,7 @@ c=vec4(mix(I,O,m)+(g-.5)/255.,1);}`;
   };
 
   // Water drops, painted into a map: which way the surface leans (r, g), drop (b), shadow (a)
-  const drops = w => {
+  const drops = async (w, step) => {
     const h = w / 2, map = new Uint8Array(w * h * 4), unit = w / (Math.PI * 2);
     for (let i = 0; i < map.length; i += 4) map[i] = map[i + 1] = 128;
     let seed = 7; const random = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
@@ -81,8 +81,9 @@ c=vec4(mix(I,O,m)+(g-.5)/255.,1);}`;
       const row = G.label.findIndex(p => p[4] <= v), narrow = .0357 / G.label[Math.max(0, row)][0];
       all.push([u * w, v * h, Math.max(size * a * narrow, .8), Math.max(size * b * .92, .8), twist]);
     }
-    all.forEach(([x, y, rx, ry]) => paint(x + rx * .3, y + ry * .4, rx * 1.25, ry * 1.25, (p, a, b, d) => { map[p + 3] = Math.max(map[p + 3], 255 * (1 - d)); }));
-    all.forEach(([x, y, rx, ry, twist]) => paint(x, y, rx, ry, (p, a, b, d) => {
+    const slowly = async run => { for (let i = 0; i < all.length; i += 300) await step(() => all.slice(i, i + 300).forEach(run)); }; // a few hundred at a time
+    await slowly(([x, y, rx, ry]) => paint(x + rx * .3, y + ry * .4, rx * 1.25, ry * 1.25, (p, a, b, d) => { map[p + 3] = Math.max(map[p + 3], 255 * (1 - d)); }));
+    await slowly(([x, y, rx, ry, twist]) => paint(x, y, rx, ry, (p, a, b, d) => {
       const bend = 1 + twist * Math.sin(a * 3 + b * 2), z = 1.7 * Math.sqrt(1 - d), l = Math.hypot(a, b, z) / bend;
       map[p] = 128 + 127 * Math.max(-1, Math.min(1, a / l)); map[p + 1] = 128 + 127 * Math.max(-1, Math.min(1, b / l)); map[p + 2] = 255 * Math.min(1, (1 - d) * Math.min(rx, ry) * .9);
     }));
@@ -98,25 +99,13 @@ c=vec4(mix(I,O,m)+(g-.5)/255.,1);}`;
 
   let gl, sky, can, maps;
   const light = new Image(); light.src = G.light;
-  const build = async (image, canvas) => {
+  const build = async (image, canvas, step, urgent) => {
     await light.decode();
-    gl = canvas.getContext('webgl2', { alpha: false, antialias: true, powerPreference: 'low-power' });
+    gl = await step(() => canvas.getContext('webgl2', { alpha: false, antialias: true, powerPreference: 'low-power' }));
     if (!gl) return null;
-    const program = (vs, fs) => {
-      const p = gl.createProgram();
-      [[gl.VERTEX_SHADER, vs], [gl.FRAGMENT_SHADER, fs]].forEach(([type, code]) => {
-        const s = gl.createShader(type); gl.shaderSource(s, code); gl.compileShader(s); gl.attachShader(p, s);
-        if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) console.error('cans: webgl shader', gl.getShaderInfoLog(s));
-      });
-      ['p', 'n', 't'].forEach((name, i) => gl.bindAttribLocation(p, i, name));
-      gl.linkProgram(p);
-      if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p) || 'cans: shader');
-      const u = {};
-      for (let i = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS); i--;) { const { name } = gl.getActiveUniform(p, i); u[name] = gl.getUniformLocation(p, name); }
-      return { p, u };
-    };
-    sky = program(SKY_VS, SKY_FS); can = program(VS, FS);
-    const [P, I] = mesh();
+    const program = (vs, fs) => window.folioCalm.program(gl, vs, fs, ['p', 'n', 't'], urgent);
+    [sky, can] = await Promise.all([program(SKY_VS, SKY_FS), program(VS, FS)]);
+    const [P, I] = await step(mesh);
     sky.vao = gl.createVertexArray(); can.vao = gl.createVertexArray(); can.count = I.length;
     gl.bindVertexArray(can.vao);
     gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, P, gl.STATIC_DRAW);
@@ -132,10 +121,12 @@ c=vec4(mix(I,O,m)+(g-.5)/255.,1);}`;
     };
     const w = image.width / 2, h = image.height / 3, cut = document.createElement('canvas'), pen = cut.getContext('2d');
     cut.width = w; cut.height = h;
+    const wet = await drops(w, step), labels = [];
+    for (let i = 0; i < SKY.length; i++) labels.push(await step(() => texture(() => { pen.drawImage(image, -(i % 2) * w, -(i >> 1) * h); gl.texImage2D(gl.TEXTURE_2D, 0, gl.SRGB8_ALPHA8, gl.RGBA, gl.UNSIGNED_BYTE, cut); }, true)));
     maps = {
-      labels: SKY.map((_, i) => texture(() => { pen.drawImage(image, -(i % 2) * w, -(i >> 1) * h); gl.texImage2D(gl.TEXTURE_2D, 0, gl.SRGB8_ALPHA8, gl.RGBA, gl.UNSIGNED_BYTE, cut); }, true)),
-      light: texture(() => gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, light)),
-      drops: texture(() => gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, w, w / 2, 0, gl.RGBA, gl.UNSIGNED_BYTE, drops(w)), true)
+      labels,
+      light: await step(() => texture(() => gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, light))),
+      drops: await step(() => texture(() => gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, w, w / 2, 0, gl.RGBA, gl.UNSIGNED_BYTE, wet), true))
     };
     cut.width = cut.height = 0;
     gl.useProgram(can.p); ['A', 'B', 'C', 'D'].forEach((name, i) => gl.uniform1i(can.u[name], i));
