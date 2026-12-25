@@ -6,12 +6,13 @@ layout: project
 category: Lifestyle
 year: 2022
 order: 2
-cover: /images/work/plaant_1.jpg
-hero_image: /images/work/plaant_1.jpg
+cover: /images/work/plaant_1.webp
+og_image: /images/work/plaant_1.jpg # JPG: some link previews still skip WebP
+hero_image: /images/work/plaant_1.webp
 carousel:
-  - /images/work/plaant_1.jpg
-  - /images/work/plaant_2.jpg
-  - /images/work/plaant_3.jpg
+  - /images/work/plaant_1.webp
+  - /images/work/plaant_2.webp
+  - /images/work/plaant_3.webp
 carousel_image_scale: 1.05
 client: Plaant
 role: UI & UX Design

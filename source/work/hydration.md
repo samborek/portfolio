@@ -6,11 +6,12 @@ layout: project
 category: DeFi
 year: 2024
 order: 1000
-cover: /images/work/hydration_1.jpg
-hero_image: /images/work/hydration_1.jpg
-mobile_first_slide: /images/work/hydration_1.jpg
+cover: /images/work/hydration_1.webp
+og_image: /images/work/hydration_1.jpg # JPG: some link previews still skip WebP
+hero_image: /images/work/hydration_1.webp
+mobile_first_slide: /images/work/hydration_1.webp
 preview_extra:
-  - /images/work/hydration_1.jpg
+  - /images/work/hydration_1.webp
 # Trial: static image plus raw WebGL shader. Revert first carousel item to
 # /images/work/hydration.json and remove shader_effect to restore Unicorn.
 shader_effect: soft-ripple
@@ -44,18 +45,110 @@ shader_settings:
   ripple_smoothing: 0.7
   # RGB channel split near active distortion. Higher = stronger chromatic fringe.
   chromatic_aberration: 0.23
+# Project page starts from the second slide; the home carousel still opens with the first.
+hide_first_slide: true
+# Phones: the product screens are zoomed squares you can drag around (desktop unchanged).
+mobile_drag: true
+# Home slider: the text under it follows the active slide. Slides with a `note` show that note,
+# the others show the intro below the front matter. `home_caption: { title, text }` overrides one slide on home only.
 carousel:
-  - /images/work/hydration_1.jpg
-  - light: /images/work/hydration_2.jpg
-    dark: /images/work/hydration_2_dark.jpg
-  - light: /images/work/hydration_3.jpg
-    dark: /images/work/hydration_3_dark.jpg
-  - light: /images/work/hydration_4.jpg
-    dark: /images/work/hydration_4_dark.jpg
-  - light: /images/work/hydration_5.jpg
-    dark: /images/work/hydration_5_dark.jpg
-  - light: /images/work/hydration_6.jpg
-    dark: /images/work/hydration_6_dark.jpg
+  - /images/work/hydration_1.webp
+  - light: /images/work/hydration_looper_strategies.webp
+    dark: /images/work/hydration_looper_strategies_dark.webp
+    # Main page: headline and text under all the product screens. The first slide keeps "Hydration" and the intro.
+    home_caption: &ui
+      title: "UI & design system"
+      text: "Created the UI and design system for the whole platform: all its pages, on desktop and mobile, built on one shared set of components and design tokens."
+  - light: /images/work/hydration_looper_main.webp
+    dark: /images/work/hydration_looper_main_dark.webp
+    home_caption: *ui
+  - light: /images/work/hydration_looper_leverage.webp
+    dark: /images/work/hydration_looper_leverage_dark.webp
+    home_caption: *ui
+  # Looper loop details (split across two cards) + open position detail with PnL chart.
+  - light: /images/work/hydration_looper_details.webp
+    dark: /images/work/hydration_looper_details_dark.webp
+    home_caption: *ui
+  - light: /images/work/hydration_looper_mobile.webp
+    dark: /images/work/hydration_looper_mobile_dark.webp
+    home_caption: *ui
+    # Project page shows these two side by side; the home carousel uses the single image above.
+    columns:
+      - light: /images/work/hydration_looper_mobile_1.webp
+        dark: /images/work/hydration_looper_mobile_1_dark.webp
+      - light: /images/work/hydration_looper_mobile_2.webp
+        dark: /images/work/hydration_looper_mobile_2_dark.webp
+  - light: /images/work/hydration_2.webp
+    dark: /images/work/hydration_2_dark.webp
+    home_caption: *ui
+  - light: /images/work/hydration_3.webp
+    dark: /images/work/hydration_3_dark.webp
+    home_caption: *ui
+  - light: /images/work/hydration_4.webp
+    dark: /images/work/hydration_4_dark.webp
+    home_caption: *ui
+  - light: /images/work/hydration_5.webp
+    dark: /images/work/hydration_5_dark.webp
+    home_caption: *ui
+  # Hidden: the still icons are now part of the moving ones below. Uncomment to bring the slide back.
+  # - light: /images/work/hydration_6.jpg
+  #   dark: /images/work/hydration_6_dark.jpg
+  - light: /images/work/hydration_7_icons.svg
+    dark: /images/work/hydration_7_icons_dark.svg
+    page_order: 3
+    # Phones on the project page: square, with bigger icons. The home carousel keeps the wide one.
+    mobile:
+      light: /images/work/hydration_7_icons_mobile.svg
+      dark: /images/work/hydration_7_icons_mobile_dark.svg
+    # Shown above the slide on the project page only.
+    note:
+      title: "Custom 3D icons"
+      text: "The icons are <strong>custom-made</strong>, first by hand in <strong>Figma and Blender</strong>. Later I built a <strong>custom Blender skill</strong>: AI models each new icon in 3D and renders it there, instead of generating a flat image."
+  # 3D cans, drawn live by js/cans.js (no video): they follow the pointer, and a click on the project page brings the next flavours.
+  # The still shows first. Shape and light come from the YesWeCan renderer; bake scripts: HydrationProjects/portfolio-caps/live/cans.
+  # page_order: place at the top of the project page. Remove all three to put these sections back at the bottom.
+  - light: /images/work/hydration_8_cans_still.webp
+    still_mobile: /images/work/hydration_8_cans_still_mobile.webp
+    # Phones on the main page: the slide is square, so the cans stand closer together
+    still_square: /images/work/hydration_8_cans_still_square.webp
+    live: cans
+    live_images: /images/work/hydration_8_cans_labels
+    page_order: 1
+    # Shown above the slide on the project page only.
+    note:
+      title: "Custom 3D can renderer"
+      # Large text: why the renderer exists, then who built it and what it does. One highlight, so it stands out.
+      text: "Hydration’s cans used to come from a 3D studio. The work was great, but marketing needed lower costs and faster iterations. So <strong>I&nbsp;built a custom 3D renderer</strong> in Three.js: drop in a new label, pick an angle and export campaign-ready cans."
+# Social posts with the cans, from the Social Media file in Figma. Project page only.
+social_strip:
+  page_order: 2
+  title: "Cans in the wild"
+  # The cans on their own, then as references for AI scenes; <strong> marks the uses.
+  text: "New listings get their own flavour. The cans work on their own in <strong>launch posts</strong>, <strong>group shots</strong> and <strong>videos</strong>. As references, they also make <strong>AI&nbsp;scenes</strong> more precise."
+  credit:
+    role: Co-author
+    name: Catarina
+  items:
+    - src: /images/work/hydration_social_01_spy.webp
+      alt: "SPY post: lime can under the words Swap SPY"
+    - src: /images/work/hydration_social_02_giga.webp
+      alt: "Pink GIGA Hydration can under falling water at sunset"
+    - src: /images/work/hydration_social_03_hype.webp
+      alt: "HYPE post: black can on a mint background"
+    - src: /images/work/hydration_social_04_btc-juicer.webp
+      alt: "BTC Juicer post: Bitcoin can by the pool with blood oranges"
+    - src: /images/work/hydration_social_05_zec.webp
+      alt: "ZEC post: black and gold can on a mustard background"
+    - src: /images/work/hydration_social_06_eurc.webp
+      alt: "EURC post: blue can with splashing water"
+    - src: /images/work/hydration_social_07_bil.webp
+      alt: "BIL post: illustrated can on a pink background"
+    - src: /images/work/hydration_social_08_gigahdx.webp
+      alt: "Staking 2.0 post: black GIGAHDX can in a splash at sunset"
+    - src: /images/work/hydration_social_09_stablecoins.webp
+      alt: "Stablecoin post: cans on ice in a white cooler on sand"
+    - src: /images/work/hydration_social_10_apyusd.webp
+      alt: "apyUSD post: dark can on a red gradient"
 carousel_object_fit: cover
 disable_parallax: true
 topbar_light: true
@@ -76,6 +169,8 @@ scope:
 credits:
   - role: Brand
     name: Properly Studio
+  - role: Social graphics, co-author
+    name: Catarina
 when: 2024/25
 website: https://app.hydration.net/
 ---

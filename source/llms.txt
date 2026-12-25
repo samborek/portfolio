@@ -17,6 +17,8 @@ This is a reading guide to the public portfolio. Project pages are the source fo
 - [HydraDX](https://msambora.com/work/hydradx.html): Product UI and design system work.
 - [Basilisk](https://msambora.com/work/basilisk.html): Trading, wallet, and farming interface design.
 - [Plaant](https://msambora.com/work/plaant.html): Brand and app design for home hydroponics.
+- [Mechanical Flora](https://msambora.com/work/mechanical-flora.html): Personal 3D series of flowers made in Spline, live in the browser.
+- [Gradients](https://msambora.com/work/gradients.html): Personal 3D series of gradient objects made in Spline, live in the browser.
 
 ## Contact
 

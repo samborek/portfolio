@@ -192,7 +192,7 @@
                 requestAnimationFrame(() => requestAnimationFrame(() => {
                     root.classList.remove('entrance-pending');
                     root.classList.add('entrance-running');
-                    setTimeout(() => root.classList.remove('entrance-running'), 1200);
+                    setTimeout(() => root.classList.remove('entrance-running'), 1400);
                 }));
             };
             const whenReady = () => {
@@ -211,6 +211,8 @@
 
     </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no">
+    <%# Tell the Pinterest browser extension not to put its "Save" button on our images %>
+    <meta name="pinterest" content="nopin" description="Sorry, pinning is turned off for this site.">
     <title>
         <%= metaTitle %>
     </title>
@@ -250,9 +252,6 @@
     <link rel="preload" href="/font/CalSans/CalSansUI-Bold.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/font/CalSans/CalSansUI-Medium.woff2" as="font" type="font/woff2" crossorigin>
 
-    <!-- Preload skeleton thumbnail -->
-    <link rel="preload" href="/images/work/hydrationblur.jpg" as="image">
-
     <!-- Favicons -->
     <link rel="icon" href="/favicon.ico" sizes="48x48">
     <link rel="icon" type="image/png" sizes="192x192" href="/images/favicon-192x192.png">
@@ -263,7 +262,10 @@
     <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png">
 
     <!-- Styles -->
-    <%- css('css/style') %>
+    <%# Local preview only: a new address after every edit, so phones never keep an old script or stylesheet. Builds stay as they were. %>
+    <% const fresh = tag => typeof env !== 'undefined' && /^s/.test(env.cmd || '') ? tag.replace(/\.(js|css)"/, `.$1?v=${Date.now()}"`) : tag; %>
+    <%- fresh(css('css/style')) %>
+    <% if (page.layout === 'project') { %><%- fresh(css('css/hold-zoom')) %><% } %>
     <%- css('css/reduced-motion') %>
     <noscript><%- css('css/no-js') %></noscript>
 
@@ -289,25 +291,7 @@
                         <%= theme.email || theme.connect?.email || 'contact@msambora.com' %>
                     </a>
                 </div>
-                <div class="footer-bottom">
-                    <span class="copyright">&copy; <%= new Date().getFullYear() %>
-                            <%= config.author %></span>
-                    <ul class="social-links">
-                        <% if (theme.social?.twitter) { %>
-                            <li><a href="<%= theme.social.twitter %>" target="_blank">Twitter</a></li>
-                            <% } %>
-                                <% if (theme.social?.linkedin) { %>
-                                    <li><a href="<%= theme.social.linkedin %>" target="_blank">LinkedIn</a></li>
-                                    <% } %>
-                                        <% if (theme.social?.dribbble) { %>
-                                            <li><a href="<%= theme.social.dribbble %>" target="_blank">Dribbble</a></li>
-                                            <% } %>
-                                                <% if (theme.social?.behance) { %>
-                                                    <li><a href="<%= theme.social.behance %>"
-                                                            target="_blank">Behance</a></li>
-                                                    <% } %>
-                    </ul>
-                </div>
+                <%- partial('_partial/footer-next') %>
             </div>
         </footer>
         <% } %>
@@ -317,10 +301,11 @@
             <!-- Lenis smooth scroll -->
             <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
 
-            <!-- Unicorn Studio SDK -->
-            <script id="unicorn-studio-sdk" src="/js/unicorn/unicornStudio.umd.js" async></script>
+            <%# Unicorn Studio SDK, only on pages that have a scene or an animated button %>
+            <% if (/class="[^"]*unicorn-(scene|btn)/.test(body)) { %><script id="unicorn-studio-sdk" src="/js/unicorn/unicornStudio.umd.js" async></script><% } %>
             <%- js('js/embla-carousel') %>
-                <%- js('js/main') %>
+                <%- fresh(js('js/main')) %>
+                <% if (page.layout === 'project') { %><%- fresh(js('js/hold-zoom')) %><% } %>
 </body>
 
 

@@ -1,0 +1,71 @@
+<%# Footer: "Next project" card (loops in the home page order, the last one goes back to the first) + round social icons, the same ones as on the home page. %>
+<%
+  const projects = site.pages.filter(p => p.layout === 'project').toArray().sort((a, b) => (b.order || 0) - (a.order || 0));
+  const here = projects.findIndex(p => p.path === page.path);
+  const next = here >= 0 && projects.length > 1 ? projects[(here + 1) % projects.length] : null;
+  const socials = [['dribbble', 'Dribbble', 'M12 2.2a9.8 9.8 0 1 0 0 19.6 9.8 9.8 0 0 0 0-19.6Zm6.6 5.2a8 8 0 0 1 1.4 4.3 16.2 16.2 0 0 0-5.4-.2 25 25 0 0 0-.8-1.8 15.8 15.8 0 0 0 4.8-2.3ZM12 4a8 8 0 0 1 5.3 2 14 14 0 0 1-4.3 2.1 31.4 31.4 0 0 0-2.9-4A8 8 0 0 1 12 4ZM8.1 4.8a29 29 0 0 1 2.9 4 29.4 29.4 0 0 1-7 .8 8.1 8.1 0 0 1 4.1-4.8Zm-4.2 6.6a30 30 0 0 0 8-1 20 20 0 0 1 .7 1.5 12.5 12.5 0 0 0-6.9 5.2 8 8 0 0 1-1.8-5.7Zm8.1 8.7a8 8 0 0 1-4.9-1.7 10.6 10.6 0 0 1 6.1-4.8 33 33 0 0 1 1.7 5.9 8 8 0 0 1-2.9.6Zm4.6-1.6a36 36 0 0 0-1.6-5.3 14 14 0 0 1 4.8.3 8 8 0 0 1-3.2 5Z'],
+    ['behance', 'Behance', 'M14.8 6.8h5.5v1.4h-5.5V6.8ZM4 5.8h5.4c1.1 0 2 .3 2.6.8.6.5.9 1.2.9 2.1 0 .6-.1 1.1-.4 1.5-.3.4-.7.7-1.2.9.7.2 1.2.5 1.5 1 .4.5.5 1.1.5 1.9 0 1-.3 1.8-1 2.4-.7.6-1.7.9-2.9.9H4V5.8Zm5 4.6c.5 0 .9-.1 1.2-.4.3-.2.4-.6.4-1s-.1-.8-.4-1c-.3-.2-.7-.3-1.3-.3H6.3v2.7H9Zm.2 5c.6 0 1-.1 1.3-.4.3-.3.5-.7.5-1.2s-.2-.9-.5-1.2c-.3-.3-.8-.4-1.4-.4H6.3v3.2h2.9Zm9.1 2.2c-1.3 0-2.4-.4-3.2-1.2-.8-.8-1.2-1.9-1.2-3.3 0-1.4.4-2.5 1.2-3.3.8-.8 1.8-1.3 3.1-1.3s2.3.4 3 1.2c.7.8 1.1 2 1.1 3.5v.5h-6.1c.1.7.3 1.2.6 1.6.4.4.9.6 1.5.6.9 0 1.5-.4 1.8-1.1h2.1c-.2.9-.7 1.6-1.4 2.1-.6.5-1.5.7-2.5.7Zm1.9-5.3c-.1-.6-.3-1.1-.6-1.4-.3-.3-.8-.5-1.4-.5s-1 .2-1.4.5c-.3.3-.6.8-.7 1.4h4.1Z'],
+    ['twitter', 'X (Twitter)', 'M17.6 3h3.1l-6.8 7.8 8 10.2h-6.3l-4.9-6.3L5 21H1.9l7.3-8.3L1.5 3h6.5l4.4 5.7L17.6 3Zm-1.1 16.2h1.7L7 4.7H5.2l11.3 14.5Z'],
+    ['linkedin', 'LinkedIn', 'M5.1 8.8h3.2V19H5.1V8.8Zm1.6-5a1.8 1.8 0 1 1 0 3.6 1.8 1.8 0 0 1 0-3.6Zm4.1 5h3.1v1.4h.1c.4-.8 1.5-1.7 3-1.7 3.2 0 3.8 2.1 3.8 4.8V19h-3.2v-5c0-1.2 0-2.8-1.7-2.8s-2 1.3-2 2.7V19h-3.2V8.8Z']].filter(([k]) => theme.social && theme.social[k]);
+  const arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+%>
+<style>
+.site-footer:has(.fn-next) { padding-top: 5rem; border-top: 0; }
+.fn { display: grid; gap: 2rem; text-align: left; }
+.fn-next { position: relative; display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 1rem; min-height: 26rem; padding: 2.5rem; border-radius: var(--radius-l, 1.5rem); overflow: hidden; color: #fff; text-decoration: none; isolation: isolate; background: #0b1020; }
+.fn-next img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; transform: scale(1.02); transition: transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1); }
+/* Dark enough behind the text on any cover, while the top of the picture stays clear */
+.fn-next::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(2, 8, 22, 0) 30%, rgba(2, 8, 22, 0.72) 68%, rgba(2, 8, 22, 0.92) 100%); }
+.fn-next:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 4px; }
+.fn-label { display: block; margin-bottom: 0.5rem; font-size: 0.875rem; font-weight: 600; opacity: 0.85; }
+.fn-title { display: block; font-family: var(--font-display); font-size: clamp(2.25rem, 6vw, 3.5rem); line-height: 1; letter-spacing: -0.02em; }
+.fn-meta { display: block; margin-top: 0.625rem; font-size: 1rem; line-height: 1.4; opacity: 0.85; }
+.fn-go { display: grid; place-items: center; width: 3.5rem; height: 3.5rem; border-radius: 50%; background: #fff; color: #020816; transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.fn-go svg { width: 1.5rem; height: 1.5rem; }
+.fn-bottom { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.25rem; }
+.site-footer .fn-social { display: flex; gap: 0.5rem; margin: 0; padding: 0; list-style: none; }
+.site-footer .fn-social li { margin: 0; padding: 0; list-style: none; }
+.site-footer .fn-social li::before, .site-footer .fn-social li::marker { content: none; }
+.fn-social a { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 50%; background: var(--color-bg-secondary); color: var(--color-text); transition: background 0.2s, color 0.2s; }
+.fn-social svg { width: 1.25rem; height: 1.25rem; }
+.fn-social .fn-twitter svg { width: 1.0625rem; height: 1.0625rem; }
+@media (hover: hover) {
+  .fn-next:hover img { transform: scale(1.07); }
+  .fn-next:hover .fn-go { transform: translateX(4px); }
+  .fn-social a:hover { background: var(--color-text); color: var(--color-bg); }
+}
+@media (min-width: 1024px) {
+  /* Same side margins and section gap as the slides above */
+  .site-footer:has(.fn-next) { padding: 2rem 40px 3rem; } /* the page adds the other 40 px */
+  .site-footer:has(.fn-next) .footer-content { max-width: none; }
+}
+@media (max-width: 768px) {
+  .site-footer:has(.fn-next) { padding-top: 3rem; } /* with the gap below the last slide this makes 64 px, like the sections above */
+  .fn-next { min-height: 18.5rem; padding: 1.5rem; }
+  .fn-go { width: 3rem; height: 3rem; }
+  .fn-bottom { flex-direction: column-reverse; align-items: flex-start; }
+  .fn { padding-bottom: 5.5rem; } /* room for the floating Back bar */
+}
+@media (prefers-reduced-motion: reduce) { .fn-next img, .fn-go { transition: none; transform: none !important; } }
+</style>
+<div class="fn">
+  <% if (next) { %>
+  <a class="fn-next" href="<%- url_for(next.path.replace(/index\.html$/, '')) %>">
+    <img src="<%- url_for(next.cover || next.hero_image) %>" alt="" loading="lazy" decoding="async">
+    <span>
+      <span class="fn-label">Next project</span>
+      <span class="fn-title"><%= next.short_title || next.title %></span>
+      <span class="fn-meta"><%= [next.category, next.year].filter(Boolean).join(' · ') %></span>
+    </span>
+    <span class="fn-go"><%- arrow %></span>
+  </a>
+  <% } %>
+  <div class="fn-bottom">
+    <span class="copyright">&copy; <%= new Date().getFullYear() %> <%= config.author %></span>
+    <% if (socials.length) { %>
+    <ul class="fn-social">
+      <% socials.forEach(([k, name, path]) => { %><li><a class="fn-<%= k %>" href="<%= theme.social[k] %>" target="_blank" rel="noopener noreferrer" aria-label="<%= name %>"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="<%= path %>"/></svg></a></li><% }) %>
+    </ul>
+    <% } %>
+  </div>
+</div>

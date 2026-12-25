@@ -12,18 +12,20 @@
                                     <%= page.back_label || theme.back_label || 'Back' %>
                                 </span>
                             </a>
-                        </div>
-                        <% if (page.scope) { %>
-                            <div class="project-scope desktop-only">
-                                <% const scopes=Array.isArray(page.scope) ? page.scope : (page.scope || '' ).split(',');
-                                    %>
-                                    <% scopes.forEach(function(scope) { %>
-                                        <span class="scope-pill">
-                                            <%= scope.trim() %>
-                                        </span>
-                                        <% }); %>
+                            <%# On top the switch sits next to Back; the floating bar below takes over once this row is gone %>
+                            <div class="theme-toggle-wrapper">
+                                <% if (page.theme_hint) { %><div class="theme-hint-tooltip"><%= page.theme_hint %></div><% } %>
+                                <%- partial('_partial/theme-button', { place: 'theme-toggle--top' }) %>
                             </div>
-                            <% } %>
+                        </div>
+                        <% const liveUrl = page.website || page.link; %>
+                        <% if (liveUrl) { %>
+                            <a href="<%= liveUrl %>" target="_blank" rel="noopener noreferrer"
+                                class="project-pill-button project-pill-button--top" aria-label="Open <%= page.title %> live site">
+                                <span>Live site</span>
+                                <%- partial('_partial/globe-icon', { id: 'top' }) %>
+                            </a>
+                        <% } %>
                     </div>
 
                     <!-- Centered Header Content (Default Now) -->
@@ -37,23 +39,18 @@
                             </p>
                         </div>
                     </div>
-
-                    <% if (page.scope) { %>
-                        <div class="project-scope mobile-only centered-scope">
-                            <% const scopes=Array.isArray(page.scope) ? page.scope : (page.scope || '' ).split(','); %>
-                                <% scopes.forEach(function(scope) { %>
-                                    <span class="scope-pill">
-                                        <%= scope.trim() %>
-                                    </span>
-                                    <% }); %>
-                        </div>
-                        <% } %>
                 </header>
 
 
                 <div class="project-content">
                     <div class="project-body">
                         <%- page.content %>
+                            <% if (page.scope) { %>
+                                <% const scopes = Array.isArray(page.scope) ? page.scope : String(page.scope).split(','); %>
+                                <div class="project-scope">
+                                    <% scopes.forEach(function(scope) { %><span class="scope-pill"><%= scope.trim() %></span> <% }); %>
+                                </div>
+                            <% } %>
                             <% if (page.credits) { %>
                                 <div class="project-credits">
                                     <h4 class="credits-heading">Credits</h4>
@@ -105,7 +102,43 @@
 
                 <% if (page.carousel && page.carousel.length) { %>
                     <div class="project-image-stack">
-                        <% page.carousel.forEach(function(item, index) { %>
+                        <%# hide_first_slide: the first slide stays in the home carousel only %>
+                        <%# page_order: 1, 2, 3… moves a slide or the social strip to the top of this page; the rest keeps its order %>
+                        <% const sections = page.carousel.slice(page.hide_first_slide ? 1 : 0);
+                        if (page.social_strip) sections.push({ strip: page.social_strip, page_order: page.social_strip.page_order });
+                        const rank = function(section) { return (section && section.page_order) || Number.MAX_SAFE_INTEGER; };
+                        sections.sort(function(a, b) { return rank(a) - rank(b); });
+                        sections.forEach(function(item, index) { %>
+                            <% if (item && item.strip) { %>
+                                <%- partial('_partial/social-strip', { strip: item.strip }) %>
+                            <% return; } %>
+                            <% if (item && Array.isArray(item.columns)) { %>
+                                <div class="project-image-columns">
+                                    <% item.columns.forEach(function(column) { %>
+                                        <div class="image-container">
+                                            <div class="image-skeleton"></div>
+                                            <img src="<%- url_for(column.light) %>" alt="<%= page.title %>"
+                                                class="theme-light-only" loading="lazy"
+                                                onload="this.parentElement.classList.add('loaded')">
+                                            <img src="<%- url_for(column.dark || column.light) %>" alt="<%= page.title %>"
+                                                class="theme-dark-only" loading="lazy"
+                                                onload="this.parentElement.classList.add('loaded')">
+                                        </div>
+                                    <% }); %>
+                                </div>
+                            <% return; } %>
+                            <% if (item && item.note) { %>
+                                <div class="project-lede">
+                                    <h2><%= item.note.title %></h2>
+                                    <p><%- item.note.text %></p>
+                                </div>
+                            <% } %>
+                            <% if (item && item.live) { %>
+                                <%- partial('_partial/live-3d', { item: item }) %>
+                            <% return; } %>
+                            <% if (item && item.video) { %>
+                                <%- partial('_partial/loop-video', { item: item, title: page.title }) %>
+                            <% return; } %>
                             <% const isObject=typeof item==='object' && item !==null; const
                                 lightItem=isObject ? item.light : item; const darkItem=isObject ? item.dark
                                 : null; const isJson=(lightItem && lightItem.endsWith('.json'));
@@ -118,7 +151,9 @@
                                     onload="this.parentElement.classList.add('loaded')">
                                 </div>
                             <% } else { %>
-                                <div class="image-container">
+                                <%# mobile: optional square versions for phones %>
+                                <% const mobileItem = (isObject && item.mobile) || null; %>
+                                <div class="image-container<%= mobileItem ? ' image-container--mobile-square' : '' %>">
                                     <div class="image-skeleton"></div>
                                     <% if (page.blur) { %>
                                         <div class="image-placeholder"
@@ -158,16 +193,24 @@
                                                     <div class="unicorn-scene-skeleton"></div>
                                                 </div>
                                                 <% } else { %>
-                                                    <% if (darkItem) { %>
+                                                    <% if (mobileItem) { %>
+                                                        <% ['light', 'dark'].forEach(function(theme) { %>
+                                                            <picture>
+                                                                <source media="(max-width: 768px)" srcset="<%- url_for(mobileItem[theme]) %>">
+                                                                <img src="<%- url_for(item[theme]) %>" alt="<%= page.title %>"
+                                                                    class="theme-<%= theme %>-only"
+                                                                    loading="lazy"
+                                                                    onload="this.closest('.image-container').classList.add('loaded')">
+                                                            </picture>
+                                                        <% }); %>
+                                                    <% } else if (darkItem) { %>
                                                         <img src="<%- url_for(lightItem) %>" alt="<%= page.title %>"
                                                             class="theme-light-only"
-                                                            loading="<%= index === 0 ? 'eager' : 'lazy' %>" <%=index===0
-                                                            ? 'fetchpriority="high"' : '' %>
+                                                            loading="lazy"
                                                         onload="this.parentElement.classList.add('loaded')">
                                                         <img src="<%- url_for(darkItem) %>" alt="<%= page.title %>"
                                                             class="theme-dark-only"
-                                                            loading="<%= index === 0 ? 'eager' : 'lazy' %>" <%=index===0
-                                                            ? 'fetchpriority="high"' : '' %>
+                                                            loading="lazy"
                                                         onload="this.parentElement.classList.add('loaded')">
                                                         <% } else { %>
                                                             <img src="<%- url_for(lightItem) %>" alt="<%= page.title %>"
@@ -237,7 +280,11 @@
                                 </div>
                                 <% } %>
 
-                                    <div class="floating-controls">
+                                    <%# Phones: drag the product screens around (see _partial/mobile-drag.ejs) %>
+                                    <% if (page.mobile_drag) { %>
+                                        <%- partial('_partial/mobile-drag') %>
+                                    <% } %>
+                                    <div class="floating-controls is-at-top">
                                         <a href="<%- page.back_url || theme.back_url || url_for('/') %>"
                                             class="content-tabs nav-back-btn"
                                             style="text-decoration: none; padding: 0 1.5rem; color: var(--color-text); font-weight: 500; font-size: 0.9rem;">
@@ -246,40 +293,48 @@
                                             Back
                                         </a>
 
-                                        <div class="theme-toggle-wrapper" style="position: relative;">
-                                            <% if (page.theme_hint) { %>
-                                                <div class="theme-hint-tooltip">
-                                                    <%= page.theme_hint %>
-                                                </div>
-                                                <% } %>
-                                                    <button id="theme-toggle" class="theme-toggle"
-                                                        aria-label="Toggle theme">
-                                                        <svg class="moon-icon" viewBox="0 0 24 24" fill="none"
-                                                            stroke="currentColor" stroke-width="2"
-                                                            stroke-linecap="round" stroke-linejoin="round">
-                                                            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z">
-                                                            </path>
-                                                        </svg>
-                                                        <svg class="sun-icon" viewBox="0 0 24 24" fill="none"
-                                                            stroke="currentColor" stroke-width="2"
-                                                            stroke-linecap="round" stroke-linejoin="round">
-                                                            <circle cx="12" cy="12" r="5"></circle>
-                                                            <line x1="12" y1="1" x2="12" y2="3"></line>
-                                                            <line x1="12" y1="21" x2="12" y2="23"></line>
-                                                            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
-                                                            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
-                                                            <line x1="1" y1="12" x2="3" y2="12"></line>
-                                                            <line x1="21" y1="12" x2="23" y2="12"></line>
-                                                            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
-                                                            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
-                                                        </svg>
-                                                    </button>
-                                        </div>
+                                        <%- partial('_partial/theme-button', { place: '' }) %>
+
+                                        <%# Back to top: slides in after the first screen, see .back-to-top in style.css %>
+                                        <button type="button" class="back-to-top" aria-label="Back to top" tabindex="-1">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                                <line x1="12" y1="19" x2="12" y2="5"></line>
+                                                <polyline points="5 12 12 5 19 12"></polyline>
+                                            </svg>
+                                        </button>
                                     </div>
+
+                                    <script>
+                                        (() => {
+                                            const btn = document.querySelector('.back-to-top');
+                                            if (!btn) return;
+                                            const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+                                            let shown = false;
+                                            const update = () => {
+                                                const show = window.scrollY > window.innerHeight * 1.2;
+                                                if (show === shown) return;
+                                                shown = show;
+                                                btn.classList.toggle('is-visible', show);
+                                                btn.tabIndex = show ? 0 : -1;
+                                            };
+                                            btn.addEventListener('click', () => {
+                                                window.scrollTo({ top: 0, behavior: reduce.matches ? 'auto' : 'smooth' });
+                                                btn.blur();
+                                            });
+                                            window.addEventListener('scroll', update, { passive: true });
+                                            update();
+                                        })();
+                                    </script>
 
                                     <script>
                                         document.addEventListener('DOMContentLoaded', () => {
                                             const floatControls = document.querySelector('.floating-controls');
+                                            // CSS keeps the cluster invisible until it's marked ready
+                                            requestAnimationFrame(() => floatControls.classList.add('controls-ready'));
+                                            // Back and the theme switch are already at the top of the page: the bar comes in when that row has scrolled away
+                                            new IntersectionObserver(([row]) => floatControls.classList.toggle('is-at-top', row.isIntersecting))
+                                                .observe(document.querySelector('.project-header-left'));
                                             let lastScrollY = window.scrollY;
                                             let timer = null;
 

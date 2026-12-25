@@ -1,0 +1,26 @@
+<%# Swipeable row of social posts. Data comes from `social_strip` in the project's front matter. %>
+<section class="social-strip" aria-labelledby="social-strip-title">
+    <div class="project-lede">
+        <h2 id="social-strip-title"><%= strip.title %></h2>
+        <p><%- strip.text %></p>
+    </div>
+    <div class="social-strip-track" tabindex="0" role="group" aria-label="<%= strip.title %>, scrollable">
+        <% strip.items.forEach(function(item) { %>
+            <div class="image-container">
+                <div class="image-skeleton"></div>
+                <img src="<%- url_for(item.src) %>" alt="<%= item.alt %>" width="1016" height="1280"
+                    loading="lazy" decoding="async" draggable="false"
+                    onload="this.parentElement.classList.add('loaded')">
+            </div>
+        <% }); %>
+    </div>
+    <div class="social-strip-foot">
+        <% if (strip.credit) { %>
+            <p class="social-strip-credit"><%= strip.credit.role %>: <strong><%= strip.credit.name %></strong></p>
+        <% } %>
+        <div class="social-strip-nav" hidden>
+            <button type="button" data-strip-step="-1" aria-label="Previous posts"><span aria-hidden="true">&larr;</span></button>
+            <button type="button" data-strip-step="1" aria-label="Next posts"><span aria-hidden="true">&rarr;</span></button>
+        </div>
+    </div>
+</section>

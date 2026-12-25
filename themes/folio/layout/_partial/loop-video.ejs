@@ -1,0 +1,20 @@
+<%# Looping silent video slide. A still sits underneath and shows first; main.js loads and
+    plays only the video for the current theme, only near or on screen. Phones get their own
+    smaller still and video (video.mobile). Without a dark version, both themes share one. %>
+<div class="image-container image-container--video loaded">
+    <% const themes = item.dark || item.video.dark ? ['light', 'dark'] : ['light'];
+    themes.forEach(function(theme) {
+        const themeClass = themes.length > 1 ? 'theme-' + theme + '-only' : '';
+        const still = item[theme] || item.light;
+        const src = item.video[theme] || item.video.light;
+        const mobile = (item.video.mobile || {})[theme] || {}; %>
+        <picture class="<%= themeClass %>">
+            <% if (mobile.still) { %><source media="(max-width: 768px)" srcset="<%- url_for(mobile.still) %>"><% } %>
+            <img src="<%- url_for(still) %>" alt="" loading="lazy" decoding="async" draggable="false">
+        </picture>
+        <video class="<%= themeClass %>" data-loop-src="<%- url_for(src) %>"
+            <% if (mobile.src) { %>data-loop-src-mobile="<%- url_for(mobile.src) %>"<% } %>
+            muted loop playsinline webkit-playsinline
+            preload="none" disablepictureinpicture aria-label="<%= title %>"></video>
+    <% }); %>
+</div>

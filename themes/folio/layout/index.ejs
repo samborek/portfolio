@@ -175,12 +175,29 @@
                                 : (firstCarouselItem.light && String(firstCarouselItem.light).endsWith('.json'))
                             ); %>
                             <% const useCustomShaderCarousel = project.carousel && project.carousel.length && !project.preview_slideshow; %>
+                            <%# Slide captions: the text under the home slider follows the active slide, using the same
+                                copy as the project page. A slide with a `note` (title + text) shows that note; the others
+                                show the short `solution` line. `home_caption: { title, text }` overrides a slide for home only.
+                                Index 0 is the intro. Projects without any note keep the plain `solution` line. %>
+                            <% const slideCaptions = [{ title: '', html: '', text: project.solution || project.intro || '' }];
+                               const captionIndexFor = function(item) {
+                                   if (!item || typeof item !== 'object') return 0;
+                                   const src = item.home_caption || item.note;
+                                   if (!src || !src.text) return 0;
+                                   const key = (src.title || '') + '|' + src.text;
+                                   let i = slideCaptions.findIndex(function(c) { return c.key === key; });
+                                   if (i === -1) { slideCaptions.push({ key: key, title: src.title || '', html: String(src.text) }); i = slideCaptions.length - 1; }
+                                   return i;
+                               };
+                               (project.carousel || []).forEach(captionIndexFor);
+                               const useSlideLede = slideCaptions.length > 1; %>
                             <% const showCarouselHint = ['hydration', 'hydradx'].includes(String(project.short_title || project.title || '').toLowerCase()); %>
                             <% const needsTopbarLight = Boolean(project.topbar_light || firstCarouselIsJson); %>
                             <section class="project-section reveal-on-scroll" id="project-<%= pindex %>"
                                 data-project-index="<%= pindex %>"<% if (needsTopbarLight) { %> data-topbar-light="true"<% } %><% if (carouselStyle) { %>
                                 style="<%- carouselStyle %>"<% } %>>
-                                        <div class="project-carousel-wrapper<%= pindex === 0 ? ' is-initializing' : '' %>"<% if (project.disable_parallax) { %> data-disable-parallax="true"<% } %><% if (needsTopbarLight) { %> data-topbar-light="true"<% } %>>
+                                        <%# Preview only: Laptop / Bento switch for the first slide %>
+<div class="project-carousel-wrapper<%= pindex === 0 ? ' is-initializing' : '' %>"<% if (project.disable_parallax) { %> data-disable-parallax="true"<% } %><% if (needsTopbarLight) { %> data-topbar-light="true"<% } %>>
                                                 <!-- Navigation Zones -->
                                                 <div class="carousel-nav-zone carousel-nav-zone--left" data-nav="prev">
                                                 </div>
@@ -233,7 +250,7 @@ src="<%- previewSrcs[0] || '' %>"
                                                                     <% const mobileStaticItem=(project.mobile_first_slide
                                                                         && slideIndex===0) ? project.mobile_first_slide :
                                                                         null; %>
-                                                                        <div class="<%= useCustomShaderCarousel ? 'custom-shader-slide' : 'embla__slide' %><%= (!project.preview_slideshow && slideIndex === 0) ? ' is-active-slide' : '' %>" <%=firstStyle %>>
+                                                                        <div class="<%= useCustomShaderCarousel ? 'custom-shader-slide' : 'embla__slide' %><%= (!project.preview_slideshow && slideIndex === 0) ? ' is-active-slide' : '' %>" data-caption="<%= captionIndexFor(imgUrl) %>" <%=firstStyle %>>
                                                                             <div class="project-slide-item<%= mobileStaticItem ? ' has-mobile-static-first' : '' %>">
                                                                                 <% const isObject=typeof
                                                                                     imgUrl==='object' && imgUrl !==null;
@@ -242,7 +259,11 @@ src="<%- previewSrcs[0] || '' %>"
                                                                                     darkItem=isObject ? imgUrl.dark :
                                                                                     null; const isJson=(lightItem &&
                                                                                     lightItem.endsWith('.json')); %>
-                                                                                    <% if (isJson) { %>
+                                                                                    <% if (isObject && imgUrl.live) { %>
+                                                                                        <%- partial('_partial/live-3d', { item: { ...imgUrl, still_mobile: imgUrl.still_square || imgUrl.still_mobile } }) %>
+                                                                                    <% } else if (isObject && imgUrl.video) { %>
+                                                                                        <%- partial('_partial/loop-video', { item: imgUrl, title: project.title }) %>
+                                                                                    <% } else if (isJson) { %>
                                                                                         <% const staticPosterItem = mobileStaticItem || project.cover || project.hero_image; %>
                                                                                         <% if (mobileStaticItem) { %>
                                                                                             <div class="image-container mobile-static-first-slide loaded">
@@ -321,8 +342,15 @@ src="<%- previewSrcs[0] || '' %>"
                                                                                                         style="background-image: url('<%- url_for(project.blur) %>');">
                                                                                                     </div>
                                                                                                     <% } %>
-                                                                                                        <% if (darkItem)
-                                                                                                            { %>
+                                                                                                        <% if (darkItem && imgUrl.mobile) { %>
+<%# mobile: optional square versions for phones, as on the project page %>
+<% ['light', 'dark'].forEach(function(theme) { %>
+<picture>
+<source media="(max-width: 768px)" srcset="<%- url_for(imgUrl.mobile[theme]) %>">
+<img src="<%- url_for(imgUrl[theme]) %>" alt="<%= project.title %>" class="theme-<%= theme %>-only" loading="lazy" decoding="async" draggable="false" onload="this.closest('.image-container').classList.add('loaded')">
+</picture>
+<% }); %>
+<% } else if (darkItem) { %>
                                                                                                             <img src="<%- url_for(lightItem) %>"
                             alt="<%= project.title %>"
                                                                                                                 class="theme-light-only"
@@ -395,39 +423,24 @@ src="<%- previewSrcs[0] || '' %>"
                                                     <div class="project-title-row">
                                                         <h3 class="project-title">
                                                             <% const projectSiteUrl = project.website || project.link; %>
-                                                            <% if (projectSiteUrl) { %>
-                                                                <a href="<%= projectSiteUrl %>" target="_blank"
-                                                                    rel="noopener noreferrer" class="project-title-link">
-                                                                    <%= project.title %>
-                                                                    <svg class="world-icon" viewBox="0 0 24 24"
-                                                                        fill="none" stroke="currentColor"
-                                                                        stroke-width="1.8" stroke-linecap="round"
-                                                                        stroke-linejoin="round" aria-hidden="true">
-                                                                        <defs>
-                                                                            <clipPath id="globe-clip-<%= pindex %>">
-                                                                                <circle cx="12" cy="12" r="9"></circle>
-                                                                            </clipPath>
-                                                                        </defs>
-                                                                        <circle class="globe-outline" cx="12" cy="12" r="9"></circle>
-                                                                        <g class="globe-surface" clip-path="url(#globe-clip-<%= pindex %>)">
-                                                                            <ellipse class="globe-latitude globe-latitude--top" cx="12" cy="8.5" rx="8.5" ry="2.55"></ellipse>
-                                                                            <ellipse class="globe-latitude" cx="12" cy="12" rx="9" ry="3.15"></ellipse>
-                                                                            <ellipse class="globe-latitude globe-latitude--bottom" cx="12" cy="15.5" rx="8.5" ry="2.55"></ellipse>
-                                                                            <g class="globe-longitude-belt">
-                                                                                <path d="M-4 3 C1 5.5 1 18.5 -4 21"></path>
-                                                                                <path d="M4 3 C9 5.5 9 18.5 4 21"></path>
-                                                                                <path d="M12 3 C17 5.5 17 18.5 12 21"></path>
-                                                                                <path d="M20 3 C25 5.5 25 18.5 20 21"></path>
-                                                                                <path d="M28 3 C33 5.5 33 18.5 28 21"></path>
-                                                                                <path d="M36 3 C41 5.5 41 18.5 36 21"></path>
-                                                                            </g>
-                                                                        </g>
-                                                                    </svg>
-                                                                </a>
+                                                            <% if (useSlideLede) { %>
+                                                            <%# The headline follows the active slide: project name on the intro, section headline (e.g. "Custom 3D icons") on the others %>
+                                                            <a href="<%- url_for(project.path) %>" class="project-title-link has-slide-titles" aria-label="<%= project.title %>">
+                                                                <% slideCaptions.forEach(function(cap, ci) { %>
+                                                                    <span class="slide-title<%= ci === 0 ? ' is-active' : '' %>" data-caption="<%= ci %>" aria-hidden="true"><%= (ci === 0 || !cap.title) ? project.title : cap.title %></span>
+                                                                <% }); %>
+                                                            </a>
                                                             <% } else { %>
-                                                                <%= project.title %>
+                                                            <a href="<%- url_for(project.path) %>" class="project-title-link"><%= project.title %></a>
                                                             <% } %>
                                                         </h3>
+                                                        <% if (projectSiteUrl) { %>
+                                                        <a href="<%= projectSiteUrl %>" target="_blank" rel="noopener noreferrer"
+                                                            class="project-pill-button project-pill-button--site" aria-label="Open <%= project.title %> live site">
+                                                            <span>Live site</span>
+                                                            <%- partial('_partial/globe-icon', { id: pindex }) %>
+                                                        </a>
+                                                        <% } else { %>
                                                         <a href="<%- url_for(project.path) %>" class="project-pill-button" aria-label="Expand <%= project.title %>">
                                                             <span>Expand</span>
                                                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
@@ -437,13 +450,24 @@ src="<%- previewSrcs[0] || '' %>"
                                                                 <polyline points="7 7 17 7 17 17"></polyline>
                                                             </svg>
                                                         </a>
+                                                        <% } %>
                                                     </div>
                                                     <% if (project.solution || project.intro || (project.scope && project.scope.length)) { %>
                                                         <div class="project-text-body">
                                                             <% if (project.solution || project.intro) { %>
+                                                                <% if (useSlideLede) { %>
+                                                                <div class="home-lede has-slide-captions" aria-live="polite">
+                                                                    <% slideCaptions.forEach(function(cap, ci) { %>
+                                                                        <div class="slide-caption<%= ci === 0 ? ' is-active' : '' %>" data-caption="<%= ci %>"<% if (ci !== 0) { %> aria-hidden="true"<% } %>>
+                                                                            <p class="home-lede-text"><% if (cap.html) { %><%- cap.html %><% } else { %><%= cap.text %><% } %></p>
+                                                                        </div>
+                                                                    <% }); %>
+                                                                </div>
+                                                                <% } else { %>
                                                                 <p class="project-subtitle">
                                                                     <%= project.solution || project.intro %>
                                                                 </p>
+                                                                <% } %>
                                                             <% } %>
                                                             <% if (project.scope && project.scope.length) { %>
                                                                 <div class="project-meta-row">
@@ -461,6 +485,8 @@ src="<%- previewSrcs[0] || '' %>"
                                         </div>
                             </section>
                             <% }); %>
+                            <%# Phones: square slides, zoomed in. Hold a screen for a moment to move it around %>
+                            <%- partial('_partial/mobile-drag') %>
 
                                 <!-- MORE WORK AREA -->
                                 <div id="more-works">
@@ -848,21 +874,23 @@ src="<%- previewSrcs[0] || '' %>"
                     explorations.</p>
             </div>
             <div class="playground-grid">
-                <% const playgroundVideos=[ '3TnVVtbRGc81oG7i-spotify6.mp4'
-                    , '6luiGS6HomsrGqhP-spline-globe-fin-new.mp4' , '8pjaPeYtdRZiNOnh-twist3.mp4'
-                    , 'CooeBgvmvFYvDAoO-telegram.mp4' , 'DkFBhbq1rQM99H24-gameon-foil-render.mp4'
-                    , 'EMYd2V3C1F9o9RjP-chair-final4.mp4' , 'LUrt7ghywo6GtBFD-glass-crazy.mp4'
-                    , 'NmRHgrXKOmLOiV5g-fons-test-final4.mp4' , 'QgXyYGOsO8VgS1lz-kubi.mp4'
-                    , 'S1YWUlCGLZu4o183-notion-3-d.mp4' , 'TxmuoDsqqh0dn2G9-eau-du-splinette-final.mp4'
-                    , 'XHRHjinz7k6GiXSf-microbe-socials-final.mp4'
-                    , 'agRuxl4cYCYi4Mox-Screen%20Recording%202023-07-18%20at%2022.34.09.mov'
-                    , 'arD7ErUOeHCIsLnT-blob4.mp4' , 'gieWCHmqJESUhGwF-apple-wallet-white-3.mp4'
-                    , 'hdL9DcDVbO32TSTP-game-onifinal.mp4' , 'lr2iA8EjKcRhDg1U-metal3-final.mp4'
-                    , 'lwnHB7Q7y8bpx2iF-glass-cube3.mp4' , 'nTmzl5CzTR2qZPkV-layers2.mp4'
-                    , 'nYD88DI5nHVCVQll-new-blob2.mp4' , 'yZ0EA9h6EVQWPbPT-arc.mp4' ]; %>
+                <%# Each name has 3 files in source/playground: NAME.mp4 (1080px), NAME-m.mp4 (720px, phones)
+                    and NAME.webp (first frame, shown at once). Originals: HydrationProjects/portfolio-playground-originals %>
+                <% const playgroundVideos=[ '3TnVVtbRGc81oG7i-spotify6'
+                    , '6luiGS6HomsrGqhP-spline-globe-fin-new' , '8pjaPeYtdRZiNOnh-twist3'
+                    , 'CooeBgvmvFYvDAoO-telegram' , 'DkFBhbq1rQM99H24-gameon-foil-render'
+                    , 'EMYd2V3C1F9o9RjP-chair-final4' , 'LUrt7ghywo6GtBFD-glass-crazy'
+                    , 'NmRHgrXKOmLOiV5g-fons-test-final4' , 'QgXyYGOsO8VgS1lz-kubi'
+                    , 'S1YWUlCGLZu4o183-notion-3-d' , 'TxmuoDsqqh0dn2G9-eau-du-splinette-final'
+                    , 'XHRHjinz7k6GiXSf-microbe-socials-final'
+                    , 'agRuxl4cYCYi4Mox-screen-recording-2023-07-18'
+                    , 'arD7ErUOeHCIsLnT-blob4' , 'gieWCHmqJESUhGwF-apple-wallet-white-3'
+                    , 'hdL9DcDVbO32TSTP-game-onifinal' , 'lr2iA8EjKcRhDg1U-metal3-final'
+                    , 'lwnHB7Q7y8bpx2iF-glass-cube3' , 'nTmzl5CzTR2qZPkV-layers2'
+                    , 'nYD88DI5nHVCVQll-new-blob2' , 'yZ0EA9h6EVQWPbPT-arc' ]; %>
                     <% playgroundVideos.forEach(function(video) { %>
-                        <div class="playground-item" data-video-src="<%- url_for('playground/' + video) %>">
-                            <div class="video-placeholder"></div>
+                        <div class="playground-item" data-video-src="<%- url_for('playground/' + video + '.mp4') %>" data-video-src-mobile="<%- url_for('playground/' + video + '-m.mp4') %>">
+                            <div class="video-placeholder"><img src="<%- url_for('playground/' + video + '.webp') %>" alt="" loading="lazy" decoding="async"></div>
                             <video loop muted playsinline preload="metadata">
                                 <!-- src will be set by JS for lazy loading -->
                             </video>
@@ -998,6 +1026,37 @@ src="<%- previewSrcs[0] || '' %>"
         </svg>
     </button>
 </div>
+
+<script>
+    // Slide captions: show the text that belongs to the active slide under each project slider.
+    // The carousels mark the active slide with .is-active-slide; we follow that class.
+    document.querySelectorAll('.has-slide-captions').forEach(function (subtitle) {
+        const section = subtitle.closest('.project-section');
+        if (!section) return;
+        const captions = Array.from(subtitle.querySelectorAll('.slide-caption'));
+        // Headline above the text swaps with it (project name on the intro, section headline on the others)
+        const titles = Array.from(section.querySelectorAll('.has-slide-titles .slide-title'));
+        const wrapper = section.querySelector('.project-carousel-wrapper');
+        if (!wrapper || !wrapper.querySelector('[data-caption]')) return;
+        let current = '0';
+        const show = function () {
+            // Look the active slide up each time: some carousels add copies of slides after load
+            const active = wrapper.querySelector('.is-active-slide[data-caption]');
+            const key = (active && active.dataset.caption) || '0';
+            if (key === current) return;
+            current = key;
+            captions.forEach(function (c) {
+                const on = c.dataset.caption === key;
+                c.classList.toggle('is-active', on);
+                if (on) c.removeAttribute('aria-hidden'); else c.setAttribute('aria-hidden', 'true');
+            });
+            titles.forEach(function (t) { t.classList.toggle('is-active', t.dataset.caption === key); });
+        };
+        const observer = new MutationObserver(show);
+        observer.observe(wrapper, { subtree: true, childList: true, attributes: true, attributeFilter: ['class'] });
+        show();
+    });
+</script>
 
 <script>
     // Preview slideshow: cycle through slide images on the first slide
@@ -1446,7 +1505,8 @@ src="<%- previewSrcs[0] || '' %>"
         // --- Video Lazy Loading (Playground) ---
         const loadVideo = (item) => {
             const video = item.querySelector('video');
-            const src = item.dataset.videoSrc;
+            // Phones get the lighter 720px file
+            const src = (isMobile() && item.dataset.videoSrcMobile) || item.dataset.videoSrc;
             if (video && !video.src) {
                 video.src = src;
                 video.load();

@@ -6,19 +6,25 @@ layout: project
 category: Blockchain
 year: 2023
 order: 999
-cover: /images/work/hydra_1_1.jpg
-hero_image: /images/work/hydra_1_1.jpg
-mobile_first_slide: /images/work/hydra_1_1.jpg
+cover: /images/work/hydra_1_1.webp
+og_image: /images/work/hydra_1_1.jpg # JPG: some link previews still skip WebP
+hero_image: /images/work/hydra_1_1.webp
+mobile_first_slide: /images/work/hydra_1_1.webp
 preview_extra:
-  - /images/work/hydra_1_1.jpg
+  - /images/work/hydra_1_1.webp
 carousel:
-  - /images/work/hydra_1_1.jpg
-  - /images/work/hydra_2.jpg
-  - /images/work/hydra_3.jpg
-  - /images/work/hydra_4.jpg
-  - /images/work/hydra_5.jpg
-  - /images/work/hydra_6.jpg
-  - /images/work/hydra_7.jpg
+  - /images/work/hydra_1_1.webp
+  - /images/work/hydra_2.webp
+  - /images/work/hydra_3.webp
+  - /images/work/hydra_4.webp
+  - /images/work/hydra_5.webp
+  # 3D bottle caps, drawn live by js/caps.js (no video). They start on the same layout as the old still,
+  # /images/work/hydra_6.jpg. Source and bake scripts: HydrationProjects/portfolio-caps/live.
+  - light: /images/work/hydration_9_caps_still.webp
+    still_mobile: /images/work/hydration_9_caps_still_mobile.webp
+    live: caps
+    live_images: /images/work/hydration_9_caps
+  - /images/work/hydra_7.webp
 carousel_object_fit: cover
 carousel_object_position: "top center"
 carousel_image_scale: 1.05

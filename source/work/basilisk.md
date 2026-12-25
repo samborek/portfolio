@@ -6,17 +6,26 @@ layout: project
 category: Blockchain
 year: 2022
 order: 998
-cover: /images/work/basilisk_1.jpg
-hero_image: /images/work/basilisk_1.jpg
-mobile_first_slide: /images/work/basilisk_1.jpg
+cover: /images/work/basilisk_1.webp
+og_image: /images/work/basilisk_1.jpg # JPG: some link previews still skip WebP
+hero_image: /images/work/basilisk_1.webp
+mobile_first_slide: /images/work/basilisk_1.webp
 preview_extra:
-  - /images/work/basilisk_1.jpg
+  - /images/work/basilisk_1.webp
 carousel:
-  - /images/work/basilisk_1.jpg
-  - /images/work/basilisk_2.jpg
-  - /images/work/basilisk_3.jpg
-  - /images/work/basilisk_4.jpg
-  - /images/work/basilisk_5.jpg
+  - /images/work/basilisk_1.webp
+  - /images/work/basilisk_3.webp
+  - /images/work/basilisk_7.webp
+  - /images/work/basilisk_8.webp
+  - /images/work/basilisk_4.webp
+  - /images/work/basilisk_9.webp
+  - light: /images/work/basilisk_mobile.webp
+    # Project page shows these two side by side; the home carousel uses the single image above.
+    columns:
+      - light: /images/work/basilisk_mobile_1.webp
+      - light: /images/work/basilisk_mobile_2.webp
+  - /images/work/basilisk_2.webp
+  - /images/work/basilisk_5.webp
 intro: "Decentralized Exchange built on Kusama"
 client: GalacticCouncil
 role: "Visual Design, UI & UX Design"
@@ -30,6 +39,7 @@ scope:
   - UI/UX Design
   - Design System
   - Prototyping
+  - Mobile Web
   - Landing page
 website: https://bsx.fi/
 ---

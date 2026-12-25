@@ -280,18 +280,23 @@
   white-space: nowrap;
 }
 
+/* Roles and names line up in two columns, however long a role is. */
 .credits-list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-md);
-  justify-content: flex-end;
+  display: grid;
+  grid-template-columns: auto auto;
+  column-gap: var(--space-md);
+  row-gap: 0.75rem;
+  text-align: left;
 }
 
 .credits-row {
-  display: flex;
-  gap: 0.4rem;
+  display: grid;
+  grid-template-columns: subgrid;
+  grid-column: 1 / -1;
+  align-items: baseline;
   font-family: var(--font-body);
   font-size: var(--size-xs);
+  line-height: 1.5;
   text-transform: uppercase;
   letter-spacing: 0.1em;
 }
@@ -300,13 +305,29 @@
   color: var(--color-text-muted);
 }
 
-.credit-role::after {
-  content: ":";
-}
-
 .credit-name {
   color: var(--color-text);
   font-weight: 500;
+}
+
+@media (max-width: 768px) {
+  .project-credits {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 1.25rem;
+    text-align: left;
+  }
+
+  /* Role on the left edge, name on the right edge. */
+  .credits-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .credit-name {
+    text-align: right;
+  }
 }
 
 .project-title-centered {
@@ -353,15 +374,6 @@
 }
 
 /* Consolidated Centered Header - Cleanup complete */
-
-.centered-scope {
-  display: flex !important;
-  justify-content: center !important;
-  flex-wrap: wrap;
-  gap: var(--space-xs);
-  margin-top: var(--space-md);
-  margin-bottom: var(--space-xl);
-}
 
 .sidebar-hero {
   display: flex;
@@ -990,7 +1002,8 @@ html.entrance-running .index-page .sidebar-cta-wrapper {
   will-change: transform, opacity, filter;
 }
 
-/* Restore the entrance sequence with gentle motion and closely grouped starts. */
+/* Entrance sequence: blocks start top to bottom, one clear step apart. Anything visible
+   above the fold needs a place in this order, or it shows before the blocks above it. */
 .index-page .sidebar-accordion-toggle,
 .index-page .sidebar-social-icons a,
 .index-page .sidebar-header,
@@ -1034,8 +1047,10 @@ html.entrance-running .index-page .sidebar-cta-wrapper {
   animation-delay: 0.08s;
 }
 
-.index-page .sidebar-description-wrapper { animation-delay: 0.10s; }
-.index-page .sidebar-cta-wrapper { animation-delay: 0.12s; }
+.index-page .sidebar-description-wrapper,
+.index-page .sidebar-cta-wrapper { animation-delay: 0.28s; }
+/* The email button moves with its row instead of starting on its own */
+.index-page .sidebar-cta-wrapper .sidebar-accordion-toggle { animation: none; }
 
 .project-page .project-content,
 .page .page-content,
@@ -1044,11 +1059,21 @@ html.entrance-running .index-page .sidebar-cta-wrapper {
 .project-page .project-image-stack,
 .project-page .project-gallery {
   animation-name: folioTopContentInFlat;
-  animation-delay: 0.14s;
+  animation-delay: 0.28s;
+}
+
+.project-page .project-image-stack,
+.project-page .project-gallery {
+  animation-delay: 0.38s;
 }
 
 #project-0 .project-info {
-  animation: folioTopContentInFlat 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.14s both;
+  animation: folioTopContentInFlat 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both;
+}
+
+/* The text under the first carousel waits for the carousel itself (main.js) */
+#project-0:has(.project-carousel-wrapper.is-initializing) .project-info {
+  animation-play-state: paused;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -2103,61 +2128,88 @@ html.entrance-running .index-page .sidebar-cta-wrapper {
   overflow: visible;
 }
 
-.project-title-link:hover .world-icon {
+.project-pill-button .world-icon {
   opacity: 1;
+  width: 1.125rem;
+  height: 1.125rem;
 }
 
+/* Simple sphere: outline, the equator and 2 latitudes at half radius, meridians every 45deg.
+   A meridian is the circle's right half scaled sideways by sin(longitude), so on hover
+   the lines spin around the globe like real meridians. The 4th one rests on the outline.
+   0.001 instead of 0: a line squeezed to nothing would not be drawn.
+   Strokes are in screen pixels (non-scaling) and kept thin so the grid stays open at icon size. */
 .world-icon .globe-outline,
-.world-icon .globe-surface path,
-.world-icon .globe-surface ellipse {
+.world-icon .globe-surface line,
+.world-icon .globe-surface path {
   vector-effect: non-scaling-stroke;
 }
 
+.world-icon .globe-outline {
+  stroke-width: 1.3;
+}
+
 .world-icon .globe-surface {
-  stroke-width: 1.35;
-  opacity: 0.8;
+  stroke-width: 1;
 }
 
 .world-icon .globe-latitude {
-  opacity: 0.56;
+  opacity: 0.6;
 }
 
-.world-icon .globe-latitude--top,
-.world-icon .globe-latitude--bottom {
-  opacity: 0.32;
-}
-
-.world-icon .globe-longitude-belt {
+.world-icon .globe-meridian {
+  opacity: 0.85;
   transform-box: view-box;
   transform-origin: 12px 12px;
 }
 
-.project-title-link:hover .world-icon .globe-longitude-belt {
-  animation: globeLongitudeDrift 1.15s linear infinite;
+.world-icon .globe-meridian--a {
+  transform: scaleX(-0.7071);
 }
 
-.project-title-link:hover .world-icon .globe-latitude {
-  animation: globeLatitudeShimmer 1.15s ease-in-out infinite;
+.world-icon .globe-meridian--b {
+  transform: scaleX(0.001);
 }
 
-@keyframes globeLongitudeDrift {
-  from {
-    transform: translateX(0);
-  }
-
-  to {
-    transform: translateX(-8px);
-  }
+.world-icon .globe-meridian--c {
+  transform: scaleX(0.7071);
 }
 
-@keyframes globeLatitudeShimmer {
-  0%,
-  100% {
-    opacity: 0.38;
-  }
+.project-pill-button:hover .world-icon .globe-meridian {
+  animation: globeMeridianSpin 2.4s linear infinite;
+}
 
-  50% {
-    opacity: 0.72;
+/* Negative delays start each line exactly where it rests, so hover begins without a jump */
+.project-pill-button:hover .world-icon .globe-meridian--a {
+  animation-delay: -0.6s;
+}
+
+.project-pill-button:hover .world-icon .globe-meridian--b {
+  animation-delay: -1.2s;
+}
+
+.project-pill-button:hover .world-icon .globe-meridian--c {
+  animation-delay: -1.8s;
+}
+
+/* scaleX = sin(longitude), longitude -90deg to +90deg */
+@keyframes globeMeridianSpin {
+  0% { transform: scaleX(-1); }
+  12.5% { transform: scaleX(-0.9239); }
+  25% { transform: scaleX(-0.7071); }
+  33.33% { transform: scaleX(-0.5); }
+  37.5% { transform: scaleX(-0.3827); }
+  50% { transform: scaleX(0.001); }
+  62.5% { transform: scaleX(0.3827); }
+  66.67% { transform: scaleX(0.5); }
+  75% { transform: scaleX(0.7071); }
+  87.5% { transform: scaleX(0.9239); }
+  100% { transform: scaleX(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-pill-button:hover .world-icon .globe-meridian {
+    animation: none;
   }
 }
 
@@ -2175,7 +2227,7 @@ html.entrance-running .index-page .sidebar-cta-wrapper {
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
 }
 
-.project-pill-button:hover svg {
+.project-pill-button:hover svg:not(.world-icon) {
   transform: translate(1px, -1px);
 }
 
@@ -2672,6 +2724,14 @@ html.entrance-running .index-page .sidebar-cta-wrapper {
   align-items: center;
   justify-content: center;
   z-index: 0;
+}
+
+/* First frame of the video, so the tile isn't empty while the video loads */
+.playground-item .video-placeholder img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
 }
 
 .playground-item:hover video {
@@ -4180,17 +4240,40 @@ html.entrance-running .index-page .sidebar-cta-wrapper {
     padding-top: 0.75rem;
   }
 
+  /* Phones: each project rises in slowly and eases out; the text follows the picture a beat later */
   .projects-main-content .project-section.reveal-on-scroll {
     opacity: 0;
-    transform: translateY(1.125rem);
+    transform: translateY(1.75rem);
     transition:
-      opacity 0.25s cubic-bezier(0.16, 1, 0.3, 1),
-      transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+      opacity 0.8s cubic-bezier(0.33, 1, 0.68, 1),
+      transform 1.1s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   .projects-main-content .project-section.reveal-on-scroll.revealed {
     opacity: 1;
     transform: none;
+  }
+
+  .projects-main-content .project-section.reveal-on-scroll:not(#project-0) .project-info {
+    opacity: 0;
+    transform: translateY(0.75rem);
+    transition:
+      opacity 0.7s cubic-bezier(0.33, 1, 0.68, 1) 0.18s,
+      transform 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.18s;
+  }
+
+  .projects-main-content .project-section.reveal-on-scroll.revealed:not(#project-0) .project-info {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (max-width: 600px) and (prefers-reduced-motion: reduce) {
+  .projects-main-content .project-section.reveal-on-scroll,
+  .projects-main-content .project-section.reveal-on-scroll .project-info {
+    opacity: 1;
+    transform: none;
+    transition: none;
   }
 }
 
@@ -5069,6 +5152,31 @@ body.project-page {
   display: block;
 }
 
+/* Slides with their own square version for phones */
+@media (max-width: 768px) {
+  .project-image-stack .image-container--mobile-square {
+    aspect-ratio: 1;
+  }
+}
+
+/* Two images side by side inside the project stack */
+.project-image-columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-xl);
+}
+
+.project-image-stack .project-image-columns .image-container {
+  aspect-ratio: 4 / 5;
+}
+
+/* Phones keep the two tiles side by side, just with a tighter gap */
+@media (max-width: 768px) {
+  .project-image-columns {
+    gap: var(--space-sm, 0.75rem);
+  }
+}
+
 /* Clickable Carousel Links */
 .project-slide-link {
   display: block;
@@ -5262,16 +5370,46 @@ body.project-page {
   gap: 0.5rem;
 }
 
-/* Only add margin when below the intro */
-.project-scope.mobile-only {
-  margin-top: 1rem;
-}
-
 .scope-pill {
   font-size: var(--size-xs);
   color: var(--color-text-muted);
   font-weight: 500;
   letter-spacing: 0.04em;
+}
+
+/* Scope reads as a list: "Design System, Design Tokens, UI/UX Design" */
+.project-scope:has(.scope-pill) {
+  column-gap: 0.35em;
+}
+
+.scope-pill:not(:last-child)::after {
+  content: ",";
+}
+
+/* The scope sits under the description, centered like the text above it */
+.project-body > .project-scope {
+  justify-content: center;
+  margin-top: calc(var(--space-xl) / -2);
+}
+
+@media (max-width: 768px) {
+  .project-body > .project-scope {
+    row-gap: 0;
+    margin: 1.25rem 0 1.75rem;
+  }
+}
+
+/* Live site, top right on project pages: same size as Back on the left */
+.project-pill-button--top {
+  width: auto;
+  height: 2.75rem;
+  padding: 0 1.25rem;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+}
+
+.project-pill-button--top span {
+  display: inline;
 }
 
 .project-info-grid {
@@ -5304,16 +5442,7 @@ body.project-page {
 
 @media (max-width: 1024px) {
   .project-header-top {
-    flex-wrap: wrap;
-    gap: 1.5rem;
-  }
-
-  .project-header-left {
-    width: 100%;
-  }
-
-  .project-scope.mobile-only {
-    justify-content: flex-start;
+    gap: 1rem;
   }
 }
 
@@ -5342,9 +5471,12 @@ body.project-page {
     padding: 0 !important;
   }
 
+  /* Square images on mobile project pages */
   .project-image-stack .image-container,
-  .project-gallery .image-container {
-    border-radius: var(--radius-l) !important;
+  .project-image-stack .raw-shader-image,
+  .project-gallery .image-container,
+  .project-gallery .image-container img {
+    border-radius: 0 !important;
   }
 
   .project-image-stack .image-container:has(.mobile-static-project-scene) .unicorn-scene {
@@ -7494,4 +7626,540 @@ a {
 
 a:hover {
   color: var(--color-text-muted);
+}
+
+/* Small title and one large text above a slide or the social posts */
+.project-lede {
+  padding: 5rem 0 3rem;
+}
+
+.project-lede h2 {
+  margin: 0 0 var(--space-sm);
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+/* Key words stand out, the rest stays quiet */
+.project-lede p {
+  margin: 0;
+  max-width: 28em;
+  font-family: var(--font-display);
+  font-size: clamp(1.375rem, 2.3vw, 2.25rem);
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--color-text-muted);
+  text-wrap: balance;
+}
+
+.project-lede strong {
+  color: var(--color-text);
+  font-weight: inherit;
+}
+
+@media (max-width: 768px) {
+  .project-lede {
+    padding: 3rem 1.5rem 2rem;
+  }
+}
+
+/* Above a slide the stack's own gap already separates the text */
+.project-image-stack > .project-lede {
+  padding-bottom: 0;
+}
+
+@media (max-width: 768px) {
+  .project-image-stack > .project-lede {
+    padding-bottom: 1rem;
+  }
+}
+
+/* First on the page: the space under the credits is enough */
+.project-image-stack > .project-lede:first-child {
+  padding-top: 0;
+}
+
+/* Slides that follow the social posts start as a new section */
+@media (min-width: 769px) {
+  .project-image-stack > .social-strip:not(:last-child) {
+    padding-bottom: 5rem;
+  }
+}
+
+/* The posters above already bring the space between sections */
+.project-image-stack > .social-strip + .project-lede {
+  padding-top: 0;
+}
+
+/* The icons close their section, so the product screens don't read as part of it */
+.project-image-stack > .image-container--mobile-square:not(:last-child) {
+  margin-bottom: 5rem;
+}
+
+@media (max-width: 768px) {
+  .project-image-stack > .image-container--mobile-square:not(:last-child) {
+    margin-bottom: 3rem;
+  }
+}
+
+/* Looping video slides (project page and home carousel) */
+.image-container--video {
+  /* The still lines up exactly with the video above it */
+  --carousel-image-scale: 1.01;
+}
+
+.image-container--video canvas,
+.image-container--video video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* Slight overscan hides sub-pixel gaps at the slide edge */
+  transform: scale(1.01);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.image-container--video video {
+  /* Hidden until it plays; the still underneath shows meanwhile */
+  opacity: 0;
+}
+
+.image-container--video video.is-ready {
+  opacity: 1;
+}
+
+/* Gradients: the live drawing fades in over its still. Square on phones */
+.image-container--piece {
+  background: #000;
+}
+.image-container--piece .gradient-live {
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+.image-container--piece .gradient-live.is-on {
+  opacity: 1;
+}
+/* Four pieces in one slide: wide + narrow, then narrow + wide */
+.image-container--grid {
+  --tile-gap: 0.75rem;
+  display: grid;
+  grid-template-columns: 38fr 24fr 38fr;
+  grid-template-rows: 54fr 46fr;
+  gap: var(--tile-gap);
+  background: var(--color-bg);
+}
+.piece-tile {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  border-radius: var(--radius-m);
+}
+.piece-tile:nth-child(1),
+.piece-tile:nth-child(4) {
+  grid-column: span 2;
+}
+.piece-tile picture {
+  position: absolute;
+  inset: 0;
+}
+@media (max-width: 768px) {
+  .image-container--grid {
+    --tile-gap: 0.5rem;
+  }
+  .piece-tile {
+    border-radius: var(--radius-s);
+  }
+  .project-image-stack .piece-tile {
+    border-radius: 0; /* edge to edge there, like the images below */
+  }
+  .project-image-stack > .image-container--piece,
+  .project-image-stack > .image-container--grid {
+    aspect-ratio: 1 !important;
+  }
+}
+
+/* Swipeable row of social posts (project page) */
+.social-strip-track {
+  display: flex;
+  gap: var(--space-md);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  cursor: grab;
+}
+
+.social-strip-track::-webkit-scrollbar {
+  display: none;
+}
+
+.social-strip-track:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 4px;
+}
+
+.social-strip-track.is-dragging {
+  cursor: grabbing;
+  scroll-snap-type: none;
+  user-select: none;
+}
+
+.project-image-stack .social-strip-track .image-container {
+  flex: 0 0 clamp(15rem, 30%, 24rem);
+  aspect-ratio: 508 / 640;
+  /* Posters show edge to edge, without the slides' slight zoom */
+  --carousel-image-scale: 1;
+  scroll-snap-align: start;
+}
+
+/* Hairline, so posters with dark corners keep their shape on the dark page */
+.social-strip-track .image-container::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px rgba(128, 128, 128, 0.28);
+  pointer-events: none;
+}
+
+/* Tablets: the page has no side margin here, so text and arrows bring their own */
+@media (min-width: 769px) and (max-width: 1023px) {
+  .project-lede,
+  .social-strip-track,
+  .social-strip-foot {
+    padding-inline: 1.5rem;
+  }
+
+  .social-strip-track {
+    scroll-padding-inline: 1.5rem;
+  }
+
+  /* The stack's gap is smaller here, so this evens out both texts */
+  .project-image-stack > .project-lede {
+    padding-bottom: 1.5rem;
+  }
+}
+
+/* The row runs to the screen edges instead of stopping at the page margin */
+@media (min-width: 1024px) {
+  .social-strip-track {
+    --strip-gutter: 80px;
+    margin-inline: calc(-1 * var(--strip-gutter));
+    padding-inline: var(--strip-gutter);
+    scroll-padding-inline: var(--strip-gutter);
+  }
+}
+
+/* With the script the row drifts instead of scrolling (main.js). It starts at the screen edge, so posts pass right through. */
+.social-strip-track.is-live {
+  --strip-inset: 0px;
+  padding-inline: 0;
+  overflow: hidden;
+  touch-action: pan-y;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.social-strip-row {
+  display: flex;
+  gap: inherit;
+  /* As wide as the text, so posts keep their size */
+  width: calc(100% - 2 * var(--strip-inset));
+  will-change: transform;
+}
+
+@media (max-width: 1023px) {
+  .social-strip-track.is-live {
+    --strip-inset: 1.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .social-strip-track.is-live {
+    --strip-inset: var(--strip-gutter);
+  }
+}
+
+.social-strip-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  margin-top: var(--space-md);
+}
+
+.social-strip-credit {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+}
+
+.social-strip-credit strong {
+  color: var(--color-text);
+  font-weight: 600;
+}
+
+.social-strip-nav {
+  display: flex;
+  gap: 0.5rem;
+  margin-left: auto;
+}
+
+.social-strip-nav[hidden] {
+  display: none;
+}
+
+.social-strip-nav button {
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-full);
+  background: var(--color-bg-secondary);
+  color: var(--color-text);
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.social-strip-nav button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+@media (max-width: 768px) {
+  .social-strip-track {
+    gap: 0.75rem;
+    padding: 0 1.5rem;
+    scroll-padding: 0 1.5rem;
+  }
+
+  .project-image-stack .social-strip-track .image-container {
+    flex-basis: 72%;
+  }
+
+  .social-strip-foot {
+    padding: 0 1.5rem;
+  }
+
+  .social-strip {
+    padding-bottom: 3rem;
+  }
+}
+
+/* Project pages: at the top, Back and the theme switch sit in the page header,
+   so the floating bar stays away until that row has scrolled off. */
+.floating-controls.is-at-top {
+  visibility: hidden;
+  transform: translateX(-50%) translateY(150%) scale(1);
+  transition:
+    transform 0.6s cubic-bezier(0.19, 1, 0.22, 1),
+    visibility 0s linear 0.6s;
+}
+
+.floating-controls.is-at-top * {
+  pointer-events: none !important;
+}
+
+.project-header-left:has(.theme-toggle--top) {
+  gap: 0.7rem;
+}
+
+.theme-toggle-wrapper {
+  position: relative;
+}
+
+.theme-toggle--top {
+  width: 2.75rem;
+  height: 2.75rem;
+  border-color: var(--color-border);
+  background: var(--color-bg-secondary);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  color: var(--color-text);
+}
+
+/* A few pulses are enough of a hint this close to the title */
+.theme-toggle-wrapper:has(.theme-hint-tooltip) .theme-toggle.theme-toggle--top {
+  animation-iteration-count: 3;
+}
+
+.theme-toggle--top svg {
+  width: 1.25rem;
+  height: 1.25rem;
+  margin-top: -0.625rem;
+  margin-left: -0.625rem;
+}
+
+.theme-toggle:focus-visible {
+  outline: 2px solid var(--color-text);
+  outline-offset: 2px;
+}
+
+/* ============================================
+   BACK TO TOP (project pages)
+   Round glass button next to the theme toggle in the floating controls.
+   Collapsed to zero width until the page is scrolled past the first screen.
+   ============================================ */
+.back-to-top {
+  width: 0;
+  height: var(--floating-control-height);
+  margin-left: -0.7rem; /* cancels the cluster gap while hidden */
+  padding: 0;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--glass-pill-border);
+  background: var(--glass-pill-bg);
+  backdrop-filter: var(--glass-pill-blur);
+  -webkit-backdrop-filter: var(--glass-pill-blur);
+  color: var(--glass-pill-label);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  overflow: hidden;
+  cursor: pointer;
+  opacity: 0;
+  transform: scale(0.6);
+  pointer-events: none;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    width 0.45s cubic-bezier(0.19, 1, 0.22, 1),
+    margin-left 0.45s cubic-bezier(0.19, 1, 0.22, 1),
+    opacity 0.3s ease,
+    transform 0.45s cubic-bezier(0.19, 1, 0.22, 1),
+    background 0.3s ease;
+}
+
+.back-to-top.is-visible {
+  width: var(--floating-control-height);
+  margin-left: 0;
+  opacity: 1;
+  transform: scale(1);
+  pointer-events: auto;
+}
+
+.back-to-top svg {
+  width: 1.4rem;
+  height: 1.4rem;
+  flex-shrink: 0;
+  transition: transform 0.35s cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+@media (hover: hover) {
+  .back-to-top.is-visible:hover {
+    transform: scale(1.05);
+    background: color-mix(in srgb, var(--color-bg) 70%, transparent);
+  }
+
+  .back-to-top.is-visible:hover svg {
+    transform: translateY(-2px);
+  }
+}
+
+.back-to-top:focus-visible {
+  outline: 2px solid var(--color-text);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .back-to-top,
+  .back-to-top svg {
+    transition: opacity 0.2s ease;
+  }
+}
+
+/* ============================================
+   SLIDE CAPTIONS (home sliders)
+   The text under the slider follows the active slide and shows the project page copy,
+   in the same compact type as the regular subtitle. All captions share one grid cell,
+   so the block keeps the height of the longest one and the page below never jumps.
+   ============================================ */
+.has-slide-captions {
+  grid-column: 1;
+  display: grid;
+  min-width: 0;
+}
+
+.has-slide-captions > .slide-caption {
+  grid-area: 1 / 1;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(4px);
+  transition:
+    opacity 0.3s ease,
+    transform 0.4s cubic-bezier(0.19, 1, 0.22, 1),
+    visibility 0s linear 0.4s;
+}
+
+.has-slide-captions > .slide-caption.is-active {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition:
+    opacity 0.4s ease 0.1s,
+    transform 0.5s cubic-bezier(0.19, 1, 0.22, 1) 0.1s,
+    visibility 0s;
+}
+
+/* The big headline swaps with the slide too: project name on the intro slide,
+   section headline (e.g. "Custom 3D icons") on the others. Stacked like the captions. */
+.project-title-link.has-slide-titles {
+  display: inline-grid;
+  align-items: center;
+}
+
+.has-slide-titles > .slide-title {
+  grid-area: 1 / 1;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(4px);
+  transition:
+    opacity 0.3s ease,
+    transform 0.4s cubic-bezier(0.19, 1, 0.22, 1),
+    visibility 0s linear 0.4s;
+}
+
+.has-slide-titles > .slide-title.is-active {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition:
+    opacity 0.4s ease 0.1s,
+    transform 0.5s cubic-bezier(0.19, 1, 0.22, 1) 0.1s,
+    visibility 0s;
+}
+
+.home-lede-text {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--color-text-muted);
+}
+
+.home-lede-text strong {
+  color: var(--color-text);
+  font-weight: 500;
+}
+
+@media (max-width: 900px) {
+  .has-slide-captions {
+    width: 100%;
+  }
+
+  .home-lede-text {
+    font-size: 0.8125rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .has-slide-captions > .slide-caption,
+  .has-slide-captions > .slide-caption.is-active,
+  .has-slide-titles > .slide-title,
+  .has-slide-titles > .slide-title.is-active {
+    transform: none;
+    transition: opacity 0.2s ease, visibility 0s;
+  }
 }

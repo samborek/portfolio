@@ -209,7 +209,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }, { passive: true });
 
   // --- Theme Toggle ---
-  const themeToggle = document.getElementById('theme-toggle');
+  const themeToggles = document.querySelectorAll('.theme-toggle'); // project pages have two
   const storedTheme = localStorage.getItem('theme');
   const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
 
@@ -219,7 +219,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // Toggle handler
-  if (themeToggle) {
+  themeToggles.forEach(themeToggle => {
     themeToggle.addEventListener('click', () => {
       const currentTheme = document.documentElement.getAttribute('data-theme');
       const targetTheme = currentTheme === 'dark' ? 'light' : 'dark';
@@ -232,7 +232,7 @@ document.addEventListener('DOMContentLoaded', () => {
         localStorage.setItem('theme', 'light');
       }
     });
-  }
+  });
 
 
   // --- Mobile Navigation ---
@@ -371,6 +371,9 @@ document.addEventListener('DOMContentLoaded', () => {
       track.style.transition = enabled ? '' : 'none';
     };
 
+    let restingOffset = 0;
+    let slideStep = 0;
+
     const updatePosition = (animate = true) => {
       setTrackTransition(animate);
       const sliderRect = sliderNode.getBoundingClientRect();
@@ -381,6 +384,8 @@ document.addEventListener('DOMContentLoaded', () => {
       const slideWidth = slideRect.width || sliderRect.width;
       const centeredOffset = (sliderRect.width - slideWidth) / 2;
       const offset = centeredOffset - activeIndex * (slideWidth + slideSpacing);
+      restingOffset = offset; // where a finger drag starts from
+      slideStep = slideWidth + slideSpacing;
 
       track.style.setProperty('--custom-slider-offset', `${offset}px`);
       updateSlideFocus();
@@ -404,6 +409,7 @@ document.addEventListener('DOMContentLoaded', () => {
         updatePosition(false);
         didReset = true;
       }
+      if (didReset) window.dispatchEvent(new CustomEvent('folio:slide-loop')); // live3d.js moves its drawing along
       return didReset;
     };
 
@@ -452,8 +458,63 @@ document.addEventListener('DOMContentLoaded', () => {
     let swipeLatestY = 0;
     let hasSwipeIntent = false;
     let lastSwipeTime = 0;
+    let lastPointerType = 'mouse';
+
+    // Touch: the slides follow the finger, then glide to the nearest slide on release
+    let dragFromX = 0;
+    let dragDelta = 0;
+    let dragTrail = [];
+    let dragFrame = null;
+
+    const beginDrag = (clientX) => {
+      // Grabbed mid-glide: finish that move at once, so the drag starts from a resting slide
+      if (settleTimer) {
+        clearTimeout(settleTimer);
+        settleTimer = null;
+        if (!finishLoopIfNeeded()) updatePosition(false);
+        sliderNode.classList.remove('is-loop-resetting');
+      }
+      hideCarouselHint(sliderNode);
+      setTrackTransition(false);
+      sliderNode.classList.add('is-sliding', 'is-dragging');
+      dragFromX = clientX; // no jump by the distance it took to notice the drag
+      dragDelta = 0;
+      dragTrail = [];
+    };
+
+    const moveDrag = (clientX, timeStamp) => {
+      // Never more than one slide per drag, like the swipe it replaces
+      const limit = slideStep || wrapper.clientWidth;
+      dragDelta = Math.max(-limit, Math.min(limit, clientX - dragFromX));
+      track.style.setProperty('--custom-slider-offset', `${restingOffset + dragDelta}px`);
+      dragTrail.push([timeStamp, clientX]);
+      if (dragTrail.length > 6) dragTrail.shift();
+      if (!dragFrame) {
+        dragFrame = requestAnimationFrame(() => {
+          dragFrame = null;
+          window.dispatchEvent(new CustomEvent('folio:scroll'));
+        });
+      }
+    };
+
+    const endDrag = (timeStamp, cancelled = false) => {
+      sliderNode.classList.remove('is-dragging');
+      const recent = dragTrail.filter(([t]) => timeStamp - t < 100);
+      const velocity = recent.length > 1
+        ? (recent[recent.length - 1][1] - recent[0][1]) / Math.max(1, recent[recent.length - 1][0] - recent[0][0])
+        : 0;
+      const step = slideStep || wrapper.clientWidth;
+      const flicked = Math.abs(velocity) > 0.35 && Math.abs(dragDelta) > 16 && Math.sign(velocity) === Math.sign(dragDelta);
+      if (!cancelled && (Math.abs(dragDelta) > step * 0.2 || flicked)) {
+        goBy(dragDelta < 0 ? 1 : -1);
+      } else {
+        goTo(activeIndex); // not far enough: glide back
+      }
+      dragDelta = 0;
+    };
 
     wrapper.addEventListener('pointerdown', (event) => {
+      lastPointerType = event.pointerType;
       if (event.button !== 0 || event.pointerType === 'mouse') return;
       if (event.target.closest('.project-carousel-progress')) return;
 
@@ -476,7 +537,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
       if (!hasSwipeIntent && Math.abs(deltaX) > 10 && Math.abs(deltaX) > Math.abs(deltaY) * 1.15) {
         hasSwipeIntent = true;
+        if (!reducedMotion) beginDrag(event.clientX);
       }
+
+      if (hasSwipeIntent && !reducedMotion) moveDrag(event.clientX, event.timeStamp);
 
       if (hasSwipeIntent && event.cancelable) {
         event.preventDefault();
@@ -491,6 +555,16 @@ document.addEventListener('DOMContentLoaded', () => {
       wrapper.releasePointerCapture?.(event.pointerId);
       swipePointerId = null;
 
+      // A short drag isn't enough to change slide, but it isn't a tap either
+      if (hasSwipeIntent) lastSwipeTime = Date.now();
+
+      if (hasSwipeIntent && !reducedMotion) {
+        endDrag(event.timeStamp);
+        hasSwipeIntent = false;
+        return;
+      }
+
+      // Reduced motion: no dragging, a swipe just changes the slide
       if (!hasSwipeIntent || Math.abs(deltaX) < 42 || Math.abs(deltaX) < Math.abs(deltaY) * 1.15) {
         hasSwipeIntent = false;
         return;
@@ -506,6 +580,7 @@ document.addEventListener('DOMContentLoaded', () => {
       if (swipePointerId !== event.pointerId) return;
       wrapper.releasePointerCapture?.(event.pointerId);
       swipePointerId = null;
+      if (hasSwipeIntent && !reducedMotion) endDrag(event.timeStamp, true);
       hasSwipeIntent = false;
     });
 
@@ -514,6 +589,15 @@ document.addEventListener('DOMContentLoaded', () => {
       if (Date.now() - lastSwipeTime < 450) {
         event.preventDefault();
         return;
+      }
+
+      // Touch: swiping changes slides, a tap opens the project details
+      if (lastPointerType === 'touch') {
+        const details = wrapper.closest('.project-section')?.querySelector('.project-title-link');
+        if (details) {
+          details.click();
+          return;
+        }
       }
 
       const rect = wrapper.getBoundingClientRect();
@@ -546,16 +630,6 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     });
 
-    const resetObserver = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (!entry.isIntersecting) goTo(firstRealIndex, { animate: false });
-      });
-    }, {
-      threshold: 0,
-      rootMargin: '100px 0px 100px 0px'
-    });
-
-    resetObserver.observe(sliderNode);
     updatePosition(false);
     requestAnimationFrame(() => updatePosition(false));
   });
@@ -788,22 +862,6 @@ document.addEventListener('DOMContentLoaded', () => {
         resizeFrame = null;
       });
     });
-
-    // --- Auto-reset when out of view ---
-    const resetObserver = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        // If the project section is completely out of view
-        if (!entry.isIntersecting) {
-          // Reset to first slide (index 0)
-          embla.scrollTo(0);
-        }
-      });
-    }, {
-      threshold: 0,
-      rootMargin: '100px 0px 100px 0px' // Slight buffer before resetting
-    });
-
-    resetObserver.observe(emblaNode);
   });
 
   document.addEventListener('folio:work-visible', () => {
@@ -1503,10 +1561,15 @@ document.addEventListener('DOMContentLoaded', () => {
   // Reveal the first carousel as one surface after its visible media settles.
   const initialCarousel = document.querySelector('#project-0 .project-carousel-wrapper.is-initializing');
   if (initialCarousel) {
-    const entranceStarted = performance.now();
+    const CAROUSEL_STEP = 380; // ms into the entrance sequence, after the intro (style.css)
+    let entranceStarted = null;
     const expectsShader = !reducedMotion && !window.matchMedia('(max-width: 768px), (pointer: coarse)').matches;
     const revealWhenReady = () => {
-      const elapsed = performance.now() - entranceStarted;
+      // The entrance starts once fonts are in (layout.ejs); keep the carousel's place in it
+      if (entranceStarted === null && (reducedMotion || !document.documentElement.classList.contains('entrance-pending'))) {
+        entranceStarted = performance.now();
+      }
+      const elapsed = entranceStarted === null ? 0 : performance.now() - entranceStarted;
       const visibleImages = [...initialCarousel.querySelectorAll('img')].filter(img => {
         const rect = img.getBoundingClientRect();
         return rect.width > 0 && rect.right > 0 && rect.left < window.innerWidth;
@@ -1514,7 +1577,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const imagesReady = visibleImages.every(img => img.complete);
       const shader = initialCarousel.querySelector('.is-active-slide .raw-shader-image');
       const shaderReady = !expectsShader || !shader || shader.classList.contains('shader-ready');
-      if (reducedMotion || elapsed >= 650 || (elapsed >= 160 && imagesReady && shaderReady)) {
+      if (reducedMotion || elapsed >= 900 || (elapsed >= CAROUSEL_STEP && imagesReady && shaderReady)) {
         // Commit settled child styles before starting the parent fade.
         initialCarousel.offsetHeight;
         initialCarousel.classList.remove('is-initializing');
@@ -2132,22 +2195,23 @@ document.addEventListener('DOMContentLoaded', () => {
     let topbarContrastLoopId = null;
     let lastLoopKey = '';
 
+    // A safety check four times a second. Scrolling, slides and the theme already ask for a refresh themselves,
+    // so looking on every single frame only kept the processor busy.
     const runTopbarContrastLoop = () => {
-      if (reducedMotion) return;
+      if (document.hidden) return;
       const ctx = getTopbarBackdropContext();
       const key = buildTopbarContrastKey(ctx);
       if (key !== lastLoopKey) {
         lastLoopKey = key;
         refreshTopbarContrast();
       }
-      topbarContrastLoopId = requestAnimationFrame(runTopbarContrastLoop);
     };
 
-    topbarContrastLoopId = requestAnimationFrame(runTopbarContrastLoop);
+    if (!reducedMotion) topbarContrastLoopId = window.setInterval(runTopbarContrastLoop, 250);
 
     window.addEventListener('pagehide', () => {
       if (topbarContrastLoopId) {
-        cancelAnimationFrame(topbarContrastLoopId);
+        window.clearInterval(topbarContrastLoopId);
         topbarContrastLoopId = null;
       }
       themeObserver.disconnect();
@@ -2210,16 +2274,20 @@ document.addEventListener('DOMContentLoaded', () => {
     const projects = Array.from(document.querySelectorAll('.project-section[data-project-index]'))
       .sort((a, b) => parseInt(a.dataset.projectIndex) - parseInt(b.dataset.projectIndex));
 
-    if (projects.length <= 1) return;
+    if (!projects.length) return;
+
+    // Only pictures of the theme in use: the other theme's copies are hidden and would
+    // double the download. They follow when the theme is switched.
+    const warmImages = (project) => project.querySelectorAll('img[loading="lazy"]').forEach(img => {
+      if (!img.getClientRects().length) return;
+      img.loading = 'eager';
+      if (img.decode && img.currentSrc) img.decode().catch(() => { });
+    });
 
     const warmProject = (project) => {
       if (project.dataset.mediaPreloaded === 'true') return;
       project.dataset.mediaPreloaded = 'true';
-
-      project.querySelectorAll('img[loading="lazy"]').forEach(img => {
-        img.loading = 'eager';
-        if (img.decode && img.currentSrc) img.decode().catch(() => { });
-      });
+      warmImages(project);
 
       project.querySelectorAll('.unicorn-scene[data-us-lazyload="true"]').forEach(wakeUnicornScene);
     };
@@ -2236,7 +2304,13 @@ document.addEventListener('DOMContentLoaded', () => {
       threshold: 0
     });
 
-    projects.slice(1).forEach(project => observer.observe(project));
+    // The first project is included too: its carousel moves slides with a transform, so lazy
+    // slides far to the right (like the heavy animated icons SVG) would otherwise only start
+    // loading one slide before they show, and sit empty until the download finishes.
+    projects.forEach(project => observer.observe(project));
+    new MutationObserver(() => projects.forEach(project => {
+      if (project.dataset.mediaPreloaded === 'true') warmImages(project);
+    })).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
   };
 
   // Run after load so the first viewport keeps the network priority.
@@ -2399,5 +2473,264 @@ document.addEventListener('DOMContentLoaded', () => {
     }, true);
 
     strip.style.cursor = 'grab';
+  });
+});
+
+// Looping video slides: play the current theme's video while it is on screen.
+// Registered after the carousels so their cloned slides are included.
+document.addEventListener('DOMContentLoaded', () => {
+  const videos = Array.from(document.querySelectorAll('video[data-loop-src]'));
+  // Reduced motion keeps the still image.
+  if (!videos.length || window.folioReducedMotion === true) return;
+
+  // Phones get the lighter copy when there is one.
+  const isPhone = window.matchMedia('(max-width: 768px)').matches;
+  const sourceOf = video => (isPhone && video.dataset.loopSrcMobile) || video.dataset.loopSrc;
+  const isCurrentTheme = video => getComputedStyle(video).display !== 'none';
+
+  const visible = new Set();
+  const shouldPlay = video => !document.hidden
+    && visible.has(video.parentElement)
+    && isCurrentTheme(video);
+  let lastPlayed = null;
+  const sync = () => {
+    videos.forEach(video => {
+      if (shouldPlay(video) || video.paused) return;
+      video.pause();
+      lastPlayed = video;
+    });
+    videos.filter(shouldPlay).forEach(video => {
+      if (!video.getAttribute('src')) video.src = sourceOf(video);
+      video.muted = true;
+      if (!video.paused) return;
+      // A looping slider jumps between copies of a slide: carry on from the same moment.
+      if (lastPlayed && lastPlayed !== video && sourceOf(lastPlayed) === sourceOf(video)) {
+        const time = lastPlayed.currentTime;
+        if (video.readyState >= 1) video.currentTime = time;
+        else video.addEventListener('loadedmetadata', () => { video.currentTime = time; }, { once: true });
+      }
+      // Browsers may refuse until the first touch (e.g. iPhone Low Power Mode).
+      video.play().catch(() => {});
+    });
+  };
+
+  // Safari only streams video from servers that support byte ranges. When it rejects
+  // the stream, download the whole file once and play that copy instead.
+  const downloads = new Map();
+  const download = url => {
+    if (!downloads.has(url)) {
+      downloads.set(url, fetch(url).then(response => {
+        if (!response.ok) throw new Error(`Video request failed: ${response.status}`);
+        return response.blob();
+      }).then(blob => URL.createObjectURL(new Blob([blob], { type: 'video/mp4' }))));
+    }
+    return downloads.get(url);
+  };
+  // The still shows until the first frame is really playing.
+  videos.forEach(video => video.addEventListener('playing', () => video.classList.add('is-ready'), { once: true }));
+  videos.forEach(video => video.addEventListener('error', () => {
+    if (video.src.startsWith('blob:')) return;
+    download(sourceOf(video)).then(copy => {
+      video.src = copy;
+      sync();
+    }).catch(() => {}); // the still image stays
+  }));
+
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) visible.add(entry.target);
+      else visible.delete(entry.target);
+    });
+    sync();
+  }, { threshold: 0.15 });
+  const boxes = new Set(videos.map(video => video.parentElement));
+  boxes.forEach(box => observer.observe(box));
+
+  // Start loading about two screens early, so the still and video are ready on arrival.
+  // With data saving on, only the still loads early.
+  const saveData = Boolean(navigator.connection && navigator.connection.saveData);
+  const warmUp = new IntersectionObserver(entries => entries.forEach(entry => {
+    if (!entry.isIntersecting) return;
+    warmUp.unobserve(entry.target);
+    // A looping slider holds copies of the slide; load their stills together (same file),
+    // so the jump between copies never shows an empty slide.
+    const slider = entry.target.closest('.project-carousel-wrapper');
+    (slider || entry.target).querySelectorAll(slider ? '.image-container--video img' : 'img').forEach(still => {
+      if (getComputedStyle(still.parentElement).display !== 'none') still.loading = 'eager';
+    });
+    // In a slider the next slide always peeks in, even at page load. There the video
+    // waits until its slide is opened, and the still covers the wait.
+    if (saveData || slider) return;
+    entry.target.querySelectorAll('video[data-loop-src]').forEach(video => {
+      if (!isCurrentTheme(video) || video.getAttribute('src')) return;
+      video.preload = 'auto';
+      video.src = sourceOf(video);
+    });
+  }), { rootMargin: '200% 0px' });
+  boxes.forEach(box => warmUp.observe(box));
+
+  new MutationObserver(sync).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+  document.addEventListener('visibilitychange', sync);
+  document.addEventListener('touchend', sync, { passive: true });
+  document.addEventListener('click', sync);
+});
+
+// Social post strip: drifts on without stopping, in an endless loop. Swipe, drag, trackpad, arrow buttons and arrow keys move it too.
+// The drift is a browser animation (not a script moving it frame by frame), so it stays smooth while the page is busy.
+// Without this script the row is a plain sideways scroller.
+document.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('.social-strip').forEach(strip => {
+    const track = strip.querySelector('.social-strip-track');
+    const nav = strip.querySelector('.social-strip-nav');
+    const calm = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const PER_POST = 6500; // ms the drift takes to pass one post
+    const HOLD = 250; // ms; a finger resting this long opens the magnifier (hold-zoom.js) instead of dragging
+
+    // The posts, then a full copy of them: after one lap the row looks the same as at the start
+    const row = document.createElement('div');
+    row.className = 'social-strip-row';
+    const posts = [...track.children];
+    row.append(...posts);
+    posts.forEach(post => {
+      const copy = post.cloneNode(true);
+      copy.setAttribute('aria-hidden', 'true');
+      row.append(copy);
+    });
+    track.append(row);
+    track.classList.add('is-live');
+    track.scrollLeft = 0;
+    nav.hidden = false;
+
+    const time = posts.length * PER_POST;
+    const drift = row.animate([{ transform: 'none' }, { transform: 'none' }], { duration: time, iterations: Infinity });
+    drift.pause();
+    let lap = 1; // px
+    let inset = 0; // px from the screen edge to where a post lines up with the text
+    const mod = (value, by) => ((value % by) + by) % by;
+    const get = () => mod(drift.currentTime || 0, time) / time * lap;
+    const set = x => { drift.currentTime = mod(x, lap) / lap * time; };
+
+    let placed = false;
+    const measure = () => {
+      const at = get() / lap;
+      lap = row.children[posts.length].offsetLeft - row.children[0].offsetLeft;
+      inset = (track.clientWidth - row.offsetWidth) / 2;
+      drift.effect.setKeyframes([{ transform: 'translate3d(0, 0, 0)' }, { transform: `translate3d(${-lap}px, 0, 0)` }]);
+      set(placed ? at * lap : -inset);
+      placed = true;
+    };
+
+    let onScreen = false;
+    let press = null;
+    let frame = 0;
+    const flow = () => {
+      if (onScreen && !press && !frame && !calm.matches) drift.play();
+      else drift.pause();
+    };
+    const halt = () => { cancelAnimationFrame(frame); frame = 0; };
+
+    // After a swipe the speed eases back into the drift, so there is no stop in between
+    const glide = speed => {
+      halt();
+      let x = get();
+      let last = performance.now();
+      const tick = now => {
+        const base = calm.matches ? 0 : lap / time;
+        const ms = Math.min(50, Math.max(0, now - last));
+        last = now;
+        speed = base + (speed - base) * Math.exp(-ms / 325);
+        x += speed * ms;
+        set(x);
+        frame = Math.abs(speed - base) > 0.004 ? requestAnimationFrame(tick) : 0;
+        if (!frame) flow();
+      };
+      frame = requestAnimationFrame(tick);
+      flow();
+    };
+    const stepBy = by => {
+      halt();
+      const step = lap / posts.length;
+      const from = get();
+      const to = (Math.round((from + inset) / step) + by) * step - inset;
+      if (calm.matches) { set(to); return; }
+      const began = performance.now();
+      const tick = now => {
+        const ms = Math.min(700, Math.max(0, now - began));
+        const t = ms / 700;
+        // The drift is added on top, so it runs on at the end without a stop
+        set(from + (to - from) * (1 - (1 - t) ** 3) + lap / time * ms);
+        frame = t < 1 ? requestAnimationFrame(tick) : 0;
+        if (!frame) flow();
+      };
+      frame = requestAnimationFrame(tick);
+      flow();
+    };
+
+    nav.querySelectorAll('[data-strip-step]').forEach(button => {
+      button.addEventListener('click', () => stepBy(Number(button.dataset.stripStep)));
+    });
+    track.addEventListener('keydown', event => {
+      const by = { ArrowLeft: -1, ArrowRight: 1 }[event.key];
+      if (!by) return;
+      event.preventDefault();
+      stepBy(by);
+    });
+
+    // Finger and mouse. Up and down swipes stay with the page (touch-action, style.css).
+    track.addEventListener('pointerdown', event => {
+      if (!event.isPrimary || event.button !== 0) return;
+      halt();
+      press = { id: event.pointerId, from: event.clientX, x: get(), at: event.timeStamp, dragging: false, trail: [] };
+      flow();
+    });
+    track.addEventListener('pointermove', event => {
+      if (!press || event.pointerId !== press.id) return;
+      const moved = event.clientX - press.from;
+      if (!press.dragging) {
+        const mouse = event.pointerType === 'mouse';
+        if (press.held || (!mouse && event.timeStamp - press.at > HOLD)) { press.held = true; return; }
+        if (Math.abs(moved) < (mouse ? 3 : 10)) return;
+        press.dragging = true;
+        press.from = event.clientX; // no jump by the distance it took to notice the drag
+        track.setPointerCapture(event.pointerId);
+        track.classList.add('is-dragging');
+      }
+      set(press.x - (event.clientX - press.from));
+      press.trail.push([event.timeStamp, event.clientX]);
+      press.trail = press.trail.filter(([t]) => event.timeStamp - t < 100);
+    });
+    const release = event => {
+      if (!press || event.pointerId !== press.id) return;
+      const { dragging, trail } = press;
+      press = null;
+      track.classList.remove('is-dragging');
+      const first = trail[0];
+      const last = trail[trail.length - 1];
+      const flicked = dragging && trail.length > 1 && event.timeStamp - last[0] < 80;
+      // From a standstill it also eases in, instead of starting with a jerk
+      glide(flicked ? -(last[1] - first[1]) / Math.max(1, last[0] - first[0]) : 0);
+    };
+    ['pointerup', 'pointercancel'].forEach(type => window.addEventListener(type, release));
+
+    // Sideways trackpad scrolling
+    track.addEventListener('wheel', event => {
+      if (Math.abs(event.deltaX) <= Math.abs(event.deltaY)) return;
+      event.preventDefault();
+      halt();
+      set(get() + event.deltaX);
+      glide(0);
+    }, { passive: false });
+
+    new ResizeObserver(measure).observe(track);
+    new IntersectionObserver(([entry]) => { onScreen = entry.isIntersecting; flow(); }).observe(track);
+    calm.addEventListener('change', flow);
+
+    // Posts enter from the side, so load them all a little before the row is reached
+    const near = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      near.disconnect();
+      row.querySelectorAll('img').forEach(img => { img.loading = 'eager'; });
+    }, { rootMargin: '100% 0px' });
+    near.observe(track);
   });
 });

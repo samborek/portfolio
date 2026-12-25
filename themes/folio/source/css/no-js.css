@@ -1,7 +1,7 @@
 /* Accessible document fallback for visitors and crawlers without JavaScript. */
 *, *::before, *::after { animation: none !important; transition: none !important; }
 html, body.index-page { position: static !important; overflow: auto !important; height: auto !important; }
-#page-cover, .floating-controls, .image-skeleton, .image-placeholder,
+#page-cover, .floating-controls, .theme-toggle--top, .image-skeleton, .image-placeholder,
 .unicorn-scene-skeleton { display: none !important; }
 #app-viewport { height: auto; overflow: visible; }
 .index-page .app-view { position: relative; height: auto; overflow: visible; visibility: visible; opacity: 1; pointer-events: auto; }
@@ -13,3 +13,4 @@ html, body.index-page { position: static !important; overflow: auto !important; 
 .sidebar-social-icons a { opacity: 1 !important; filter: none !important; transform: none !important; }
 
 #project-0 .project-carousel-wrapper.is-initializing { opacity: 1; pointer-events: auto; }
+#project-0 .project-info { animation: none; }

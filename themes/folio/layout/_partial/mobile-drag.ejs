@@ -1,0 +1,179 @@
+<%# Phone view of the product screens: each one is a zoomed square. Desktop is unchanged.
+    Project page: you can move it around. A sideways drag moves it, an up or down swipe still scrolls the page. On with `mobile_drag: true`
+    in a project's front matter.
+    Home sliders (all projects): only the zoomed square, nothing to drag and no movement of its own. %>
+<style>
+@media (max-width: 768px) {
+  /* Square crop, zoomed in. A sideways drag moves the screen in any direction, an up or down swipe still scrolls the page */
+  .ui-slide { aspect-ratio: 1 !important; touch-action: pan-y; cursor: grab; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+  .project-image-stack .ui-slide img { inset: 0 auto auto 0; width: calc(2600 / var(--view) * 100%); max-width: none; height: auto; aspect-ratio: 2600 / 1463; transform: translate3d(var(--x, 0), var(--y, 0), 0); will-change: transform; -webkit-user-drag: none; pointer-events: none; }
+  .projects-main-content .custom-shader-slide { aspect-ratio: 1; }
+  .projects-main-content .ui-slide { cursor: inherit; }
+  /* !important: the slider's own image rules use it too */
+  .projects-main-content .ui-slide img { inset: 0 auto auto 0; width: calc(2600 / var(--view) * 100%) !important; max-width: none; height: auto !important; aspect-ratio: 2600 / 1463; transform: translate3d(var(--x, 0), var(--y, 0), 0) !important; pointer-events: none; }
+}
+/* Small "Drag" badge in the corner, shown until that screen has been dragged once */
+.ui-pan-hint { display: none; }
+@media (max-width: 768px) {
+  .ui-slide .ui-pan-hint { position: absolute; z-index: 3; right: 12px; bottom: 12px; display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 12px 0 9px; border-radius: 99px; background: rgba(2, 8, 22, 0.62); color: #fff; font-family: inherit; font-weight: 600; font-size: 0.8125rem; line-height: 1; letter-spacing: 0.01em; -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); box-shadow: 0 4px 14px rgba(2, 8, 22, 0.22); pointer-events: none; opacity: 0; transform: translateY(6px) scale(0.96); transition: opacity 0.35s ease, transform 0.35s ease; }
+  .ui-slide.is-hinted .ui-pan-hint { opacity: 1; transform: none; }
+  .ui-slide.is-used .ui-pan-hint { opacity: 0; transform: translateY(6px) scale(0.96); transition-duration: 0.25s; }
+  [data-theme="dark"] .ui-slide .ui-pan-hint { background: rgba(255, 255, 255, 0.18); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14), 0 4px 14px rgba(0, 0, 0, 0.35); }
+  .ui-pan-hint svg { width: 18px; height: 18px; flex: none; }
+  .ui-slide.is-hinted:not(.is-used) .ui-pan-hint svg { animation: ui-pan-nudge 2.4s ease-in-out 0.4s infinite; }
+}
+@keyframes ui-pan-nudge { 0%, 55%, 100% { transform: none; } 20% { transform: translateX(-3px); } 38% { transform: translateX(3px); } }
+@media (prefers-reduced-motion: reduce) { .ui-pan-hint svg { animation: none !important; } }
+</style>
+<script>
+(() => {
+  const phone = matchMedia('(max-width: 768px)');
+  const slides = [...document.querySelectorAll('.project-image-stack > .image-container, .custom-shader-slide .project-slide-item > .image-container')]
+    .filter(el => !el.matches('.image-container--video, .image-container--mobile-square'));
+  if (!slides.length) return;
+  slides.forEach(el => el.classList.add('ui-slide'));
+  // Drag: numbers are px on the 2600 px slide. view = how much of it fits the square,
+  // start = the desktop UI's top left corner, left/top/right = where that UI ends (the phone screens next to it stay out).
+  const SLIDE = { w: 2600, h: 1462 };
+  const screens = {
+    hydration_looper_strategies: { view: 1010, start: [124, 127], right: 1885 },
+    hydration_looper_main: { view: 1060, start: [205, 92], right: 2395 },
+    hydration_looper_leverage: { view: 1130, start: [254, 190], top: 60, right: 2346 },
+    hydration_looper_details: { view: 1234, start: [757, 70], left: 74, right: 2526 },
+    hydration_2: { view: 1010, start: [280, 112], right: 1798 },
+    hydration_3: { view: 1010, start: [240, 97], right: 2488 },
+    hydration_4: { view: 1040, start: [190, 121], right: 1996 },
+    hydration_5: { view: 1010, start: [306, 168], right: 1686 },
+    // Home sliders only
+    hydration_1: { view: 1250, start: [635, 0], left: 0, right: 2600 },
+    hydration_looper_mobile: { view: 1000, start: [860, 230], left: 273, right: 2288 },
+    hydra_1_1: { view: 1300, start: [560, 100], left: 0, top: 0, right: 2600 },
+    hydra_2: { view: 1400, start: [470, 110], left: 65, right: 2430 },
+    hydra_3: { view: 1100, start: [640, 330], left: 182, top: 104, right: 2550 },
+    hydra_4: { view: 1150, start: [228, 150], right: 2330 },
+    hydra_5: { view: 1000, start: [1157, 0], left: 150, right: 2470 },
+    hydra_7: { view: 1150, start: [292, 247], right: 2340 },
+    basilisk_1: { view: 1250, start: [400, 180], left: 0, top: 0, right: 2600 },
+    basilisk_2: { view: 1180, start: [266, 230], top: 123, right: 2288 },
+    basilisk_3: { view: 1290, start: [292, 123], left: 150, right: 2470 },
+    basilisk_4: { view: 1200, start: [150, 123], right: 2515 },
+    basilisk_5: { view: 1080, start: [475, 0], left: 117, right: 2385 },
+    basilisk_7: { view: 1150, start: [110, 104], right: 2490 },
+    basilisk_8: { view: 1230, start: [595, 84], left: 110, right: 2490 },
+    basilisk_9: { view: 1200, start: [110, 104], right: 2490 },
+    basilisk_mobile: { view: 1000, start: [866, 143], left: 247, right: 2372 },
+    plaant_1: { view: 1300, start: [560, 60], left: 0, top: 0, right: 2600 },
+    plaant_2: { view: 1250, start: [715, 208], left: 180, right: 2437 },
+    plaant_3: { view: 1150, start: [273, 247], right: 2600 },
+  };
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  const between = (v, [min, max]) => Math.min(Math.max(v, min), max);
+
+  slides.forEach(el => {
+    const name = el.querySelector('img').getAttribute('src').match(/([^/]+?)(_dark)?\.\w+$/)[1];
+    if (!screens[name]) { el.classList.remove('ui-slide'); return; }
+    const { view, start, left = start[0], top = start[1], right } = screens[name];
+    const pad = view * 0.06; // a little margin around the UI
+    const limitX = [Math.max(0, left - pad), Math.min(SLIDE.w, right + pad) - view];
+    const limitY = [Math.max(0, top - pad), SLIDE.h - view];
+    let x = 0;
+    let y = 0;
+    let frame = 0;
+    let press = null;
+    let seenOnce = false;
+
+    // Past an edge it gives way a little (30 px of the slide at most), then springs back
+    const soft = (v, limit) => { const inside = between(v, limit); return inside + 30 * Math.tanh((v - inside) / 120); };
+    const draw = () => {
+      el.style.setProperty('--x', `${-x / SLIDE.w * 100}%`);
+      el.style.setProperty('--y', `${-y / 1463 * 100}%`);
+    };
+    const stop = () => cancelAnimationFrame(frame);
+    const animate = (toX, toY, ms, done) => {
+      stop();
+      const fromX = x, fromY = y, began = performance.now();
+      const tick = now => {
+        const t = Math.min(1, Math.max(0, now - began) / ms);
+        const k = 1 - (1 - t) ** 4;
+        x = fromX + (toX - fromX) * k;
+        y = fromY + (toY - fromY) * k;
+        draw();
+        if (t < 1) frame = requestAnimationFrame(tick);
+        else if (done) done();
+      };
+      frame = requestAnimationFrame(tick);
+    };
+
+    el.style.setProperty('--view', view);
+    x = between(start[0] - pad, limitX);
+    y = between(start[1] - pad, limitY);
+    draw();
+    const homeX = x, homeY = y;
+
+    if (el.closest('.project-carousel-wrapper')) return; // home sliders: the zoom is enough
+
+    const hint = document.createElement('span');
+    hint.className = 'ui-pan-hint';
+    hint.setAttribute('aria-hidden', 'true');
+    hint.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M3 12h18"/><path d="M9 6l3-3 3 3M9 18l3 3 3-3M6 9l-3 3 3 3M18 9l3 3-3 3"/></svg>Drag';
+    el.appendChild(hint);
+    // Badge appears once the screen is mostly in view while scrolling, and goes away after the first real drag
+    new IntersectionObserver(([entry]) => { if (entry.isIntersecting) el.classList.add('is-hinted'); }, { threshold: 0.6 }).observe(el);
+
+    el.addEventListener('touchstart', event => {
+      if (!phone.matches) return;
+      event.stopPropagation(); // dragging takes the place of the press-and-hold magnifier here
+      seenOnce = true;
+      stop();
+      if (event.touches.length !== 1) { press = null; return; }
+      const { clientX, clientY } = event.touches[0];
+      press = { clientX, clientY, x, y, mode: '', at: event.timeStamp, trail: [] };
+    }, { passive: true });
+    el.addEventListener('touchmove', event => {
+      if (!press || !phone.matches) return;
+      const touch = event.touches[0];
+      const dx = touch.clientX - press.clientX;
+      const dy = touch.clientY - press.clientY;
+      if (!press.mode) {
+        // Holding for a moment first also grabs the screen, whichever way the finger then goes
+        const held = event.timeStamp - press.at > 260;
+        if (!held && Math.hypot(dx, dy) < 6) return;
+        press.mode = held || Math.abs(dx) > Math.abs(dy) ? 'drag' : 'scroll';
+      }
+      if (press.mode !== 'drag') return;
+      if (event.cancelable) event.preventDefault();
+      if (Math.hypot(dx, dy) > 6) el.classList.add('is-used');
+      const scale = view / el.clientWidth;
+      x = soft(press.x - dx * scale, limitX);
+      y = soft(press.y - dy * scale, limitY);
+      press.trail.push([event.timeStamp, x, y]);
+      if (press.trail.length > 6) press.trail.shift();
+      draw();
+    }, { passive: false });
+    const release = event => {
+      if (!press) return;
+      const { trail } = press;
+      press = null;
+      // Glide on in the direction of the flick, and never stop outside the edges
+      let vx = 0, vy = 0;
+      if (trail.length > 1 && event.timeStamp - trail.at(-1)[0] < 80) {
+        const [t0, x0, y0] = trail[0], [t1, x1, y1] = trail.at(-1);
+        const ms = Math.max(1, t1 - t0);
+        vx = (x1 - x0) / ms;
+        vy = (y1 - y0) / ms;
+      }
+      animate(between(x + vx * 220, limitX), between(y + vy * 220, limitY), 700);
+    };
+    el.addEventListener('touchend', release);
+    el.addEventListener('touchcancel', release);
+
+    // The first time it is on screen it moves a little by itself, so people see there is more
+    new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting || seenOnce || !phone.matches || calm.matches) return;
+      seenOnce = true;
+      animate(between(x + view * 0.22, limitX), y, 1100, () => animate(homeX, homeY, 1100));
+    }, { threshold: 0.7 }).observe(el);
+  });
+
+})();
+</script>

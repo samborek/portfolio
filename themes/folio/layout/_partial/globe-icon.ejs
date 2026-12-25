@@ -1,0 +1,22 @@
+<%# The globe in the Live site buttons. id: must differ between buttons on one page. %>
+<svg class="world-icon" viewBox="0 0 24 24"
+fill="none" stroke="currentColor"
+stroke-width="1.8" stroke-linecap="round"
+stroke-linejoin="round" aria-hidden="true">
+<defs>
+<clipPath id="globe-clip-<%= id %>">
+<circle cx="12" cy="12" r="9"></circle>
+</clipPath>
+</defs>
+<circle class="globe-outline" cx="12" cy="12" r="9"></circle>
+<%# Simple sphere: 3 latitudes + 3 meridians; the 4th meridian rests on the outline and only shows while the globe spins. A meridian is the circle's right half squeezed sideways, so hover can spin it %>
+<g class="globe-surface" clip-path="url(#globe-clip-<%= id %>)">
+<line class="globe-latitude" x1="2" y1="7.5" x2="22" y2="7.5"></line>
+<line class="globe-latitude" x1="2" y1="12" x2="22" y2="12"></line>
+<line class="globe-latitude" x1="2" y1="16.5" x2="22" y2="16.5"></line>
+<path class="globe-meridian globe-meridian--a" d="M12 3 A9 9 0 0 1 12 21"></path>
+<path class="globe-meridian globe-meridian--b" d="M12 3 A9 9 0 0 1 12 21"></path>
+<path class="globe-meridian globe-meridian--c" d="M12 3 A9 9 0 0 1 12 21"></path>
+<path class="globe-meridian globe-meridian--d" d="M12 3 A9 9 0 0 1 12 21"></path>
+</g>
+</svg>

@@ -1,0 +1,93 @@
+---
+updated: 2026-12-25
+title: Gradients
+short_title: Gradients
+layout: project
+category: 3D
+year: 2023
+order: 1
+cover: /images/work/gradients/donuts.webp
+hero_image: /images/work/gradients/donuts.webp
+# Drawn live by js/gradients.js, no video. Each piece keeps the motion of its Spline scene.
+# Source scenes and the converter: HydrationProjects/portfolio-gradients.
+hide_first_slide: true # the grid shows on the main page only
+carousel:
+  # First image: four pieces in one irregular grid. Stills: grid_<piece>.webp and grid_<piece>_square.webp (phones)
+  - live: gradients
+    light: /images/work/gradients/planet.webp
+    grid:
+      - piece: planet
+        zoom: 1.25
+        alt: "Dark planet with a gradient ring"
+      - piece: bunny
+        zoom_phone: 1.1
+        alt: "Gradient bunny head"
+      - piece: balls
+        alt: "Two joined gradient balls with a black ring"
+      - piece: carrots
+        zoom: 1.3
+        zoom_phone: 1.4
+        alt: "Black carrots with neon leaves floating by"
+  - light: /images/work/gradients/bunny.webp
+    still_square: /images/work/gradients/bunny_square.webp
+    live: gradients
+    piece: bunny
+    alt: "Gradient bunny head"
+  - light: /images/work/gradients/carrots.webp
+    still_square: /images/work/gradients/carrots_square.webp
+    live: gradients
+    piece: carrots
+    alt: "Black carrots with neon leaves floating by"
+  - light: /images/work/gradients/balls.webp
+    still_square: /images/work/gradients/balls_square.webp
+    live: gradients
+    piece: balls
+    alt: "Two joined gradient balls with a black ring"
+  - light: /images/work/gradients/links.webp
+    still_square: /images/work/gradients/links_square.webp
+    live: gradients
+    piece: links
+    alt: "Two linked triangles, one gradient and one black"
+  - light: /images/work/gradients/planet.webp
+    still_square: /images/work/gradients/planet_square.webp
+    live: gradients
+    piece: planet
+    alt: "Dark planet with a gradient ring"
+  - light: /images/work/gradients/petals.webp
+    still_square: /images/work/gradients/petals_square.webp
+    live: gradients
+    piece: petals
+    alt: "Circle of gradient petals"
+  - light: /images/work/gradients/donuts.webp
+    still_square: /images/work/gradients/donuts_square.webp
+    live: gradients
+    piece: donuts
+    alt: "Stack of open rings in gradient colours"
+  - light: /images/work/gradients/ring.webp
+    still_square: /images/work/gradients/ring_square.webp
+    live: gradients
+    piece: ring
+    alt: "Gradient ring with moving slits over a dark toothed ring"
+  - light: /images/work/gradients/capsule.webp
+    still_square: /images/work/gradients/capsule_square.webp
+    live: gradients
+    piece: capsule
+    alt: "Two gradient pistons in a glass box"
+  - light: /images/work/gradients/knot.webp
+    still_square: /images/work/gradients/knot_square.webp
+    live: gradients
+    piece: knot
+    alt: "Gradient knot with thin orbit lines"
+role: 3D Design, Motion
+tech: Spline
+intro: "Black, neon and a bit of motion"
+solution: "Personal 3D series made in Spline: gradient objects and a GradiMals bunny, each with its own motion. Here they run live in the browser."
+scope:
+  - 3D Design
+  - Motion
+  - Interaction
+---
+
+
+
+A personal series made in Spline: dark objects, neon gradients and a GradiMals bunny with its carrots. Each piece moves in its own way, and some react to you: pull the balls around, tilt the slit ring, part the carrots or catch the bunny's eye.
