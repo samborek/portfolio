@@ -61,7 +61,7 @@ carousel:
     still_square: /images/work/gradients/petals_square.webp
     live: gradients
     piece: petals
-    alt: "Circle of gradient petals"
+    alt: "Pinwheel of slim gradient petals with a thin ring behind it"
   - light: /images/work/gradients/donuts.webp
     still_square: /images/work/gradients/donuts_square.webp
     live: gradients

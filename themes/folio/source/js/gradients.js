@@ -53,7 +53,7 @@ c+=textureLod(tG,v,max(0.,q+H)).rgb;}}return c/36.;}
 void main(){vec3 n=normalize(m);if(!gl_FrontFacing&&E.w<.5&&fw.w<-1500.)n=-n;if(cut.w>.5){float t=fract(atan(o.y-cut.y,o.x-cut.x)/6.2832-cut.z);if(t>cut.w-1.)discard;}
 vec3 c=base.rgb;float A=base.a;
 if(on.w>0)A*=ramp(e).a;
-if(on.x>0){vec4 q=ramp(g);if(fw.w>-999.)q=mix(ramp(b),q,smoothstep(fw.w-90.,fw.w,distance(o,fw.xyz)));float k=q.a;if(on.y>0){vec4 v=ramp(a);k*=v.a*v.r;}c=bl(c,q.rgb,A4(k,A).x,0);}
+if(on.x>0){vec4 q=ramp(g);if(fw.w>-999.)q=mix(ramp(b),q,smoothstep(fw.w-90.,fw.w,distance(o,fw.xyz)));float k=q.a;if(on.y>1){vec4 v=ramp(a);k*=v.a*v.r;}c=bl(c,q.rgb,A4(k,A).x,0);}
 if(gx.w>2.5){c=glass(n)*(1.-A)+c*A;A=1.;}
 if(rb.w>0.){vec3 q=clamp(.5+.5*cos(rb.x/(ro*vec3(1,.8,.6)+1.)*dot(normalize(-Z-vec3(-300,-40,4340)*.001),n)),0.,2.);c=bl(c,q,A4(rb.w*min(1.,q.r+q.g+q.b),A).x,3);}
 bool late=tn.w>3.5;
@@ -275,8 +275,8 @@ precision highp float;uniform sampler2D tN,tD;uniform vec4 q;out vec4 C;void mai
       for (const x of list) {
         const { M, m, v } = x; place_(x); if (S.field && was === M && !M.x) { show(x); continue; } was = M; // same material as the one before: only its place is new
         let g = M.g; if (g && o.flow) g = { ...g, n: g.n + o.flow * (g.f - g.n), f: g.f + o.flow * (g.f - g.n) }; if (g && g.t) g = { ...g, o: mix(g.o, g.t.o, v), n: mix(g.n, g.t.n, v), f: mix(g.f, g.t.f, v), s: mix(g.s, g.t.s, v), c: mix(g.c, g.t.c, v) };
-        f4('base', M.c || [0, 0, 0, M.g || M.t ? 0 : 1]); ramp('g', g || NONE); ramp('a', M.gk || M.ek || NONE); ramp('b', M.L ? M.L.g : M.tk || NONE); ramp('e', M.cm || NONE);
-        gl.uniform4i(U.on, g ? 1 : 0, M.gk ? 1 : 0, M.f ? 1 + M.fm : 0, M.cm ? 1 : 0);
+        f4('base', M.c || [0, 0, 0, M.g || M.t ? 0 : 1]); ramp('g', g || NONE); ramp('a', M.gk || M.fk || M.ek || NONE); ramp('b', M.L ? M.L.g : M.tk || NONE); ramp('e', M.cm || NONE);
+        gl.uniform4i(U.on, g ? 1 : 0, M.gk ? 2 : M.fk ? 1 : 0, M.f ? 1 + M.fm : 0, M.cm ? 1 : 0);
         const pad = a => [0, 1, 2, 3].map(i => a[Math.min(i, a.length - 1)] + (i >= a.length ? .001 * i : 0));
         if (M.t) { f3('to', M.t.o); f4('tc', pad(M.t.c)); f4('ts', pad(M.t.s)); f4('tn', [M.t.a, M.t.z || 1, M.t.w, M.late ? M.tk ? 5 : 4 : 1]); } else f4('tn', [0, 1, 0, 0]);
         if (M.t2) { f3('uo', M.t2.o); f4('uc', pad(M.t2.c)); f4('us', pad(M.t2.s)); f4('un', [0, 1, M.t2.w, M.t2.k]); } else f4('un', [0, 1, 0, 0]);
