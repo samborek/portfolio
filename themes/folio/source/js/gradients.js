@@ -98,6 +98,8 @@ precision highp float;uniform sampler2D tN,tD;uniform vec4 q;out vec4 C;void mai
   const mix = (a, b, t) => Array.isArray(a) ? a.map((v, i) => mix(v, b[i], t)) : a + (b - a) * t;
   const mul = (a, b) => { const o = new Float32Array(16); for (let c = 0; c < 4; c++) for (let r = 0; r < 4; r++) o[c * 4 + r] = a[r] * b[c * 4] + a[4 + r] * b[c * 4 + 1] + a[8 + r] * b[c * 4 + 2] + a[12 + r] * b[c * 4 + 3]; return o; };
   const place = (p, e, s) => { const A = Math.cos(e[0]), B = Math.sin(e[0]), C = Math.cos(e[1]), D = Math.sin(e[1]), X = Math.cos(e[2]), F = Math.sin(e[2]); return [C * X * s[0], (A * F + B * X * D) * s[0], (B * F - A * X * D) * s[0], 0, -C * F * s[1], (A * X - B * F * D) * s[1], (B * X + A * F * D) * s[1], 0, D * s[2], -B * C * s[2], A * C * s[2], 0, p[0], p[1], p[2], 1]; };
+  // Turns a placed shape on the spot around the axis k
+  const around = (m, k, a) => { const C = Math.cos(a), S = Math.sin(a), o = m.slice(); for (let c = 0; c < 12; c += 4) { const v = m.slice(c, c + 3), d = (k[0] * v[0] + k[1] * v[1] + k[2] * v[2]) * (1 - C); [0, 1, 2].forEach(i => { const p = (i + 1) % 3, q = (i + 2) % 3; o[c + i] = v[i] * C + (k[p] * v[q] - k[q] * v[p]) * S + k[i] * d; }); } return o; };
   const turned = m => { const [a, b, c, , d, e, f, , g, h, i] = m; return [e * i - f * h, f * g - d * i, d * h - e * g, c * h - b * i, a * i - c * g, b * g - a * h, b * f - c * e, c * d - a * f, a * e - b * d]; };
   // Bodies of a soft shape. In the file: kind (0 ball, 1 box, 2 ring, 3 cylinder), scale, blend, turn, then two poses of [place, half size, corner], and the corner in the second look.
   // u: between the poses, look: between the looks. The same numbers go to the shader
@@ -211,10 +213,12 @@ precision highp float;uniform sampler2D tN,tD;uniform vec4 q;out vec4 C;void mai
     for (let i = Math.floor((-hx - pad - gx) / dx); i <= (hx + pad - gx) / dx; i++) for (let j = Math.floor((-hy - pad - gy) / dy) - 1; j <= (hy + pad - gy) / dy; j++) {
       const R = n => { const v = Math.sin(i * 127.1 + j * 311.7 + n * 74.7) * 43758.5453; return v - Math.floor(v); };
       let x = i * dx + gx + (R(1) - .5) * 150, y = (j + (i & 1) / 2) * dy + gy + (R(2) - .5) * 200 + Math.sin(t * .9 + R(3) * 6.28) * 40;
-      const X = x - px, Y = y - py, far = Math.hypot(X, Y) || 1, near = Math.max(0, 1 - far / (S * .65)) ** 2 * (s.over || 0); x += X / far * near * 170; y += Y / far * near * 170; // makes a little room for the pointer (gentle: closer and smaller than before)
+      const X = x - px, Y = y - py, far = Math.hypot(X, Y) || 1, near = Math.exp(-((far / S) ** 2) * 5) * (s.over || 0) * .05; x += X * near; y += Y * near; // the pointer only nudges them, about half a percent of the height at most, and not at all right under it, so none jumps aside as it passes
       const q = Math.max(0, Math.min(1, (s.tap - far / 4200) / 1.2)), hop = 1 - (1 - q) ** 3; // a press sends a full turn through the field
-      const spin = R(4) * 6.28 + t * (.3 + R(5) * .35) * (R(6) < .5 ? -1 : 1) + hop * 6.283185, k = 1 + .14 * Math.sin(q * 3.14159);
-      out.push(mul(place([x, y, (R(7) - .5) * 500], [(R(8) - .5) * .8 + Math.sin(t * .6 + R(9) * 6.28) * .16, 0, lean + (R(10) - .5) * .5 + Math.sin(t * .5 + R(3) * 6.28) * .1 + X / far * near * .2], [k, k, k]), place([0, 0, 0], [0, spin, 0], [1, 1, 1])));
+      const spin = R(4) * 6.28 + t * (.3 + R(5) * .35) * (R(6) < .5 ? -1 : 1) + hop * 6.283185, tilt = lean + (R(10) - .5) * .5 + Math.sin(t * .5 + R(3) * 6.28) * .1;
+      const up = Math.max(0, Math.abs(Y * Math.cos(tilt) - X * Math.sin(tilt)) - 330), side = X * Math.cos(tilt) + Y * Math.sin(tilt), grow = Math.exp(-(up * up + side * side) / 67600) * (s.over || 0) ** 2; // 1 with the pointer anywhere along this carrot, leaves to tip
+      const k = 1 + .14 * Math.sin(q * 3.14159) + .18 * grow;
+      out.push(mul(place([x, y, (R(7) - .5) * 500], [(R(8) - .5) * .8 + Math.sin(t * .6 + R(9) * 6.28) * .16, 0, tilt], [k, k, k]), place([0, 0, 0], [0, spin, 0], [1, 1, 1])));
     }
     return out;
   };
@@ -230,7 +234,7 @@ precision highp float;uniform sampler2D tN,tD;uniform vec4 q;out vec4 C;void mai
     let turn = null; if (o.turn) { const [a, b] = o.turn, c = [V.x, V.y, V.z], R = place([0, 0, 0], [b, a, 0], [1, 1, 1]), q = [0, 1, 2].map(i => c[i] - R[i] * c[0] - R[4 + i] * c[1] - R[8 + i] * c[2]); turn = [...R.slice(0, 12), ...q, 1]; }
     // A node moves between two poses with the pace above, or evenly (lin: seconds there and back), or spins (sway: swings by that angle and back)
     S.nodes.forEach(([par, p, r, s, st, spin, lin, sway], i) => { let q = p, e = r, z = s; if (st) { const v = lin ? tri(t, lin) : u; q = mix(p, st[0], v); e = mix(r, st[1], v); z = mix(s, st[2], v); } if (spin) e = e.map((v, j) => v + spin[j] * (sway ? Math.sin(t * 2 * Math.PI / sway) : t));
-      let m = place(q, e, z); const toy = o.toy && S.toy ? S.toy.indexOf(i) : -1; if (toy >= 0) { const [own, lift] = o.toy[toy], up = place([0, 0, 0], S.nodes[S.toy[0]][2], [1, 1, 1]); m = mul(m, own); [0, 1, 2].forEach(k => { m[12 + k] += up[4 + k] * lift; }); } // the bunny's carrot and ring
+      let m = place(q, e, z); const toy = o.toy && S.toy ? S.toy.indexOf(i) : -1; if (toy >= 0) { const [own, lift, spin] = o.toy[toy], up = place([0, 0, 0], S.nodes[S.toy[0]][2], [1, 1, 1]); m = mul(m, own); if (spin) m = around(m, up.slice(4, 7), spin); [0, 1, 2].forEach(k => { m[12 + k] += up[4 + k] * lift; }); } // the bunny's carrot and ring
       world[i] = par < 0 ? (turn ? mul(turn, m) : m) : mul(world[par], m); });
     // One shape repeated as a field: every copy has its own place, lean and spin
     const list = (S.field ? field(S.field, t, o.field, 1 / VV[2], 1 / VV[3], V.s) : [null]).flatMap(cell => S.draw.map((d, i) => {
@@ -317,9 +321,10 @@ precision highp float;uniform sampler2D tN,tD;uniform vec4 q;out vec4 C;void mai
     const lead = k => Math.max(-.12, Math.min(.12, (n[k] - h[k]) * .5)) * (1 - (s.over || 0));
     return { head: g.slice(0, 3), eyes: [lead(1), lead(2)], ears };
   };
-  // The carrot next to the bunny bobs through its ring and turns slowly; the ring only rocks towards open, never edge-on. A press: the carrot hops and spins once, the ring flips over
-  const toy = (t, s) => { const q = Math.min(1, s.tap / 1.5), go = 1 - (1 - q) ** 3, hop = Math.sin(q * 3.14159), bob = Math.sin(t * 1.1) * 26;
-    return [[place([0, 0, 0], [Math.sin(t * .7) * .07, t * .3 + go * 6.283185, Math.sin(t * .9) * .06], [1, 1, 1]), bob + hop * 80], [place([0, 0, 0], [Math.sin(t * .8) * .14 + go * 3.141593 - 3.141593, (Math.cos(t * .57) - 1) * .08, 0], [1, 1, 1]), bob * .3]]; };
+  // The carrot next to the bunny bobs through its ring and turns slowly; the ring rocks a little. A press: the carrot hops, and both spin once around the carrot's axis, the ring flat like a hoop and lifted clear of the head. More presses add turns
+  const toy = (t, s) => { const w = s.whirl = s.whirl || { t, a: 0, v: 0, n: s.press || 0 }, d = Math.max(0, Math.min(.1, t - w.t)), hop = Math.sin(Math.min(1, s.tap / 1.5) * 3.14159), bob = Math.sin(t * 1.1) * 26;
+    w.a -= ((s.press || 0) - w.n) * 6.283185; w.n = s.press || 0; w.t = t; const k = 3.4, c = w.v + k * w.a, f = Math.exp(-k * d); w.v = (w.v - k * c * d) * f; w.a = (w.a + c * d) * f; // eases to the end of the last turn
+    return [[place([0, 0, 0], [Math.sin(t * .7) * .07, t * .3 + w.a, Math.sin(t * .9) * .06], [1, 1, 1]), bob + hop * 80], [place([0, 0, 0], [Math.sin(t * .8) * .14, (Math.cos(t * .57) - 1) * .08, 0], [1, 1, 1]), bob * .3 + hop * 120, w.a]]; };
   const REACT = {
     planet: () => ({}),                       // still in Spline: here the ring and the orbits only sway around that pose
     links: () => ({}),                        // the links swing, a marker runs around the outline
@@ -330,7 +335,7 @@ precision highp float;uniform sampler2D tN,tD;uniform vec4 q;out vec4 C;void mai
     balls: (t, s) => ({ shift: [s.x * .12, -s.y * .12] }), // follows the pointer, the rings lag behind
     // looks around, blinks as it turns, the ears bend and follow. Pointer: it looks at it. Press: it blinks and ducks
     bunny: (t, s) => { const b = x => x < 0 ? 0 : x < .1 ? x / .1 : x < .32 ? 1 - (x - .1) / .22 : 0, k = Math.max(b(s.tap), ...[.85, 4.75, 8.45, 11].map(z => b(t % LOOP - z))); return { blink: k * .9, flow: .06 * Math.sin(t * .8), rig: bunny(t, s), toy: toy(t, s) }; },
-    carrots: (t, s) => ({ field: s }),        // a field of them floats by, each one turning. They make room for the pointer, a press spins them
+    carrots: (t, s) => ({ field: s }),        // a field of them floats by, each one turning. The one under the pointer grows a little in place, a press spins them
     // its bodies melt into each other as in the scene. Pointer: the skin swells under it and the blob drifts up and down after it (the scene's own reaction).
     // Press: a wave of the other scene's colours runs through it from the small hole, the next press takes it back
     blob: (t, s) => { const m = s.mood = s.mood || { t, k: 0, to: 0, n: s.press || 0 }, d = Math.max(0, Math.min(.1, t - m.t)) / 2.2; if (m.n !== (s.press || 0)) { m.n = s.press; m.to = 1 - m.to; } m.t = t; m.k = m.to ? Math.min(1, m.k + d) : Math.max(0, m.k - d); return { mood: m.k, swell: [s.x, s.y, s.over], shift: [0, -s.y * .07] }; },

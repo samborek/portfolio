@@ -94,4 +94,4 @@ scope:
 
 
 
-A personal series made in Spline: dark objects, neon gradients and a GradiMals bunny with its carrots. Each piece moves in its own way, and some react to you: pull the balls around, tilt the slit ring, part the carrots, catch the bunny's eye or press the blob to turn it blue.
+A personal series made in Spline: dark objects, neon gradients and a GradiMals bunny with its carrots. Each piece moves in its own way, and some react to you: pull the balls around, tilt the slit ring, spin the carrots, catch the bunny's eye or press the blob to turn it blue.
