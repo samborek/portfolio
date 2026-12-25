@@ -17,12 +17,13 @@
     }
 
     var clientsFeatured = (theme.clients && theme.clients.featured) ? theme.clients.featured : [];
-    var clientsMobileFeaturedLimit = (theme.clients && Number.isFinite(theme.clients.mobile_featured_limit))
-        ? Math.max(0, Math.floor(theme.clients.mobile_featured_limit))
-        : 6;
+    // Phones show the clients that have a logo; name-only ones go into "+ N more".
+    var clientHasLogo = function (client) {
+        return !!(client && (client.logo_home || client.logo));
+    };
 
     // Mobile "more" count should include *all* clients hidden on smartphones:
-    // - featured items beyond the mobile limit
+    // - featured items without a logo
     // - every client only shown in the grouped list (which is hidden on smartphones)
     var clientsGroups = (theme.clients && theme.clients.groups) ? theme.clients.groups : [];
     var allClientsByKey = Object.create(null);
@@ -45,7 +46,7 @@
         });
     });
 
-    (clientsFeatured || []).slice(0, clientsMobileFeaturedLimit).forEach(function (client) {
+    (clientsFeatured || []).filter(clientHasLogo).forEach(function (client) {
         if (!client) return;
         var key = String(client.name || client.url || '');
         if (!key) return;
@@ -74,14 +75,14 @@
 <% } %>
     <% if (theme.clients.featured && theme.clients.featured.length) { %>
         <div class="client-featured-grid home-client-grid" aria-label="Featured clients">
-            <% theme.clients.featured.forEach(function(client, index) { %>
+            <% theme.clients.featured.forEach(function(client) { %>
                 <% var homeClientLogo = client.logo_home || client.logo; %>
                 <% var homeClientLogoDark = client.logo_home_dark || null; %>
                 <% var homeClientLogoHover = client.logo_home_hover || null; %>
                 <% var homeClientLogoHoverDark = client.logo_home_hover_dark || null; %>
                 <% var homeClientHasThemedLogos = !!(homeClientLogo && homeClientLogoDark); %>
                 <% var homeClientLogoClass = 'client-featured-logo' + (client.logo_scale ? ' client-featured-logo--' + client.logo_scale : '') + (client.logo_treatment ? ' client-featured-logo--' + client.logo_treatment : ''); %>
-                <% var mobileHiddenClass = (index >= clientsMobileFeaturedLimit) ? ' client-featured-item--mobile-hidden' : ''; %>
+                <% var mobileHiddenClass = !clientHasLogo(client) ? ' client-featured-item--mobile-hidden' : ''; %>
                 <% if (client.url) { %>
                     <a href="<%= client.url %>" target="_blank" rel="noopener noreferrer" class="client-featured-item<%= mobileHiddenClass %>" aria-label="<%= client.name %>">
                         <% if (homeClientLogo) { %>

@@ -1,5 +1,5 @@
 <%# Change a set's version when its script or .bin changes, so browsers never mix an old file with a new one %>
-<% const pieceSets = { gradients: { attr: 'gradient', version: '14' }, flora: { attr: 'flora', version: '7' } }; %>
+<% const pieceSets = { gradients: { attr: 'gradient', version: '24' }, flora: { attr: 'flora', version: '9' } }; %>
 <% const set = pieceSets[item.live], setPath = '/images/work/' + item.live + '/', setFile = set && url_for(setPath + item.live + '.bin') + '?v=' + set.version, setScript = set && url_for('/js/' + item.live + '.js') + '?v=' + set.version; %>
 <%# A 3D slide drawn live in the browser (WebGL2). live: caps or cans, the script with that name in js/.
     live_images: its picture sheet, plus a _small one for phones. The still shows first, and stays with

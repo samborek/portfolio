@@ -2402,14 +2402,26 @@ document.addEventListener('DOMContentLoaded', () => {
 
   initResumeHoverPreview();
 
+  // Touch screens: no save / share menu when a picture is held (Android; iOS: -webkit-touch-callout in style.css).
+  // Right click with a mouse still works.
+  const coarsePointer = window.matchMedia('(pointer: coarse)');
+  document.addEventListener('contextmenu', (e) => {
+    const touch = e.pointerType ? e.pointerType === 'touch' : coarsePointer.matches;
+    if (touch && e.target.closest?.('img, picture, video, canvas, a:has(img, video, canvas)')) e.preventDefault();
+  });
+
+  // Hero button: shows the email address on every screen (its href is mailto: in index.ejs).
+
   // --- Copy Email Functionality ---
-  const copyEmailLinks = document.querySelectorAll('.copy-email-btn');
+  const copyEmailLinks = document.querySelectorAll('.copy-email-btn, [data-phone-email]');
   copyEmailLinks.forEach(link => {
     // Create inline tooltip span
-    const tooltip = document.createElement('span');
-    tooltip.className = 'copied-tooltip';
-    tooltip.textContent = 'Copied!';
-    link.appendChild(tooltip);
+    if (!link.dataset.phoneEmail) {
+      const tooltip = document.createElement('span');
+      tooltip.className = 'copied-tooltip';
+      tooltip.textContent = 'Copied!';
+      link.appendChild(tooltip);
+    }
 
     const showCopied = () => {
       link.classList.add('copied');
@@ -2417,6 +2429,7 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     link.addEventListener('click', (e) => {
+      if (!link.getAttribute('href').startsWith('mailto:')) return; // hero button on desktop: booking link
       e.preventDefault();
       const email = link.getAttribute('href').replace('mailto:', '');
 
@@ -2734,3 +2747,21 @@ document.addEventListener('DOMContentLoaded', () => {
     near.observe(track);
   });
 });
+
+// Live 3D tiles (Flora, Gradients): stop the skeleton shine once the still has arrived (style.css).
+// Listens on the document, so copies the sliders make later are covered too.
+(() => {
+  const mark = img => { if (img.complete && img.naturalWidth) img.closest('.image-container--piece')?.classList.add('has-still'); };
+  document.addEventListener('load', e => { if (e.target.tagName === 'IMG') mark(e.target); }, true);
+  const scan = () => document.querySelectorAll('.image-container--piece img').forEach(mark);
+  scan(); document.addEventListener('DOMContentLoaded', scan); addEventListener('load', scan);
+})();
+
+// Pinterest's browser button ignores the page-wide "nopin" tag (layout.ejs) on hover, so mark each picture too,
+// also the ones the sliders copy later
+(() => {
+  const nopin = img => { if (!img.hasAttribute('data-pin-nopin')) img.setAttribute('data-pin-nopin', 'true'); };
+  document.querySelectorAll('img').forEach(nopin);
+  document.addEventListener('load', e => { if (e.target.tagName === 'IMG') nopin(e.target); }, true);
+  document.addEventListener('pointerover', e => { if (e.target.tagName === 'IMG') nopin(e.target); }, true);
+})();

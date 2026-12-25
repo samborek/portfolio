@@ -53,6 +53,50 @@ mobile_drag: true
 # the others show the intro below the front matter. `home_caption: { title, text }` overrides one slide on home only.
 carousel:
   - /images/work/hydration_1.webp
+  # Cans, icons and social posts come right after the first slide, so they show up on its right. The last slide of this list is on its left.
+  # 3D cans, drawn live by js/cans.js (no video): they follow the pointer, and a click on the project page brings the next flavours.
+  # The still shows first. Shape and light come from the YesWeCan renderer; bake scripts: HydrationProjects/portfolio-caps/live/cans.
+  # page_order: place at the top of the project page. Remove all three to put these sections back at the bottom.
+  - light: /images/work/hydration_8_cans_still.webp
+    still_mobile: /images/work/hydration_8_cans_still_mobile.webp
+    # Phones on the main page: the slide is square, so the cans stand closer together
+    still_square: /images/work/hydration_8_cans_still_square.webp
+    live: cans
+    live_images: /images/work/hydration_8_cans_labels
+    page_order: 1
+    # Shown above the slide on the project page only.
+    note:
+      title: "3D can renderer"
+      # Large text: why the renderer exists, then who built it and what it does. One highlight, so it stands out.
+      text: "Hydration’s cans used to come from a 3D studio. The work was great, but marketing needed lower costs and faster iterations. So <strong>I&nbsp;built my own 3D renderer</strong> in Three.js: drop in a new label, pick an angle and export campaign-ready cans."
+  - light: /images/work/hydration_7_icons.svg
+    dark: /images/work/hydration_7_icons_dark.svg
+    page_order: 3
+    # Phones on the project page: square, with bigger icons. The home carousel keeps the wide one.
+    mobile:
+      light: /images/work/hydration_7_icons_mobile.svg
+      dark: /images/work/hydration_7_icons_mobile_dark.svg
+    # Shown above the slide on the project page only.
+    note:
+      title: "Custom 3D icons"
+      text: "I first made the icons by hand in <strong>Figma and Blender</strong>. Later I built my own <strong>Blender skill</strong>: AI models each new icon in 3D and renders it there, instead of generating a flat image."
+  # The ten social posts as one picture (made by HydrationProjects/portfolio-social-slide/make.py).
+  # home_only: the project page has the swipeable row of posts instead (social_strip below), with the same title and text.
+  - light: /images/work/hydration_9_social.webp
+    dark: /images/work/hydration_9_social_dark.webp
+    mobile:
+      light: /images/work/hydration_9_social_mobile.webp
+      dark: /images/work/hydration_9_social_mobile_dark.webp
+    home_only: true
+    # Main page: the posts drift slowly up and down in columns, instead of the still picture above (index.ejs, .social-wall in style.css).
+    # Each name is hydration_social_<name>_wall.webp (560 px copies). wide: desktop, square: phones. With reduced motion the columns stand still.
+    social_wall:
+      wide: [["01_spy", "08_gigahdx"], ["05_zec", "02_giga", "07_bil"], ["04_btc-juicer", "03_hype"], ["10_apyusd", "09_stablecoins", "06_eurc"]]
+      square: [["05_zec", "08_gigahdx", "01_spy"], ["06_eurc", "02_giga", "07_bil", "10_apyusd"], ["03_hype", "04_btc-juicer", "09_stablecoins"]]
+    home_caption:
+      title: &wild_title "Cans in the wild"
+      # The cans on their own, then as references for AI scenes; <strong> marks the uses.
+      text: &wild_text "New listings get their own flavour. The cans work on their own in <strong>launch posts</strong>, <strong>group shots</strong> and <strong>videos</strong>. As references, they also make <strong>AI&nbsp;scenes</strong> more precise."
   - light: /images/work/hydration_looper_strategies.webp
     dark: /images/work/hydration_looper_strategies_dark.webp
     # Main page: headline and text under all the product screens. The first slide keeps "Hydration" and the intro.
@@ -93,38 +137,11 @@ carousel:
   # Hidden: the still icons are now part of the moving ones below. Uncomment to bring the slide back.
   # - light: /images/work/hydration_6.jpg
   #   dark: /images/work/hydration_6_dark.jpg
-  - light: /images/work/hydration_7_icons.svg
-    dark: /images/work/hydration_7_icons_dark.svg
-    page_order: 3
-    # Phones on the project page: square, with bigger icons. The home carousel keeps the wide one.
-    mobile:
-      light: /images/work/hydration_7_icons_mobile.svg
-      dark: /images/work/hydration_7_icons_mobile_dark.svg
-    # Shown above the slide on the project page only.
-    note:
-      title: "Custom 3D icons"
-      text: "The icons are <strong>custom-made</strong>, first by hand in <strong>Figma and Blender</strong>. Later I built a <strong>custom Blender skill</strong>: AI models each new icon in 3D and renders it there, instead of generating a flat image."
-  # 3D cans, drawn live by js/cans.js (no video): they follow the pointer, and a click on the project page brings the next flavours.
-  # The still shows first. Shape and light come from the YesWeCan renderer; bake scripts: HydrationProjects/portfolio-caps/live/cans.
-  # page_order: place at the top of the project page. Remove all three to put these sections back at the bottom.
-  - light: /images/work/hydration_8_cans_still.webp
-    still_mobile: /images/work/hydration_8_cans_still_mobile.webp
-    # Phones on the main page: the slide is square, so the cans stand closer together
-    still_square: /images/work/hydration_8_cans_still_square.webp
-    live: cans
-    live_images: /images/work/hydration_8_cans_labels
-    page_order: 1
-    # Shown above the slide on the project page only.
-    note:
-      title: "Custom 3D can renderer"
-      # Large text: why the renderer exists, then who built it and what it does. One highlight, so it stands out.
-      text: "Hydration’s cans used to come from a 3D studio. The work was great, but marketing needed lower costs and faster iterations. So <strong>I&nbsp;built a custom 3D renderer</strong> in Three.js: drop in a new label, pick an angle and export campaign-ready cans."
 # Social posts with the cans, from the Social Media file in Figma. Project page only.
 social_strip:
   page_order: 2
-  title: "Cans in the wild"
-  # The cans on their own, then as references for AI scenes; <strong> marks the uses.
-  text: "New listings get their own flavour. The cans work on their own in <strong>launch posts</strong>, <strong>group shots</strong> and <strong>videos</strong>. As references, they also make <strong>AI&nbsp;scenes</strong> more precise."
+  title: *wild_title
+  text: *wild_text
   credit:
     role: Co-author
     name: Catarina

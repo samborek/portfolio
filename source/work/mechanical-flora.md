@@ -38,11 +38,6 @@ carousel:
     live: flora
     piece: soto
     alt: "Pastel flower with blue pleated petals and a yellow centre"
-  - light: /images/work/flora/blumi.webp
-    still_square: /images/work/flora/blumi_square.webp
-    live: flora
-    piece: blumi
-    alt: "Neon pink and cyan flower with a smiling lime face on violet"
   - light: /images/work/flora/8bit.webp
     still_square: /images/work/flora/8bit_square.webp
     live: flora
@@ -61,7 +56,7 @@ carousel:
 role: 3D Design, Motion
 tech: Spline
 intro: "Flowers built like small machines"
-solution: "Personal 3D series made in Spline: six flowers built from repeated parts such as pleats, glass, pixels and chrome. Here they run live in the browser."
+solution: "Personal 3D series made in Spline: five flowers built from repeated parts such as pleats, glass, pixels and chrome. Here they run live in the browser."
 scope:
   - 3D Design
   - Motion
@@ -70,4 +65,4 @@ scope:
 
 
 
-A personal series made in Spline: flowers put together from repeated mechanical parts. Each one moves and reacts in its own way. Open the pleats, get the face to look at you, scramble the pixels, unfold the glass petals, or press the glass flower to turn day into night.
+A personal series made in Spline: flowers put together from repeated mechanical parts. Each one moves and reacts in its own way. Open the pleats, scramble the pixels, unfold the glass petals, or press the glass flower to turn day into night.

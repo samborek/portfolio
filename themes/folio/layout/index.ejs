@@ -26,46 +26,6 @@
                                 </nav>
                             </div>
                         <% } %>
-                        <div class="sidebar-accordion-item sidebar-channels-item" aria-label="Channels">
-                            <button class="sidebar-accordion-toggle sidebar-channels-toggle" aria-expanded="false" type="button">
-                                <span class="sidebar-accordion-label">Channels</span>
-                                <span class="sidebar-accordion-icon">+</span>
-                            </button>
-                            <nav class="sidebar-accordion-content sidebar-channels-content" aria-label="Social channels">
-                                <% if (theme.social?.dribbble) { %>
-                                    <a href="<%= theme.social.dribbble %>" target="_blank" rel="noopener noreferrer" aria-label="Dribbble" class="footer-link-item sidebar-social-link sidebar-social-link--dribbble">
-                                        <svg viewBox="0 0 24 24" aria-hidden="true">
-                                            <path d="M12 2.2a9.8 9.8 0 1 0 0 19.6 9.8 9.8 0 0 0 0-19.6Zm6.6 5.2a8 8 0 0 1 1.4 4.3 16.2 16.2 0 0 0-5.4-.2 25 25 0 0 0-.8-1.8 15.8 15.8 0 0 0 4.8-2.3ZM12 4a8 8 0 0 1 5.3 2 14 14 0 0 1-4.3 2.1 31.4 31.4 0 0 0-2.9-4A8 8 0 0 1 12 4ZM8.1 4.8a29 29 0 0 1 2.9 4 29.4 29.4 0 0 1-7 .8 8.1 8.1 0 0 1 4.1-4.8Zm-4.2 6.6a30 30 0 0 0 8-1 20 20 0 0 1 .7 1.5 12.5 12.5 0 0 0-6.9 5.2 8 8 0 0 1-1.8-5.7Zm8.1 8.7a8 8 0 0 1-4.9-1.7 10.6 10.6 0 0 1 6.1-4.8 33 33 0 0 1 1.7 5.9 8 8 0 0 1-2.9.6Zm4.6-1.6a36 36 0 0 0-1.6-5.3 14 14 0 0 1 4.8.3 8 8 0 0 1-3.2 5Z"/>
-                                        </svg>
-                                        <span class="sidebar-channel-label">Dribbble</span>
-                                    </a>
-                                <% } %>
-                                <% if (theme.social?.behance) { %>
-                                    <a href="<%= theme.social.behance %>" target="_blank" rel="noopener noreferrer" aria-label="Behance" class="footer-link-item sidebar-social-link sidebar-social-link--behance">
-                                        <svg viewBox="0 0 24 24" aria-hidden="true">
-                                            <path d="M14.8 6.8h5.5v1.4h-5.5V6.8ZM4 5.8h5.4c1.1 0 2 .3 2.6.8.6.5.9 1.2.9 2.1 0 .6-.1 1.1-.4 1.5-.3.4-.7.7-1.2.9.7.2 1.2.5 1.5 1 .4.5.5 1.1.5 1.9 0 1-.3 1.8-1 2.4-.7.6-1.7.9-2.9.9H4V5.8Zm5 4.6c.5 0 .9-.1 1.2-.4.3-.2.4-.6.4-1s-.1-.8-.4-1c-.3-.2-.7-.3-1.3-.3H6.3v2.7H9Zm.2 5c.6 0 1-.1 1.3-.4.3-.3.5-.7.5-1.2s-.2-.9-.5-1.2c-.3-.3-.8-.4-1.4-.4H6.3v3.2h2.9Zm9.1 2.2c-1.3 0-2.4-.4-3.2-1.2-.8-.8-1.2-1.9-1.2-3.3 0-1.4.4-2.5 1.2-3.3.8-.8 1.8-1.3 3.1-1.3s2.3.4 3 1.2c.7.8 1.1 2 1.1 3.5v.5h-6.1c.1.7.3 1.2.6 1.6.4.4.9.6 1.5.6.9 0 1.5-.4 1.8-1.1h2.1c-.2.9-.7 1.6-1.4 2.1-.6.5-1.5.7-2.5.7Zm1.9-5.3c-.1-.6-.3-1.1-.6-1.4-.3-.3-.8-.5-1.4-.5s-1 .2-1.4.5c-.3.3-.6.8-.7 1.4h4.1Z"/>
-                                        </svg>
-                                        <span class="sidebar-channel-label">Behance</span>
-                                    </a>
-                                <% } %>
-                                <% if (theme.social?.twitter) { %>
-                                    <a href="<%= theme.social.twitter %>" target="_blank" rel="noopener noreferrer" aria-label="Twitter" class="footer-link-item sidebar-social-link sidebar-social-link--twitter">
-                                        <svg viewBox="0 0 24 24" aria-hidden="true">
-                                            <path d="M17.6 3h3.1l-6.8 7.8 8 10.2h-6.3l-4.9-6.3L5 21H1.9l7.3-8.3L1.5 3h6.5l4.4 5.7L17.6 3Zm-1.1 16.2h1.7L7 4.7H5.2l11.3 14.5Z"/>
-                                        </svg>
-                                        <span class="sidebar-channel-label">X</span>
-                                    </a>
-                                <% } %>
-                                <% if (theme.social?.linkedin) { %>
-                                    <a href="<%= theme.social.linkedin %>" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="footer-link-item sidebar-social-link sidebar-social-link--linkedin">
-                                        <svg viewBox="0 0 24 24" aria-hidden="true">
-                                            <path d="M5.1 8.8h3.2V19H5.1V8.8Zm1.6-5a1.8 1.8 0 1 1 0 3.6 1.8 1.8 0 0 1 0-3.6Zm4.1 5h3.1v1.4h.1c.4-.8 1.5-1.7 3-1.7 3.2 0 3.8 2.1 3.8 4.8V19h-3.2v-5c0-1.2 0-2.8-1.7-2.8s-2 1.3-2 2.7V19h-3.2V8.8Z"/>
-                                        </svg>
-                                        <span class="sidebar-channel-label">LinkedIn</span>
-                                    </a>
-                                <% } %>
-                            </nav>
-                        </div>
                         <div class="sidebar-accordion-item sidebar-playground-link">
                             <a href="#" class="sidebar-accordion-toggle navbar-playground-btn" id="navbar-playground-toggle">
                                 <span class="sidebar-accordion-label">Playground</span>
@@ -77,7 +37,7 @@
                             </a>
                         </div>
                     </nav>
-                    <div class="sidebar-social-icons sidebar-social-icons--desktop" aria-label="Social links">
+                    <div class="sidebar-social-icons" aria-label="Social links">
                         <% if (theme.social?.dribbble) { %>
                             <a href="<%= theme.social.dribbble %>" target="_blank" rel="noopener noreferrer" aria-label="Dribbble" class="sidebar-social-link sidebar-social-link--dribbble">
                                 <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -130,11 +90,15 @@
                         </div>
 
                         <div class="sidebar-cta-wrapper">
-                            <a href="<%= theme.connect?.cta?.link || 'https://calendly.com/sambora/30min' %>"
-                                class="unicorn-btn sidebar-btn" target="_blank" rel="noopener noreferrer"
+                            <%# Every screen: this button shows the email address and copies it, and the one next to it opens About. Booking stays in the connect section. %>
+                            <a href="mailto:<%= theme.connect?.email || 'contact@msambora.com' %>"
+                                class="unicorn-btn sidebar-btn"
+                                data-phone-email="<%= theme.connect?.email || 'contact@msambora.com' %>"
                                 data-us-project-src="/button-sidebar.json" data-us-scale="0.6" data-us-dpi="4.0"
                                 data-us-production="true">
-                                <span class="btn-text">Schedule a call</span>
+                                <span class="btn-text btn-text--desktop">Schedule a call</span>
+                                <span class="btn-text btn-text--phone"><%= theme.connect?.email || 'contact@msambora.com' %></span>
+                                <span class="btn-text btn-text--copied" aria-hidden="true">Copied!</span>
                             </a>
                             <a href="mailto:<%= theme.connect?.email || 'contact@msambora.com' %>"
                                 class="sidebar-accordion-toggle copy-email-btn">
@@ -144,6 +108,9 @@
                                 </svg>
                                 <span class="sidebar-accordion-label copy-email-text">email</span>
                             </a>
+                            <button type="button" class="sidebar-accordion-toggle hero-about-btn" id="hero-about-btn">
+                                <span class="sidebar-accordion-label copy-email-text">About</span>
+                            </button>
                         </div>
                         <a href="mailto:<%= theme.connect?.email || 'contact@msambora.com' %>"
                             class="footer-email-full copy-email-btn">
@@ -342,7 +309,22 @@ src="<%- previewSrcs[0] || '' %>"
                                                                                                         style="background-image: url('<%- url_for(project.blur) %>');">
                                                                                                     </div>
                                                                                                     <% } %>
-                                                                                                        <% if (darkItem && imgUrl.mobile) { %>
+                                                                                                        <% if (imgUrl.social_wall) { %>
+<%# social_wall: the posts drift up and down in columns (.social-wall in style.css). wide on desktop, square on phones; two copies per column make the loop seamless %>
+<% ['wide', 'square'].forEach(function(shape) { %>
+<div class="social-wall social-wall--<%= shape %>" role="img" aria-label="<%= project.title %> social media posts">
+<% imgUrl.social_wall[shape].forEach(function(col, ci) { %>
+<div class="social-wall-col" style="--n: <%= col.length %>; --i: <%= ci %>">
+<div class="social-wall-track<%= ci % 2 ? ' is-down' : '' %>">
+<% [0, 1].forEach(function(copy) { col.forEach(function(post) { %>
+<img src="<%- url_for('/images/work/hydration_social_' + post + '_wall.webp') %>" alt="" loading="lazy" decoding="async" draggable="false" onload="this.closest('.image-container').classList.add('loaded')">
+<% }); }); %>
+</div>
+</div>
+<% }); %>
+</div>
+<% }); %>
+<% } else if (darkItem && imgUrl.mobile) { %>
 <%# mobile: optional square versions for phones, as on the project page %>
 <% ['light', 'dark'].forEach(function(theme) { %>
 <picture>
@@ -997,6 +979,8 @@ src="<%- previewSrcs[0] || '' %>"
     </div>
 </div>
 
+<%# Phones: one centred row, menu then theme switch. Desktop: the wrapper has no box, each part sits in its own corner. %>
+<div class="floating-row">
 <div class="floating-controls floating-controls--top-left">
     <nav class="content-tabs">
         <div class="tab-indicator"></div>
@@ -1025,6 +1009,7 @@ src="<%- previewSrcs[0] || '' %>"
             <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
         </svg>
     </button>
+</div>
 </div>
 
 <script>
@@ -1189,6 +1174,14 @@ src="<%- previewSrcs[0] || '' %>"
             const btn = document.querySelector(`.tab-button[data-tab="${tab}"]`);
             if (btn) btn.click();
         };
+
+        // Phones: About opens from the hero button, its tab is hidden in the bottom menu.
+        document.getElementById('hero-about-btn')?.addEventListener('click', (e) => {
+            e.currentTarget.blur(); // the hero is about to be hidden
+            aboutView.scrollTop = 0;
+            window.folioLenis?.about?.scrollTo(0, { immediate: true, force: true });
+            activateTab('about');
+        });
 
         const ensureHomeView = (callback) => {
             if (activeTabName() === 'home') {
@@ -1392,6 +1385,9 @@ src="<%- previewSrcs[0] || '' %>"
         const updateIndicator = (activeBtn) => {
             if (!tabIndicator || !activeBtn) return;
             const rect = activeBtn.getBoundingClientRect();
+            // The active tab can be hidden (About on phones): fade the pill out where it is.
+            tabIndicator.style.opacity = rect.width ? '1' : '0';
+            if (!rect.width) return;
             const parentRect = activeBtn.parentElement.getBoundingClientRect();
             tabIndicator.style.width = `${rect.width}px`;
             tabIndicator.style.transform = `translateX(${rect.left - parentRect.left}px)`;

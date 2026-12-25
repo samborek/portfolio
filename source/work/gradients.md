@@ -20,8 +20,7 @@ carousel:
         zoom: 1.25
         alt: "Dark planet with a gradient ring"
       - piece: bunny
-        zoom_phone: 1.1
-        alt: "Gradient bunny head"
+        alt: "Gradient bunny head next to a small black carrot in an orbit ring"
       - piece: balls
         alt: "Two joined gradient balls with a black ring"
       - piece: carrots
@@ -32,7 +31,7 @@ carousel:
     still_square: /images/work/gradients/bunny_square.webp
     live: gradients
     piece: bunny
-    alt: "Gradient bunny head"
+    alt: "Gradient bunny head next to a small black carrot in an orbit ring"
   - light: /images/work/gradients/carrots.webp
     still_square: /images/work/gradients/carrots_square.webp
     live: gradients
@@ -48,6 +47,11 @@ carousel:
     live: gradients
     piece: links
     alt: "Two linked triangles, one gradient and one black"
+  - light: /images/work/gradients/blob.webp
+    still_square: /images/work/gradients/blob_square.webp
+    live: gradients
+    piece: blob
+    alt: "Soft ring-shaped blob in black glass with cyan, lime and violet"
   - light: /images/work/gradients/planet.webp
     still_square: /images/work/gradients/planet_square.webp
     live: gradients
@@ -90,4 +94,4 @@ scope:
 
 
 
-A personal series made in Spline: dark objects, neon gradients and a GradiMals bunny with its carrots. Each piece moves in its own way, and some react to you: pull the balls around, tilt the slit ring, part the carrots or catch the bunny's eye.
+A personal series made in Spline: dark objects, neon gradients and a GradiMals bunny with its carrots. Each piece moves in its own way, and some react to you: pull the balls around, tilt the slit ring, part the carrots, catch the bunny's eye or press the blob to turn it blue.

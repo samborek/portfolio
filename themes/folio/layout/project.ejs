@@ -104,7 +104,7 @@
                     <div class="project-image-stack">
                         <%# hide_first_slide: the first slide stays in the home carousel only %>
                         <%# page_order: 1, 2, 3… moves a slide or the social strip to the top of this page; the rest keeps its order %>
-                        <% const sections = page.carousel.slice(page.hide_first_slide ? 1 : 0);
+                        <% const sections = page.carousel.slice(page.hide_first_slide ? 1 : 0).filter(function(item) { return !(item && item.home_only); }); // home_only: main page slider only
                         if (page.social_strip) sections.push({ strip: page.social_strip, page_order: page.social_strip.page_order });
                         const rank = function(section) { return (section && section.page_order) || Number.MAX_SAFE_INTEGER; };
                         sections.sort(function(a, b) { return rank(a) - rank(b); });

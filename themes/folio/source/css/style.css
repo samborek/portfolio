@@ -196,6 +196,24 @@
   --font-display: var(--font-display-quablo);
 }
 
+/* Touch screens: holding a picture opens no save / copy / share menu (iOS). Text and text links
+   keep theirs. Android ignores touch-callout, main.js cancels its menu. */
+@media (pointer: coarse) {
+  img,
+  picture,
+  video,
+  canvas {
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+
+  /* On its own: a browser without :has() would drop the whole rule above */
+  a:has(img, video, canvas) {
+    -webkit-touch-callout: none;
+  }
+}
+
 /* Font & Header Switcher UI */
 .font-switcher,
 .header-switcher {
@@ -657,7 +675,6 @@ body.index-page {
 }
 
 .index-page.about-mode .sidebar-topbar .sidebar-works-item,
-.index-page.about-mode .sidebar-topbar .sidebar-channels-item,
 .index-page.about-mode .sidebar-topbar .sidebar-playground-link,
 .index-page.about-mode .sidebar-topbar .sidebar-contact-link {
   display: none !important;
@@ -758,61 +775,10 @@ body.index-page {
   padding: 0;
 }
 
-/* Mobile-only: Channels dropdown replaces the desktop social pill row */
-.sidebar-topbar .sidebar-channels-item {
-  display: none;
-}
-
-.sidebar-channels-content {
-  min-width: 12rem;
-}
-
-.sidebar-channels-content .sidebar-social-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.6rem;
-}
-
-.sidebar-channels-content .sidebar-social-link svg {
-  width: 1.1rem;
-  height: 1.1rem;
-  flex: 0 0 auto;
-  display: block;
-  fill: currentColor;
-}
-
+/* Small screens: the views are in the bottom menu, so the top bar is just the channel icons, centred */
 @media (max-width: 900px) {
-  .sidebar-social-icons--desktop {
+  .sidebar-topbar .sidebar-nav.sidebar-accordion {
     display: none;
-  }
-
-  .index-page.about-mode .sidebar-nav.sidebar-accordion {
-    order: 1;
-    width: auto;
-    flex: 1 1 auto;
-  }
-
-  .sidebar-topbar .sidebar-channels-item {
-    display: flex;
-    margin-left: auto;
-  }
-
-  .sidebar-channels-toggle {
-    min-width: max-content;
-  }
-
-  /* Keep About + Clients on left, Channels on right */
-  .sidebar-nav.sidebar-accordion {
-    width: 100%;
-    flex-wrap: nowrap;
-    justify-content: flex-start;
-    overflow: visible;
-    box-sizing: border-box;
-  }
-
-  .sidebar-channels-item .sidebar-accordion-content {
-    left: auto;
-    right: 0;
   }
 }
 
@@ -2435,7 +2401,71 @@ html.entrance-running .index-page .sidebar-cta-wrapper {
   margin-left: auto;
 }
 
-/* Keep the view menu centered on small screens while the toggle owns the left corner. */
+.floating-row {
+  display: contents;
+}
+
+/* Hero buttons on every screen: the email address (copies it) and About.
+   The booking link stays in the Schedule a call button near the end of the page. */
+.sidebar-cta-wrapper .copy-email-btn,
+.unicorn-btn .btn-text--desktop {
+  display: none !important;
+}
+
+/* The canvas is wider than the pill drawn in it (8% left, 11.75% right). Pull that empty
+   space out, so the pair is centred and the gap to About is 14px. */
+.hero-section .sidebar-cta-wrapper {
+  --phone-email-width: clamp(12.2rem, 63.6vw, 15.5rem);
+  gap: 14px;
+}
+
+.hero-section .sidebar-cta-wrapper .sidebar-btn {
+  flex: 0 0 var(--phone-email-width);
+  width: var(--phone-email-width);
+  margin: 0 calc(var(--phone-email-width) * -0.1175) 0 calc(var(--phone-email-width) * -0.08);
+}
+
+.sidebar-cta-wrapper .hero-about-btn {
+  display: inline-flex;
+  flex: 0 0 clamp(4.75rem, 24.6vw, 6rem);
+  width: auto;
+  height: 46px;
+  margin: 0;
+  z-index: 11; /* above the empty edge of the email button, so clicks land here */
+  padding-inline: 0.8rem;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+
+/* Centred on the pill drawn in the canvas, not on the whole button */
+.hero-section .unicorn-btn .btn-text--phone,
+.hero-section .unicorn-btn .btn-text--copied {
+  display: flex;
+  inset: 0 11.75% 0 8%;
+  width: auto;
+  font-size: min(0.8125rem, 3.6vw);
+  white-space: nowrap;
+  transition: opacity 0.2s ease;
+}
+
+.hero-section .unicorn-btn .btn-text--copied,
+.hero-section .unicorn-btn.copied .btn-text--phone {
+  opacity: 0;
+}
+
+.hero-section .unicorn-btn.copied .btn-text--copied {
+  opacity: 1;
+}
+
+/* Desktop: About is already in the top menu, so the email button stands alone */
+@media (min-width: 901px) {
+  .sidebar-cta-wrapper .hero-about-btn {
+    display: none;
+  }
+}
+
+/* Small screens: the view menu sits at the bottom, with the theme switch next to it. */
 @media (max-width: 900px) {
   .floating-controls--top-left {
     top: auto;
@@ -2451,6 +2481,38 @@ html.entrance-running .index-page .sidebar-cta-wrapper {
 
   .floating-controls--top-left.controls-hidden {
     transform: translateX(-50%) translateY(150%) scale(1);
+  }
+
+  /* One centred row: menu, then the theme switch on its right */
+  .floating-row {
+    position: fixed;
+    bottom: calc(1.5rem + env(safe-area-inset-bottom));
+    left: 0;
+    right: 0;
+    z-index: 9999;
+    display: flex;
+    justify-content: center;
+    gap: 0.7rem;
+    pointer-events: none;
+  }
+
+  .floating-row .floating-controls {
+    position: relative;
+    inset: auto;
+    transform: translateY(0.75rem) scale(0.992);
+  }
+
+  .floating-row .floating-controls.controls-ready {
+    transform: none;
+  }
+
+  .floating-row .floating-controls.controls-hidden {
+    transform: translateY(calc(150% + 1.5rem));
+  }
+
+  /* About opens from the hero button here */
+  .floating-row .tab-button[data-tab="about"] {
+    display: none;
   }
 
   /* Shares the bottom row with the tabs here, so it ducks away with them */
@@ -2494,7 +2556,7 @@ html.entrance-running .index-page .sidebar-cta-wrapper {
   background: var(--color-text);
   border-radius: var(--radius-full);
   transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1),
-    width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    width 0.4s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.25s ease;
   z-index: 0;
   will-change: transform, width;
 }
@@ -3996,11 +4058,6 @@ html.entrance-running .index-page .sidebar-cta-wrapper {
     flex-direction: column;
     flex-wrap: nowrap;
     align-items: stretch;
-  }
-
-  .sidebar-topbar .sidebar-channels-content {
-    left: auto;
-    right: 0;
   }
 
   /* Hide email on mobile */
@@ -7216,41 +7273,41 @@ a.home-client-name:active {
   }
 
   .home-client-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    grid-auto-rows: calc(3.125rem * 1.3);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-auto-rows: 3.25rem;
     border-radius: var(--radius-s);
   }
 
   .home-client-grid .client-featured-item {
-    padding: 0.45rem 0.5rem;
+    padding: 0.4rem;
   }
 
   .home-client-grid .client-featured-logo {
-    height: 1rem;
-    min-height: 1rem;
-    max-height: 1rem;
-    max-width: min(90%, 5.25rem);
+    height: 0.8rem;
+    min-height: 0.8rem;
+    max-height: 0.8rem;
+    max-width: min(88%, 4.25rem);
   }
 
   .home-client-grid .client-featured-logo--mark {
-    height: 1.35rem;
-    min-height: 1.35rem;
-    max-height: 1.35rem;
-    max-width: min(90%, 2.25rem);
+    height: 1.1rem;
+    min-height: 1.1rem;
+    max-height: 1.1rem;
+    max-width: min(88%, 1.85rem);
   }
 
   .home-client-grid .client-featured-logo--lg {
-    height: 1.1rem;
-    min-height: 1.1rem;
-    max-height: 1.1rem;
-    max-width: min(90%, 5.75rem);
+    height: 0.95rem;
+    min-height: 0.95rem;
+    max-height: 0.95rem;
+    max-width: min(90%, 4.75rem);
   }
 
   .home-client-grid .client-featured-logo--wide {
-    height: 1.1rem;
-    min-height: 1.1rem;
-    max-height: 1.1rem;
-    max-width: min(94%, 6.25rem);
+    height: 0.9rem;
+    min-height: 0.9rem;
+    max-height: 0.9rem;
+    max-width: min(92%, 5rem);
   }
 
   .home-client-groups {
@@ -7731,8 +7788,32 @@ a:hover {
 }
 
 /* Gradients: the live drawing fades in over its still. Square on phones */
+/* Until its still arrives, a tile shows a soft skeleton with a slow shine, not a black box (main.js adds .has-still) */
 .image-container--piece {
-  background: #000;
+  background:
+    linear-gradient(135deg, color-mix(in srgb, var(--color-text) 6%, transparent), transparent 45%),
+    color-mix(in srgb, var(--color-bg-secondary) 90%, var(--color-text) 10%);
+}
+.image-container--piece::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: linear-gradient(100deg, transparent 30%, color-mix(in srgb, var(--color-text) 10%, transparent) 50%, transparent 70%);
+  transform: translateX(-100%);
+  animation: pieceSkeleton 1.6s ease-in-out infinite;
+  pointer-events: none;
+}
+.image-container--piece.has-still::before,
+.image-container--piece:has(.gradient-live.is-on)::before {
+  animation: none;
+  opacity: 0;
+}
+@keyframes pieceSkeleton {
+  to { transform: translateX(100%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .image-container--piece::before { animation: none; }
 }
 .image-container--piece .gradient-live {
   opacity: 0;
@@ -8162,4 +8243,66 @@ a:hover {
     transform: none;
     transition: opacity 0.2s ease, visibility 0s;
   }
+}
+
+/* Main page "Cans in the wild" slide: the social posts drift slowly up and down in columns, every other one the other way.
+   index.ejs builds it from social_wall in hydration.md; each column holds its posts twice, so moving it by half loops seamlessly. */
+.social-wall {
+  --wall-gap: 14px;
+  position: absolute;
+  inset: 0;
+  display: flex;
+  gap: var(--wall-gap);
+  background: var(--color-bg);
+  overflow: hidden;
+}
+.social-wall--square {
+  display: none;
+}
+.social-wall-col {
+  flex: 1 1 0;
+  min-width: 0;
+}
+.social-wall-track {
+  animation: socialWallUp calc(var(--n) * 11s) linear infinite;
+  animation-delay: calc(var(--i) * -7s);
+  will-change: transform;
+}
+.social-wall-track.is-down {
+  animation-name: socialWallDown;
+}
+.image-container .social-wall img {
+  position: static;
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1016 / 1280;
+  object-fit: cover;
+  /* Slide pictures are zoomed 5% (.project-slide-item img, !important); here that would eat the gaps */
+  height: auto !important;
+  transform: none !important;
+  margin-bottom: var(--wall-gap);
+  border-radius: 10px;
+}
+/* Only the slide in front moves */
+.custom-shader-slide:not(.is-active-slide) .social-wall-track {
+  animation-play-state: paused;
+}
+@keyframes socialWallUp {
+  from { transform: translateY(0); }
+  to { transform: translateY(-50%); }
+}
+@keyframes socialWallDown {
+  from { transform: translateY(-50%); }
+  to { transform: translateY(0); }
+}
+@media (max-width: 768px) {
+  .social-wall--wide { display: none; }
+  .social-wall--square { display: flex; --wall-gap: 7px; }
+  .image-container .social-wall img { border-radius: 6px; }
+}
+/* Reduced motion: the columns stand still, staggered like the old picture */
+@media (prefers-reduced-motion: reduce) {
+  .social-wall-track { animation: none; transform: translateY(-5%); }
+  .social-wall-track.is-down { transform: translateY(-22%); }
 }
