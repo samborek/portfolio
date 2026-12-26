@@ -86,13 +86,13 @@ role: 3D Design, Motion
 personal: true # "Personal", the first word of the solution text, is brighter on the main page; "Personal project" next to the scope on its own page
 tech: Spline
 intro: "Black, neon and a bit of motion"
-solution: "Personal 3D series made in Spline: gradient objects and a GradiMals bunny, each with its own motion. Here they run live in the browser."
+solution: "Personal exploration of colour as a material. Focusing on simple looped animations of different geometrical or organic shapes."
 scope:
   - 3D Design
   - Motion
   - Interaction
 ---
 
+Personal exploration of colour as a material. Focusing on simple looped animations of different geometrical or organic shapes, from rings and knots to a soft blob and a bunny with its carrots.
 
-
-A personal series made in Spline: dark objects, neon gradients and a GradiMals bunny with its carrots. Each piece moves in its own way, and some react to you: pull the balls around, tilt the slit ring, spin the carrots, catch the bunny's eye or press the blob to turn it blue.
+I built the scenes in Spline, and some of them react to you. Pull the balls around, tilt the slit ring, catch the bunny's eye or press the blob to turn it blue.

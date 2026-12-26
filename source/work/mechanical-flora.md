@@ -57,13 +57,13 @@ role: 3D Design, Motion
 personal: true # "Personal", the first word of the solution text, is brighter on the main page; "Personal project" next to the scope on its own page
 tech: Spline
 intro: "Flowers built like small machines"
-solution: "Personal 3D series made in Spline: five flowers built from repeated parts such as pleats, glass, pixels and chrome. Here they run live in the browser."
+solution: "Personal take on where nature meets machine. Each 3D flower grows from one small part, a pleat, a pixel or a sliver of glass, repeated until the geometry starts to feel alive."
 scope:
   - 3D Design
   - Motion
   - Interaction
 ---
 
+Petals and machine parts have more in common than it seems: both are one simple shape, repeated with precision. This series, made in Spline, plays with that overlap. Pleats fold like paper fans, pixels stack into a bloom, and glass petals close around a chrome core.
 
-
-A personal series made in Spline: flowers put together from repeated mechanical parts. Each one moves and reacts in its own way. Open the pleats, scramble the pixels, unfold the glass petals, or press the glass flower to turn day into night.
+The flowers open up in different ways too. Spread the pleats, scramble the pixels, unfold the glass, or press the last one to turn day into night.
