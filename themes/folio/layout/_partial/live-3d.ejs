@@ -1,5 +1,5 @@
 <%# Change a set's version when its script or .bin changes, so browsers never mix an old file with a new one %>
-<% const pieceSets = { gradients: { attr: 'gradient', version: '37' }, flora: { attr: 'flora', version: '10' } }, tools = '?v=5'; %>
+<% const pieceSets = { gradients: { attr: 'gradient', version: '37' }, flora: { attr: 'flora', version: '17' } }, tools = '?v=5'; %>
 <%# first: the slide that opens a project page. Its still is the first big picture there, so it loads at once %>
 <% const still = locals.first ? 'loading="eager" fetchpriority="high"' : 'loading="lazy"'; %>
 <%# calm.js spreads the loading of every set into small steps while nobody scrolls. tools: version of calm, live3d, cans and caps %>

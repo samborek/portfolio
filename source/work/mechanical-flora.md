@@ -47,7 +47,7 @@ carousel:
     still_square: /images/work/flora/rainbow_square.webp
     live: flora
     piece: rainbow
-    alt: "Glass dish flower with a full ring of iridescent glass petals"
+    alt: "Glass dish flower with a ring of clear glass petals, light blue at the dish, dark in the middle and violet at the tips"
   - light: /images/work/flora/metal.webp
     still_square: /images/work/flora/metal_square.webp
     live: flora
