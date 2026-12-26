@@ -1,0 +1,74 @@
+# Image descriptions (alt text) for search engines and screen readers.
+# themes/folio/scripts/image-alts.js applies them at build time to every <img> with this src
+# whose alt is missing or only the project name ("Hydration"). Hand-written alts in templates stay.
+# A *_dark.webp / *_dark.svg file uses the entry of its light version, so list the light one only.
+# Style: say what the picture shows, in plain words, with the product and what it is. Under ~125 characters.
+
+# Hydration
+/images/work/hydration_1.webp: Hydration DeFi trading app on a laptop, with a price chart and swap form, by a pool
+/images/work/hydration_2.webp: Hydration liquidity pools page with Omnipool and stablepool assets, prices and yields
+/images/work/hydration_3.webp: Hydration fees and revenue dashboard with bar charts, fee flow diagram and TVL chart
+/images/work/hydration_4.webp: Hydration HDX staking dashboard with rewards curve, supply staked gauge and referenda voting
+/images/work/hydration_5.webp: Hydration wallet overview with balances, rewards and a list of assets
+/images/work/hydration_7_icons.svg: Custom 3D icons for Hydration, including a can bot in a life ring, a gumball machine and a pool
+/images/work/hydration_7_icons_mobile.svg: Custom 3D icons for Hydration, including a can bot in a life ring, a gumball machine and a pool
+/images/work/hydration_looper_main.webp: Hydration Looper screen with open yield loops, directional trades and a long position form
+/images/work/hydration_looper_strategies.webp: Hydration strategies page with featured strategies like Looper, Juicer and HOLLAR Bonds
+/images/work/hydration_looper_leverage.webp: Hydration Looper long and short position forms with a leverage slider and risk details
+/images/work/hydration_looper_details.webp: Hydration Looper position details with profit and loss chart, collateral and health factor
+/images/work/hydration_looper_mobile.webp: Hydration Looper mobile screens with loop overview, available loops and a long position
+/images/work/hydration_looper_mobile_1.webp: Hydration Looper mobile screen with top APY, total TVL and a list of available loops
+/images/work/hydration_looper_mobile_2.webp: Hydration Looper mobile long position form with BTC, leverage slider and Open long button
+
+# HydraDX
+/images/work/hydra_1_1.webp: HydraDX website on a monitor with the headline An Ocean of Liquidity for Polkadot
+/images/work/hydra_2.webp: HydraDX trade page with HDX/KSM price chart, swap form and trade menu
+/images/work/hydra_3.webp: HydraDX pool details with available farms and an add liquidity form
+/images/work/hydra_4.webp: HydraDX referral program page, Invite your friends to a pool party, with rewards and tiers
+/images/work/hydra_5.webp: HydraDX protocol landing page sections with community links and resources
+/images/work/hydra_7.webp: HydraDX design system colour library with gradients and primary colours
+
+# Basilisk
+/images/work/basilisk_1.webp: Basilisk DeFi app on a laptop showing the Pools and Farms page
+/images/work/basilisk_2.webp: Basilisk token trading screens with BSX/KSM price chart and swap form
+/images/work/basilisk_3.webp: Basilisk trade page in a browser with BSX/KSM chart and Trade Assets swap form
+/images/work/basilisk_4.webp: Basilisk Pools and Farms page with a Remove Liquidity panel
+/images/work/basilisk_5.webp: Basilisk landing page with DeFi and NFT features and a product roadmap
+/images/work/basilisk_7.webp: Basilisk wallet page with total balance, assets list and asset selector
+/images/work/basilisk_8.webp: Basilisk liquidity bootstrapping pool with price chart, swap form and token stats
+/images/work/basilisk_9.webp: Basilisk vesting page with claimable tokens and a transaction signing window
+/images/work/basilisk_mobile.webp: Basilisk mobile screens for pools and farms, removing liquidity and farm details
+/images/work/basilisk_mobile_1.webp: Basilisk mobile Pools and Farms screen with total value locked and farming incentives
+/images/work/basilisk_mobile_2.webp: Basilisk mobile farm details screen with APR, locked shares and a loyalty rewards chart
+
+# Plaant
+/images/work/plaant_1.webp: Plaant smart indoor garden app on an iPad, with plants, water level, temperature and humidity
+/images/work/plaant_2.webp: Plaant hydroponics app on phone and desktop, with plant overview and light schedule
+/images/work/plaant_17.webp: Plaant app on three iPhones, with plant care menu, home screen and accessories shop
+/images/work/plaant_18.webp: Plaant app on two iPhones, with a daily light dial and a Bibb lettuce plant guide
+/images/work/plaant_20.webp: Plaant app on three iPhones, with a plant timelapse, plant search and growing settings
+/images/work/plaant_21.webp: Plaant website pages, Your Smart Indoor Garden landing page, shop and product details
+/images/work/plaant_9.webp: Plaant illustration cards showing how to add water and pods and enjoy your plants
+
+# Playground (3D experiments, shown before each video plays)
+/playground/3TnVVtbRGc81oG7i-spotify6.webp: 3D glass app icon concept with the Spotify logo in green
+/playground/6luiGS6HomsrGqhP-spline-globe-fin-new.webp: Dark 3D globe card made in Spline, with a dotted world map
+/playground/8pjaPeYtdRZiNOnh-twist3.webp: Twisting 3D bars in lime, purple and black
+/playground/CooeBgvmvFYvDAoO-telegram.webp: 3D app icon concept with the Telegram paper plane on blue
+/playground/DkFBhbq1rQM99H24-gameon-foil-render.webp: 3D chrome foil snack bag with a game console and The Game Is On text
+/playground/EMYd2V3C1F9o9RjP-chair-final4.webp: 3D render of a brown leather lounge chair and side table in sunlight
+/playground/LUrt7ghywo6GtBFD-glass-crazy.webp: 3D glass sphere with glowing spikes inside and a small black ball
+/playground/NmRHgrXKOmLOiV5g-fons-test-final4.webp: Glowing violet 3D flower shape on black
+/playground/QgXyYGOsO8VgS1lz-kubi.webp: 3D cube character with a pixel face on a pink and purple background
+/playground/S1YWUlCGLZu4o183-notion-3-d.webp: 3D app icon concept with the Notion logo
+/playground/TxmuoDsqqh0dn2G9-eau-du-splinette-final.webp: 3D perfume bottle and box with Spline branding in pastel colours
+/playground/XHRHjinz7k6GiXSf-microbe-socials-final.webp: 3D microbes with tiny tentacles in blue and teal
+/playground/agRuxl4cYCYi4Mox-screen-recording-2023-07-18.webp: 3D blue planet with glowing rings in space
+/playground/arD7ErUOeHCIsLnT-blob4.webp: 3D glass app icon with a green glowing blob
+/playground/gieWCHmqJESUhGwF-apple-wallet-white-3.webp: White 3D wallet icon with colourful payment cards
+/playground/hdL9DcDVbO32TSTP-game-onifinal.webp: 3D foil package with a purple handheld game console inside
+/playground/lr2iA8EjKcRhDg1U-metal3-final.webp: 3D glass and chrome flower in lime green
+/playground/lwnHB7Q7y8bpx2iF-glass-cube3.webp: Iridescent 3D glass cube with a chat bubble icon
+/playground/nTmzl5CzTR2qZPkV-layers2.webp: 3D glass app icon with the word layers in a ring of bars
+/playground/nYD88DI5nHVCVQll-new-blob2.webp: 3D glass app icon with a swirling purple and blue blob
+/playground/yZ0EA9h6EVQWPbPT-arc.webp: 3D app icon concept with the Arc browser logo in blue and pink
