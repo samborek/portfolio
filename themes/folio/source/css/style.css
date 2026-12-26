@@ -1857,7 +1857,8 @@ html.entrance-running .index-page .sidebar-cta-wrapper {
   }
 }
 
-.project-slide-item img {
+/* Not the small pictures inside the moving app screens (phone-ui.css) */
+.project-slide-item img:not(:where(.phone-ui *)) {
   position: absolute;
   inset: 0;
   width: 100% !important;

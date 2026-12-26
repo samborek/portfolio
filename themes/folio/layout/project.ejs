@@ -213,7 +213,7 @@
                                 </div>
                             <% } %>
                             <% }); %>
-                            <% if (phoneUi) { %><link rel="stylesheet" href="<%- url_for('/css/phone-ui.css') %>?v=2"><script defer src="<%- url_for('/js/phone-ui.js') %>?v=11"></script><% } %>
+                            <% if (phoneUi) { %><%- partial('_partial/phone-ui') %><% } %>
                     </div>
                     <% } else if (page.hero_image) { %>
                         <div class="project-image-stack">

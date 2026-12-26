@@ -17,21 +17,21 @@ carousel:
   - light: /images/work/plaant_17.webp
     dark: /images/work/plaant_17.webp
     mobile: { light: /images/work/plaant_17_mobile.webp, dark: /images/work/plaant_17_mobile.webp }
-    ui: front # moving app screens on top, project page only (js/phone-ui.js)
+    ui: front # moving app screens on top (js/phone-ui.js)
   - light: /images/work/plaant_18.webp
     dark: /images/work/plaant_18.webp
     mobile: { light: /images/work/plaant_18_mobile.webp, dark: /images/work/plaant_18_mobile.webp }
-    ui: pair # moving app screens on top, project page only (js/phone-ui.js)
+    ui: pair # moving app screens on top (js/phone-ui.js)
   - light: /images/work/plaant_20.webp
     dark: /images/work/plaant_20.webp
     mobile: { light: /images/work/plaant_20_mobile.webp, dark: /images/work/plaant_20_mobile.webp }
-    ui: three # moving app screens on top, project page only (js/phone-ui.js)
+    ui: three # moving app screens on top (js/phone-ui.js)
   # Landing and shop pages, scrolling slowly. Figma "Portfolio thing", frame 1246:70953 and plaant_21_mobile
   - light: /images/work/plaant_21.webp
     dark: /images/work/plaant_21.webp
     mobile: { light: /images/work/plaant_21_mobile.webp, dark: /images/work/plaant_21_mobile.webp }
     image_scale: 1 # no 5% zoom, so the pages keep their edges
-    ui: web # moving app screens on top, project page only (js/phone-ui.js)
+    ui: web # moving app screens on top (js/phone-ui.js)
     # Shown above this picture on the project page, and under this slide and the cards on the main page
     note: &web
       title: "Website & illustrations"

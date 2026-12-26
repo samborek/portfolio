@@ -1,0 +1,18 @@
+<%# Files for the moving app screens (js/phone-ui.js). Raise the version when one of them changes.
+    late: main page. They load only when the slider with these slides comes into view, styles first %>
+<% const phoneUiCss = url_for('/css/phone-ui.css') + '?v=3', phoneUiJs = url_for('/js/phone-ui.js') + '?v=12'; %>
+<% if (locals.late) { %>
+<script>
+(() => {
+    const layer = document.querySelector('[data-phone-ui]');
+    if (!layer) return;
+    new IntersectionObserver(([entry], observer) => {
+        if (!entry.isIntersecting) return;
+        observer.disconnect();
+        const styles = Object.assign(document.createElement('link'), { rel: 'stylesheet', href: '<%- phoneUiCss %>' });
+        styles.onload = () => document.head.append(Object.assign(document.createElement('script'), { src: '<%- phoneUiJs %>' }));
+        document.head.append(styles);
+    }).observe(layer.closest('.project-carousel-wrapper'));
+})();
+</script>
+<% } else { %><link rel="stylesheet" href="<%- phoneUiCss %>"><script defer src="<%- phoneUiJs %>"></script><% } %>

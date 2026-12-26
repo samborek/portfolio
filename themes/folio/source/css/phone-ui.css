@@ -38,7 +38,8 @@
   box-sizing: border-box;
 }
 
-.project-image-stack .image-container .phone-ui img {
+.project-image-stack .image-container .phone-ui img,
+.project-slide-item .image-container .phone-ui img {
   position: absolute;
   inset: auto;
   z-index: auto;

@@ -325,6 +325,8 @@ src="<%- previewSrcs[0] || '' %>"
 <img src="<%- url_for(imgUrl[theme]) %>" alt="<%= project.title %>" class="theme-<%= theme %>-only" loading="lazy" decoding="async" draggable="false" onload="this.closest('.image-container').classList.add('loaded')">
 </picture>
 <% }); %>
+<%# ui: moving app screens on top of a phone picture, as on the project page (js/phone-ui.js) %>
+<% if (imgUrl.ui) { %><div class="phone-ui" data-phone-ui="<%= imgUrl.ui %>" data-src="<%- url_for('/images/work/plaant-ui/') %>" aria-hidden="true"></div><% } %>
 <% } else if (darkItem) { %>
                                                                                                             <img src="<%- url_for(lightItem) %>"
                             alt="<%= project.title %>"
@@ -1602,3 +1604,4 @@ src="<%- previewSrcs[0] || '' %>"
         });
     });
 </script>
+<%- partial('_partial/phone-ui', { late: true }) %>

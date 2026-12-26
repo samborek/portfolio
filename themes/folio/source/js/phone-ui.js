@@ -93,7 +93,8 @@
 
   const still = matchMedia('(prefers-reduced-motion: reduce)'), square = matchMedia('(max-width: 768px)');
   document.querySelectorAll('[data-phone-ui]').forEach(layer => {
-    const card = layer.parentElement, src = layer.dataset.src; let screens = [], now = '', on = false, frame = 0, clock = 0, last = 0;
+    const card = layer.parentElement, src = layer.dataset.src, slide = card.closest('.project-slide-item'); // slide: in the main page slider, only the one in front moves
+    let screens = [], now = '', on = false, frame = 0, clock = 0, last = 0;
     const picture = () => [...card.querySelectorAll('img')].find(img => !layer.contains(img) && img.offsetParent && img.naturalWidth);
     // Lays the layer exactly over the picture, which fills the card and may be cropped or zoomed a little
     const fit = () => {
@@ -114,7 +115,7 @@
     const tick = time => { clock += Math.min(.05, (time - last) / 1000); last = time; draw(); frame = requestAnimationFrame(tick); };
     const run = () => { cancelAnimationFrame(frame); layer.hidden = still.matches; if (!on || still.matches || !layer.classList.contains('is-ready')) return; last = performance.now(); frame = requestAnimationFrame(tick); };
     const start = async () => { if (still.matches || !picture()) return; await build(); run(); };
-    new IntersectionObserver(([e]) => { on = e.isIntersecting; on ? start() : run(); }, { threshold: .15 }).observe(card);
+    new IntersectionObserver(([e]) => { on = e.isIntersecting && (!slide || e.intersectionRatio >= .5); on ? start() : run(); }, { threshold: slide ? .5 : .15 }).observe(card);
     card.querySelectorAll('picture img, :scope > img').forEach(img => img.addEventListener('load', () => { fit(); if (on) start(); }));
     new ResizeObserver(() => { fit(); if (on) start(); }).observe(card);
     [still, square].forEach(q => q.addEventListener('change', () => { if (on) start(); run(); }));
