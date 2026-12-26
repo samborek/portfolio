@@ -8344,14 +8344,38 @@ a:hover {
 }
 
 /* The big headline swaps with the slide too: project name on the intro slide,
-   section headline (e.g. "Custom 3D icons") on the others. Stacked like the captions. */
+   section headline (e.g. "Custom 3D icons") on the others. Stacked like the captions.
+   With a section headline the project name shrinks and moves up above it, into the free space
+   under the picture, so the row keeps its height and nothing below moves. */
 .project-title-link.has-slide-titles {
+  --name-scale: 0.56; /* 14px */
+  --name-rise: -17px;
+  --headline-drop: 6px;
   display: inline-grid;
   align-items: center;
 }
 
+.has-slide-titles > .slide-project {
+  grid-area: 1 / 1;
+  justify-self: start;
+  white-space: nowrap;
+  transform-origin: 0 50%;
+  transition:
+    translate 0.7s cubic-bezier(0.19, 1, 0.22, 1),
+    scale 0.7s cubic-bezier(0.19, 1, 0.22, 1),
+    color 0.4s ease;
+}
+
+.has-slide-titles.has-headline > .slide-project {
+  translate: 0 var(--name-rise);
+  scale: var(--name-scale);
+  color: var(--color-text-muted);
+}
+
 .has-slide-titles > .slide-title {
   grid-area: 1 / 1;
+  position: relative;
+  top: var(--headline-drop);
   opacity: 0;
   visibility: hidden;
   transform: translateY(4px);
@@ -8369,6 +8393,11 @@ a:hover {
     opacity 0.4s ease 0.1s,
     transform 0.5s cubic-bezier(0.19, 1, 0.22, 1) 0.1s,
     visibility 0s;
+}
+
+/* Back to the intro: the headline leaves fast, so the growing project name never crosses it */
+.has-slide-titles:not(.has-headline) > .slide-title {
+  transition-duration: 0.12s, 0.4s, 0s;
 }
 
 .home-lede-text {
@@ -8391,9 +8420,26 @@ a:hover {
   .home-lede-text {
     font-size: 0.8125rem;
   }
+
+  .project-title-link.has-slide-titles {
+    --name-scale: 0.64; /* 12px */
+    --name-rise: -16px;
+    --headline-drop: 5px;
+  }
+}
+
+/* Smallest phones: the headline takes two lines, so the name goes one line higher */
+@media (max-width: 348px) {
+  .project-title-link.has-slide-titles {
+    --name-rise: -27px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .has-slide-titles > .slide-project {
+    transition: none;
+  }
+
   .has-slide-captions > .slide-caption,
   .has-slide-captions > .slide-caption.is-active,
   .has-slide-titles > .slide-title,
