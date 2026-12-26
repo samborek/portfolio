@@ -469,6 +469,7 @@ document.addEventListener('DOMContentLoaded', () => {
       }
       goTo(activeIndex + direction);
     };
+    wrapper.addEventListener('folio:step', (event) => goBy(event.detail)); // arrow keys, end of this file
 
     wrapper.addEventListener('mousemove', (event) => {
       const rect = wrapper.getBoundingClientRect();
@@ -2743,6 +2744,7 @@ document.addEventListener('DOMContentLoaded', () => {
     nav.querySelectorAll('[data-strip-step]').forEach(button => {
       button.addEventListener('click', () => stepBy(Number(button.dataset.stripStep)));
     });
+    track.addEventListener('folio:step', event => stepBy(event.detail)); // arrow keys without focus, end of this file
     track.addEventListener('keydown', event => {
       const by = { ArrowLeft: -1, ArrowRight: 1 }[event.key];
       if (!by) return;
@@ -2825,4 +2827,56 @@ document.addEventListener('DOMContentLoaded', () => {
   document.querySelectorAll('img').forEach(nopin);
   document.addEventListener('load', e => { if (e.target.tagName === 'IMG') nopin(e.target); }, true);
   document.addEventListener('pointerover', e => { if (e.target.tagName === 'IMG') nopin(e.target); }, true);
+})();
+
+// A picture whose download broke off (a VPN, a weak signal) is asked for again a few times, and once more when the
+// connection returns. Meanwhile its place shimmers (style.css) instead of showing a broken picture sign.
+(() => {
+  const WAITS = [800, 2500, 6000, 15000]; // ms before each new try
+  const tries = new WeakMap(), lost = new Set();
+  const failed = img => {
+    if (!img.getAttribute('src')) return; // empty on purpose, or held back for later (index.ejs)
+    const count = tries.get(img) || 0;
+    if (count >= WAITS.length) { img.classList.remove('is-retrying'); lost.add(img); return; }
+    tries.set(img, count + 1);
+    img.classList.add('is-retrying');
+    // Setting the same address again starts a new download, also inside <picture>. The random part spreads the tries out
+    setTimeout(() => { if (img.getAttribute('src')) img.setAttribute('src', img.getAttribute('src')); }, WAITS[count] * (1 + Math.random() * .3));
+  };
+  const arrived = img => { tries.delete(img); lost.delete(img); img.classList.remove('is-retrying'); };
+  document.addEventListener('error', e => { if (e.target.tagName === 'IMG') failed(e.target); }, true);
+  document.addEventListener('load', e => { if (e.target.tagName === 'IMG') arrived(e.target); }, true);
+  // Those that broke before this script ran
+  const scan = () => document.querySelectorAll('img').forEach(img => { if (img.complete && !img.naturalWidth && !tries.has(img)) failed(img); });
+  scan(); addEventListener('load', scan);
+  addEventListener('online', () => { const again = [...lost]; lost.clear(); again.forEach(img => { tries.delete(img); failed(img); }); });
+})();
+
+// Left and right arrow keys move the slider nearest the middle of the screen, without clicking it first
+(() => {
+  const inView = () => {
+    let best = null, nearest = Infinity;
+    document.querySelectorAll('.project-carousel-wrapper, .social-strip-track').forEach(slider => {
+      const { top, bottom, left, right, width, height } = slider.getBoundingClientRect();
+      if (!width || !height || right <= 0 || left >= innerWidth) return;
+      const seen = Math.min(bottom, innerHeight) - Math.max(top, 0);
+      if (seen < Math.min(height, innerHeight) * .4) return;
+      if (slider.checkVisibility && !slider.checkVisibility({ opacityProperty: true, visibilityProperty: true })) return; // another tab is open
+      const away = Math.abs((top + bottom) / 2 - innerHeight / 2);
+      if (away < nearest) { nearest = away; best = slider; }
+    });
+    return best;
+  };
+  let last = 0;
+  document.addEventListener('keydown', event => {
+    const by = { ArrowLeft: -1, ArrowRight: 1 }[event.key];
+    if (!by || event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    if (event.target.closest?.('input, textarea, select, video, audio, [contenteditable], [role="slider"], [role="tablist"]')) return;
+    const slider = inView();
+    if (!slider) return;
+    event.preventDefault();
+    if (event.repeat && event.timeStamp - last < 700) return; // a held key moves on calmly, slide by slide
+    last = event.timeStamp;
+    slider.dispatchEvent(new CustomEvent('folio:step', { detail: by }));
+  });
 })();

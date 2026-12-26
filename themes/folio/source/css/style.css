@@ -5218,6 +5218,25 @@ body.project-page {
   }
 }
 
+/* A picture whose download broke off and is being asked for again (main.js): a soft shine in its place */
+img.is-retrying {
+  opacity: 0 !important;
+}
+
+.image-container:has(img.is-retrying) {
+  background:
+    linear-gradient(110deg, transparent 20%, color-mix(in srgb, var(--color-text) 8%, transparent) 36%, transparent 52%),
+    color-mix(in srgb, var(--color-bg-secondary) 88%, var(--color-text) 12%) !important;
+  background-size: 200% 100% !important;
+  animation: shimmer 1.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .image-container:has(img.is-retrying) {
+    animation: none;
+  }
+}
+
 @keyframes shimmer {
   0% {
     background-position: 100% 0;
