@@ -96,6 +96,7 @@
                         if (page.social_strip) sections.push({ strip: page.social_strip, page_order: page.social_strip.page_order });
                         const rank = function(section) { return (section && section.page_order) || Number.MAX_SAFE_INTEGER; };
                         sections.sort(function(a, b) { return rank(a) - rank(b); });
+                        let phoneUi = false;
                         sections.forEach(function(item, index) { %>
                             <% if (item && item.strip) { %>
                                 <%- partial('_partial/social-strip', { strip: item.strip }) %>
@@ -141,7 +142,7 @@
                             <% } else { %>
                                 <%# mobile: optional square versions for phones %>
                                 <% const mobileItem = (isObject && item.mobile) || null; %>
-                                <div class="image-container<%= mobileItem ? ' image-container--mobile-square' : '' %>">
+                                <div class="image-container<%= mobileItem ? ' image-container--mobile-square' : '' %>"<% if (isObject && item.ui && item.image_scale) { %> style="--carousel-image-scale:<%= item.image_scale %>"<% } %>>
                                     <div class="image-skeleton"></div>
                                     <% if (page.blur) { %>
                                         <div class="image-placeholder"
@@ -207,9 +208,12 @@
                                                             onload="this.parentElement.classList.add('loaded')">
                                                             <% } %>
                                                                 <% } %>
+                                    <%# ui: moving app screens on top of a phone picture (js/phone-ui.js) %>
+                                    <% if (isObject && item.ui) { phoneUi = true; %><div class="phone-ui" data-phone-ui="<%= item.ui %>" data-src="<%- url_for('/images/work/plaant-ui/') %>" aria-hidden="true"></div><% } %>
                                 </div>
                             <% } %>
                             <% }); %>
+                            <% if (phoneUi) { %><link rel="stylesheet" href="<%- url_for('/css/phone-ui.css') %>?v=2"><script defer src="<%- url_for('/js/phone-ui.js') %>?v=11"></script><% } %>
                     </div>
                     <% } else if (page.hero_image) { %>
                         <div class="project-image-stack">

@@ -12,26 +12,37 @@ hero_image: /images/work/plaant_1.webp
 carousel:
   - /images/work/plaant_1.webp
   - /images/work/plaant_2.webp
-  # App screens in 3D phones (plaant_14: HydrationProjects/portfolio-plaant/phones. 15 to 19: rendered in Blender, HydrationProjects/portfolio-plaant/phones3d)
-  - light: /images/work/plaant_14.webp
-    dark: /images/work/plaant_14.webp
-    mobile: { light: /images/work/plaant_14_mobile.webp, dark: /images/work/plaant_14_mobile.webp }
-  - light: /images/work/plaant_15.webp
-    dark: /images/work/plaant_15.webp
-    mobile: { light: /images/work/plaant_15_mobile.webp, dark: /images/work/plaant_15_mobile.webp }
-  - light: /images/work/plaant_18.webp
-    dark: /images/work/plaant_18.webp
-    mobile: { light: /images/work/plaant_18_mobile.webp, dark: /images/work/plaant_18_mobile.webp }
-  - light: /images/work/plaant_16.webp
-    dark: /images/work/plaant_16.webp
-    mobile: { light: /images/work/plaant_16_mobile.webp, dark: /images/work/plaant_16_mobile.webp }
-  - light: /images/work/plaant_19.webp
-    dark: /images/work/plaant_19.webp
-    mobile: { light: /images/work/plaant_19_mobile.webp, dark: /images/work/plaant_19_mobile.webp }
+  # App screens in 3D phones, rendered in Blender (HydrationProjects/portfolio-plaant/phones3d). Each of the eight app screens shows once:
+  # 17 menu, home, shop. 18 light, guide. 20 timelapse, search, environment
   - light: /images/work/plaant_17.webp
     dark: /images/work/plaant_17.webp
     mobile: { light: /images/work/plaant_17_mobile.webp, dark: /images/work/plaant_17_mobile.webp }
-  # plaant_4 to plaant_13 (landing, shop, illustrations) are off for now: pictures and this list are in HydrationProjects/portfolio-plaant/parked-2026-12-26
+    ui: front # moving app screens on top, project page only (js/phone-ui.js)
+  - light: /images/work/plaant_18.webp
+    dark: /images/work/plaant_18.webp
+    mobile: { light: /images/work/plaant_18_mobile.webp, dark: /images/work/plaant_18_mobile.webp }
+    ui: pair # moving app screens on top, project page only (js/phone-ui.js)
+  - light: /images/work/plaant_20.webp
+    dark: /images/work/plaant_20.webp
+    mobile: { light: /images/work/plaant_20_mobile.webp, dark: /images/work/plaant_20_mobile.webp }
+    ui: three # moving app screens on top, project page only (js/phone-ui.js)
+  # Landing and shop pages, scrolling slowly. Figma "Portfolio thing", frame 1246:70953 and plaant_21_mobile
+  - light: /images/work/plaant_21.webp
+    dark: /images/work/plaant_21.webp
+    mobile: { light: /images/work/plaant_21_mobile.webp, dark: /images/work/plaant_21_mobile.webp }
+    image_scale: 1 # no 5% zoom, so the pages keep their edges
+    ui: web # moving app screens on top, project page only (js/phone-ui.js)
+    # Shown above this picture on the project page, and under this slide and the cards on the main page
+    note: &web
+      title: "Website & illustrations"
+      text: "I designed the website <strong>alongside the product itself</strong>: landing page, shop, checkout, subscriptions, crop guide and blog. I&nbsp;also drew a full set of <strong>custom illustrations</strong>. They show how big Plaant is, what comes in the box, how to pair it with your phone, add water and pods, harvest, and restock with a subscription."
+  # Illustration cards. Figma "Portfolio thing", frames plaant_9 and plaant_9_mobile
+  - light: /images/work/plaant_9.webp
+    dark: /images/work/plaant_9.webp
+    mobile: { light: /images/work/plaant_9_mobile.webp, dark: /images/work/plaant_9_mobile.webp }
+    home_caption: *web
+  # plaant_14, 15, 16 and 19 are off: they repeated the same screens. Pictures are still here, the old list is in HydrationProjects/portfolio-plaant/before-no-repeats
+  # plaant_4 to 8 and 10 to 13 (landing, shop, illustrations) are off for now: pictures and this list are in HydrationProjects/portfolio-plaant/parked-2026-12-26
 carousel_image_scale: 1.05
 client: Plaant
 role: UI & UX Design
