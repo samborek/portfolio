@@ -70,7 +70,7 @@
   const between = (v, [min, max]) => Math.min(Math.max(v, min), max);
 
   slides.forEach(el => {
-    const name = el.querySelector('img').getAttribute('src').match(/([^/]+?)(_dark)?\.\w+$/)[1];
+    const picture = el.querySelector('img'), name = (picture.getAttribute('src') || picture.dataset.waitSrc).match(/([^/]+?)(_dark)?\.\w+$/)[1];
     if (!screens[name]) { el.classList.remove('ui-slide'); return; }
     const { view, start, left = start[0], top = start[1], right } = screens[name];
     const pad = view * 0.06; // a little margin around the UI

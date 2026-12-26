@@ -1,5 +1,7 @@
 <%# Change a set's version when its script or .bin changes, so browsers never mix an old file with a new one %>
-<% const pieceSets = { gradients: { attr: 'gradient', version: '31' }, flora: { attr: 'flora', version: '10' } }, tools = '?v=4'; %>
+<% const pieceSets = { gradients: { attr: 'gradient', version: '37' }, flora: { attr: 'flora', version: '10' } }, tools = '?v=5'; %>
+<%# first: the slide that opens a project page. Its still is the first big picture there, so it loads at once %>
+<% const still = locals.first ? 'loading="eager" fetchpriority="high"' : 'loading="lazy"'; %>
 <%# calm.js spreads the loading of every set into small steps while nobody scrolls. tools: version of calm, live3d, cans and caps %>
 <% const set = pieceSets[item.live], setPath = '/images/work/' + item.live + '/', setFile = set && url_for(setPath + item.live + '.bin') + '?v=' + set.version, setScript = set && url_for('/js/' + item.live + '.js') + '?v=' + set.version; %>
 <%# A 3D slide drawn live in the browser (WebGL2). live: caps or cans, the script with that name in js/.
@@ -24,7 +26,7 @@
 <div class="image-container image-container--video image-container--piece loaded" data-live data-<%= set.attr %>="<%= item.piece %>" data-<%= set.attr %>-file="<%- setFile %>">
     <picture>
         <source media="(max-width: 768px)" srcset="<%- url_for(item.still_square) %>">
-        <img src="<%- url_for(item.light) %>" alt="<%= item.alt || '' %>" loading="lazy" decoding="async" draggable="false">
+        <img src="<%- url_for(item.light) %>" alt="<%= item.alt || '' %>" <%- still %> decoding="async" draggable="false">
     </picture>
 </div>
 <script defer src="<%- url_for('/js/calm.js') + tools %>"></script>
@@ -33,7 +35,7 @@
 <div class="image-container image-container--video loaded" data-live data-<%= item.live %>="<%- url_for(item.live_images + '.webp') %>" data-<%= item.live %>-small="<%- url_for(item.live_images + '_small.webp') %>">
     <picture>
         <% if (item.still_mobile) { %><source media="(max-width: 768px)" srcset="<%- url_for(item.still_mobile) %>"><% } %>
-        <img src="<%- url_for(item.light) %>" alt="<%= item.live === 'cans' ? 'Three soda cans with token labels' : 'Five bottle caps with token logos' %>" loading="lazy" decoding="async" draggable="false">
+        <img src="<%- url_for(item.light) %>" alt="<%= item.live === 'cans' ? 'Three soda cans with token labels' : 'Five bottle caps with token logos' %>" <%- still %> decoding="async" draggable="false">
     </picture>
 </div>
 <script defer src="<%- url_for('/js/calm.js') + tools %>"></script>

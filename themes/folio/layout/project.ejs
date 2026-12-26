@@ -122,7 +122,7 @@
                                 </div>
                             <% } %>
                             <% if (item && item.live) { %>
-                                <%- partial('_partial/live-3d', { item: item }) %>
+                                <%- partial('_partial/live-3d', { item: item, first: index === 0 }) %>
                             <% return; } %>
                             <% if (item && item.video) { %>
                                 <%- partial('_partial/loop-video', { item: item, title: page.title }) %>

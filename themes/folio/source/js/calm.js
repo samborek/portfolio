@@ -88,8 +88,10 @@
     return !gl.isContextLost();
   };
 
-  // On computers the pieces get ready soon after the page has opened, before anyone reaches them. Phones wait until one is near
-  calm.early = start => { if (matchMedia('(max-width: 768px), (hover: none)').matches || navigator.connection?.saveData) return; setTimeout(() => calm(() => { start(); }), 1200); };
+  // Resolves when someone first moves, scrolls or taps (main.js)
+  calm.touched = window.folioTouched || Promise.resolve();
+  // On computers the pieces get ready as soon as someone starts to use the page, before anyone reaches them. Phones wait until one is near
+  calm.early = start => { if (matchMedia('(max-width: 768px), (hover: none)').matches || navigator.connection?.saveData) return; calm.touched.then(() => setTimeout(() => calm(() => { start(); }), 600)); };
   // A picture, unpacked off the main thread where the browser can
   calm.picture = async src => {
     if (window.createImageBitmap) try { const r = await fetch(src); if (r.ok) return await createImageBitmap(await r.blob()); } catch { /* the old way below */ }

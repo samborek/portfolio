@@ -54,10 +54,10 @@ carousel:
     piece: metal
     alt: "Glass flower with green petals and a chrome core"
 role: 3D Design, Motion
-personal: true # quiet "Personal" beside the title on the main page, "Personal project" next to the scope on its own page
+personal: true # "Personal", the first word of the solution text, is brighter on the main page; "Personal project" next to the scope on its own page
 tech: Spline
 intro: "Flowers built like small machines"
-solution: "3D series made in Spline: five flowers built from repeated parts such as pleats, glass, pixels and chrome. Here they run live in the browser."
+solution: "Personal 3D series made in Spline: five flowers built from repeated parts such as pleats, glass, pixels and chrome. Here they run live in the browser."
 scope:
   - 3D Design
   - Motion

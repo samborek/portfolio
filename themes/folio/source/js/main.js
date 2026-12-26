@@ -1,3 +1,7 @@
+// Resolves when someone first moves, scrolls, taps or types. Pictures and 3D pieces further away wait for it
+window.folioTouched = new Promise(done => ['pointermove', 'pointerdown', 'touchstart', 'wheel', 'keydown', 'scroll'].forEach(name =>
+  window.addEventListener(name, done, { capture: true, passive: true, once: true })));
+
 document.addEventListener('DOMContentLoaded', () => {
   const reducedMotion = window.folioReducedMotion === true;
   if (reducedMotion) {
@@ -1778,7 +1782,13 @@ document.addEventListener('DOMContentLoaded', () => {
     startUnicornStudio();
   } else {
     const unicornScript = document.getElementById('unicorn-studio-sdk');
-    if (unicornScript) unicornScript.addEventListener('load', startUnicornStudio, { once: true });
+    const fetchUnicornStudio = () => {
+      const script = document.createElement('script');
+      script.onload = startUnicornStudio;
+      script.src = unicornScript.dataset.src;
+      document.head.append(script);
+    };
+    if (unicornScript) document.readyState === 'complete' ? fetchUnicornStudio() : window.addEventListener('load', () => setTimeout(fetchUnicornStudio, 200), { once: true });
   }
 
   // --- Sidebar & ScrollSpy ---
@@ -2308,6 +2318,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const warmProject = (project) => {
       if (project.dataset.mediaPreloaded === 'true') return;
       project.dataset.mediaPreloaded = 'true';
+      window.folioShowPictures?.(project);
       warmImages(project);
 
       project.querySelectorAll('.unicorn-scene[data-us-lazyload="true"]').forEach(wakeUnicornScene);
@@ -2321,7 +2332,7 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     }, {
       root: homeView || null,
-      rootMargin: '900px 0px',
+      rootMargin: '1500px 0px',
       threshold: 0
     });
 
@@ -2329,17 +2340,46 @@ document.addEventListener('DOMContentLoaded', () => {
     // slides far to the right (like the heavy animated icons SVG) would otherwise only start
     // loading one slide before they show, and sit empty until the download finishes.
     projects.forEach(project => observer.observe(project));
+
+    // The moving Dribbble tiles show their still first and get their video when they come near
+    const tileObserver = new IntersectionObserver((entries) => entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      tileObserver.unobserve(entry.target);
+      window.folioShowPictures?.(entry.target.parentElement);
+      markMediaLoaded(entry.target);
+      entry.target.preload = 'auto';
+    }), { root: homeView || null, rootMargin: '600px 0px' });
+    document.querySelectorAll('.dribbble-grid-item video').forEach(video => tileObserver.observe(video));
+
     new MutationObserver(() => projects.forEach(project => {
       if (project.dataset.mediaPreloaded === 'true') warmImages(project);
     })).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
   };
 
-  // Run after load so the first viewport keeps the network priority.
-  if (document.readyState === 'complete') {
-    setTimeout(initProjectMediaPreloader, 500);
-  } else {
-    window.addEventListener('load', () => setTimeout(initProjectMediaPreloader, 500));
+  const pageLoaded = new Promise(done => document.readyState === 'complete' ? done() : window.addEventListener('load', done, { once: true }));
+  // Scripts of the 3D slides on the main page (page-weight.js marks them): fetched with the first move, long before anyone gets there
+  window.folioTouched.then(() => document.querySelectorAll('script[data-late]').forEach(late => {
+    const script = document.createElement('script');
+    script.async = false; // keeps their order
+    script.src = late.dataset.late;
+    document.head.append(script);
+  }));
+
+  // Slides that show, or almost do, get their pictures right away (index.ejs holds them back)
+  if (window.folioShowPictures) {
+    const slideObserver = new IntersectionObserver((entries) => entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      slideObserver.unobserve(entry.target);
+      // The one in the middle first. Its neighbours only peek in, they follow once the page is ready
+      if (entry.target.classList.contains('is-active-slide')) window.folioShowPictures(entry.target);
+      else pageLoaded.then(() => setTimeout(() => window.folioShowPictures(entry.target), 300));
+    }), { rootMargin: '200px' });
+    document.querySelectorAll('.project-section .custom-shader-slide, .project-section .embla__slide').forEach(slide => slideObserver.observe(slide));
   }
+
+  // Run after load so the first viewport keeps the network priority, and only once someone
+  // moves, scrolls or taps: a visitor who just looks at the first screen downloads just that.
+  Promise.all([pageLoaded, window.folioTouched]).then(() => setTimeout(initProjectMediaPreloader, 200));
 
   // --- Resume Hover Preview ---
   const initResumeHoverPreview = () => {

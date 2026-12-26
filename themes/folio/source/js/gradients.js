@@ -36,7 +36,7 @@ uniform R g,a,b,e;uniform vec4 base,tc,ts,tn,uc,us,un,l,f,fk,f2,k2,V;uniform vec
 uniform sampler2D tA,tG,tD,tZ;uniform vec4 px,gx,rb,LV,fw;uniform vec3 gs,ro,LX,LY;uniform sampler2D tS;
 float sun(){if(LV.z<=0.)return 1.;vec3 p=vec3((dot(w,LX)-LV.x)*LV.z,(dot(w,LY)-LV.y)*LV.z,-dot(w,ld)*4e-5)*.5+.5;float s=0.;float a=fract(52.98*fract(dot(gl_FragCoord.xy,vec2(.0671,.00584))))*.7;for(int i=0;i<56;i++){float t=float(i)*2.39996+a;s+=smoothstep(-6e-5,6e-5,texture(tS,p.xy+vec2(cos(t),sin(t))*sqrt((float(i)+.5)/56.)*.045).r-p.z+LV.w);}return s/56.;}
 vec4 ramp(R r){vec3 q=(r.k.y>.5?w:o)-r.o.xyz;float t=((r.k.x>.5?length(q):dot(normalize(r.d.xyz),q))-r.o.w)/(r.d.w-r.o.w);int n=int(r.k.w);vec4 c=r.c[0];
-for(int i=1;i<n;i++){float x=clamp((t-r.s[i-1])/max(1e-5,r.s[i]-r.s[i-1]),0.,1.);if(r.k.z>.5)x=x*x*(3.-2.*x);c=mix(c,r.c[i],x);}return c;}
+for(int i=1;i<n;i++){if(t<=r.s[i-1])break;float x=clamp((t-r.s[i-1])/max(1e-5,r.s[i]-r.s[i-1]),0.,1.);if(r.k.z>.5)x=x*x*(3.-2.*x);c=mix(c,r.c[i],x);}return c;}
 // The shade is half size: reads the four nearest points and keeps those on this surface, so edges stay clean
 float shade(){vec2 u=(gl_FragCoord.xy-vec2(0,px.z))/px.xy*vec2(textureSize(tA,0))-.5,f=fract(u);ivec2 b=ivec2(floor(u)),e=textureSize(tA,0)-1;float z=gl_FragCoord.z,a=0.,k=0.;vec2 g=clamp(vec2(dFdx(z),dFdy(z))*px.xy/vec2(textureSize(tA,0)),-2e-3,2e-3);
 for(int i=0;i<4;i++){ivec2 c=ivec2(i&1,i>>1),s=clamp(b+c,ivec2(0),e);vec2 w=mix(1.-f,f,vec2(c));float v=w.x*w.y*(1e-4+exp(-abs(texelFetch(tZ,s,0).r-z-dot(g,vec2(c)-f))*V.w*2.5e6))+1e-7;a+=texelFetch(tA,s,0).r*v;k+=v;}return a/k;}
@@ -53,7 +53,7 @@ c+=textureLod(tG,v,max(0.,q+H)).rgb;}}return c/36.;}
 void main(){vec3 n=normalize(m);if(!gl_FrontFacing&&E.w<.5&&fw.w<-1500.)n=-n;if(cut.w>.5){float t=fract(atan(o.y-cut.y,o.x-cut.x)/6.2832-cut.z);if(t>cut.w-1.)discard;}
 vec3 c=base.rgb;float A=base.a;
 if(on.w>0)A*=ramp(e).a;
-if(on.x>0){vec4 q=ramp(g);if(fw.w>-999.)q=mix(ramp(b),q,smoothstep(fw.w-90.,fw.w,distance(o,fw.xyz)));float k=q.a;if(on.y>1){vec4 v=ramp(a);k*=v.a*v.r;}c=bl(c,q.rgb,A4(k,A).x,0);}
+float gk=1.;if(on.x>0&&on.y>1){vec4 v=ramp(a);gk=v.a*v.r;}if(on.x>0&&gk>0.){vec4 q=ramp(g);if(fw.w>-999.)q=mix(ramp(b),q,smoothstep(fw.w-90.,fw.w,distance(o,fw.xyz)));c=bl(c,q.rgb,A4(q.a*gk,A).x,0);}
 if(gx.w>2.5){c=glass(n)*(1.-A)+c*A;A=1.;}
 if(rb.w>0.){vec3 q=clamp(.5+.5*cos(rb.x/(ro*vec3(1,.8,.6)+1.)*dot(normalize(-Z-vec3(-300,-40,4340)*.001),n)),0.,2.);c=bl(c,q,A4(rb.w*min(1.,q.r+q.g+q.b),A).x,3);}
 bool late=tn.w>3.5;
@@ -63,7 +63,7 @@ if(l.x>0.){float d=max(0.,dot(n,ld));if(d>0.)d*=sun();vec3 I=c*(d*li.x+li.y*mix(
 if(sp.x>0.){vec3 H=normalize(ld+Z);float v=max(0.,dot(Z,H)),F=exp2((-5.55473*v-6.98316)*v);I+=d*li.x*(sp*(1.-F)+F)*.25*(l.w*.5+1.)/3.1416*pow(max(1e-4,dot(n,H)),max(1e-4,l.w));}
 c=bl(c,I,l.x,int(l.y));if(px.z>-1.)c*=shade();}
 float r=dot(n,Z);
-if(on.z>0){float k=clamp(fk.x+fk.y*pow(abs(fk.w-r),fk.z),0.,1.)*f.a;if(on.y>0){vec4 v=ramp(a);k*=v.a*v.r;}c=bl(c,f.rgb,A4(k,A).x,on.z-1);}
+if(on.z>0){float k=clamp(fk.x+fk.y*pow(abs(fk.w-r),fk.z),0.,1.)*f.a;if(k>0.){if(on.y>2){vec4 v=ramp(b);k*=v.a*v.r;}else if(on.y>1)k*=gk;else if(on.y>0){vec4 v=ramp(a);k*=v.a*v.r;}c=bl(c,f.rgb,A4(k,A).x,on.z-1);}}
 if(f2.a>0.)c=bl(c,f2.rgb,clamp(k2.x+k2.y*pow(abs(k2.w-r),k2.z),0.,1.)*f2.a,2);
 if(gx.w>1.5&&gx.w<2.5)c=bl(c,glass(n),1.,2);
 if(late){float k=tn.w>4.5?ramp(b).r*ramp(b).a:1.;c=bl(c,vec3(toon(n,to,tn,tc,ts)),A4(k,A).x,0);}
@@ -233,8 +233,8 @@ precision highp float;uniform sampler2D tN,tD;uniform vec4 q;out vec4 C;void mai
     const world = [];
     // Turns the whole piece around its middle, seen from the camera
     let turn = null; if (o.turn) { const [a, b] = o.turn, c = [V.x, V.y, V.z], R = place([0, 0, 0], [b, a, 0], [1, 1, 1]), q = [0, 1, 2].map(i => c[i] - R[i] * c[0] - R[4 + i] * c[1] - R[8 + i] * c[2]); turn = [...R.slice(0, 12), ...q, 1]; }
-    // A node moves between two poses with the pace above, or evenly (lin: seconds there and back), or spins (sway: swings by that angle and back)
-    S.nodes.forEach(([par, p, r, s, st, spin, lin, sway], i) => { let q = p, e = r, z = s; if (st) { const v = lin ? tri(t, lin) : u; q = mix(p, st[0], v); e = mix(r, st[1], v); z = mix(s, st[2], v); } if (spin) e = e.map((v, j) => v + spin[j] * (sway ? Math.sin(t * 2 * Math.PI / sway) : t));
+    // A node moves between two poses with the pace above, or evenly (lin: seconds there and back), or spins (sway: swings by that angle and back). orbit: it also travels around y
+    S.nodes.forEach(([par, p, r, s, st, spin, lin, sway, orbit], i) => { let q = p, e = r, z = s; if (st) { const v = lin ? tri(t, lin) : u; q = mix(p, st[0], v); e = mix(r, st[1], v); z = mix(s, st[2], v); } if (spin) e = e.map((v, j) => v + spin[j] * (sway ? Math.sin(t * 2 * Math.PI / sway) : t)); if (orbit) { const C = Math.cos(orbit * t), D = Math.sin(orbit * t); q = [q[0] * C - q[2] * D, q[1], q[0] * D + q[2] * C]; }
       let m = place(q, e, z); const toy = o.toy && S.toy ? S.toy.indexOf(i) : -1; if (toy >= 0) { const [own, lift, spin] = o.toy[toy], up = place([0, 0, 0], S.nodes[S.toy[0]][2], [1, 1, 1]); m = mul(m, own); if (spin) m = around(m, up.slice(4, 7), spin); [0, 1, 2].forEach(k => { m[12 + k] += up[4 + k] * lift; }); } // the bunny's carrot and ring
       world[i] = par < 0 ? (turn ? mul(turn, m) : m) : mul(world[par], m); });
     // One shape repeated as a field: every copy has its own place, lean and spin
@@ -274,10 +274,10 @@ precision highp float;uniform sampler2D tN,tD;uniform vec4 q;out vec4 C;void mai
       use(P.main); camera(); gl.enable(gl.BLEND); f3('ld', sun.p.map(v => v / L)); f4('li', [sun.i, sky.i, sky.c[0], sky.g[0]]); gl.uniform1i(U.tA, 0); gl.uniform1i(U.tG, 1); gl.uniform1i(U.tD, 2); gl.uniform1i(U.tS, 3); gl.uniform1i(U.tZ, 4); if (S.ao) bind(4, R.d); if (lamp) { bind(3, R.l); f3('LX', lamp.x); f3('LY', lamp.y); } f4('LV', lamp ? lamp.v : [0, 0, 0, 0]); f4('px', [w, h, S.ao ? y : -2, R.h]);
       let was = null;
       for (const x of list) {
-        const { M, m, v } = x; place_(x); if (S.field && was === M && !M.x) { show(x); continue; } was = M; // same material as the one before: only its place is new
+        const { M, m, v } = x; place_(x); if ((S.field || S.outside) && was === M && !M.x) { show(x); continue; } was = M; // same material as the one before: only its place is new
         let g = M.g; if (g && o.flow) g = { ...g, n: g.n + o.flow * (g.f - g.n), f: g.f + o.flow * (g.f - g.n) }; if (g && g.t) g = { ...g, o: mix(g.o, g.t.o, v), n: mix(g.n, g.t.n, v), f: mix(g.f, g.t.f, v), s: mix(g.s, g.t.s, v), c: mix(g.c, g.t.c, v) };
-        f4('base', M.c || [0, 0, 0, M.g || M.t ? 0 : 1]); ramp('g', g || NONE); ramp('a', M.gk || M.fk || M.ek || NONE); ramp('b', M.L ? M.L.g : M.tk || NONE); ramp('e', M.cm || NONE);
-        gl.uniform4i(U.on, g ? 1 : 0, M.gk ? 2 : M.fk ? 1 : 0, M.f ? 1 + M.fm : 0, M.cm ? 1 : 0);
+        f4('base', M.c || [0, 0, 0, M.g || M.t ? 0 : 1]); ramp('g', g || NONE); ramp('a', M.gk || M.fk || M.ek || NONE); ramp('b', M.L ? M.L.g : M.tk || M.gk && M.fk || NONE); ramp('e', M.cm || NONE);
+        gl.uniform4i(U.on, g ? 1 : 0, M.gk ? M.fk && !M.L && !M.tk ? 3 : 2 : M.fk ? 1 : 0, M.f ? 1 + M.fm : 0, M.cm ? 1 : 0);
         const pad = a => [0, 1, 2, 3].map(i => a[Math.min(i, a.length - 1)] + (i >= a.length ? .001 * i : 0));
         if (M.t) { f3('to', M.t.o); f4('tc', pad(M.t.c)); f4('ts', pad(M.t.s)); f4('tn', [M.t.a, M.t.z || 1, M.t.w, M.late ? M.tk ? 5 : 4 : 1]); } else f4('tn', [0, 1, 0, 0]);
         if (M.t2) { f3('uo', M.t2.o); f4('uc', pad(M.t2.c)); f4('us', pad(M.t2.s)); f4('un', [0, 1, M.t2.w, M.t2.k]); } else f4('un', [0, 1, 0, 0]);
@@ -285,7 +285,7 @@ precision highp float;uniform sampler2D tN,tD;uniform vec4 q;out vec4 C;void mai
         f4('f2', M.f2 ? M.f2.slice(0, 4) : [0, 0, 0, 0]); f4('k2', M.f2 ? M.f2.slice(4, 8) : [0, 0, 1, 1]);
         f3('ed', [...(M.e || [0, 0]), M.ek ? 1 : 0]); gl.uniform1f(U.op, M.op ?? 1); f3('rg', M.rg || [0, 0, 0]);
         f4('gx', M.x || [0, 1, 0, 0]); f3('gs', [0, 4, 8].map(i => Math.hypot(m[i], m[i + 1], m[i + 2]))); f4('rb', M.rb ? [M.rb[0], 0, 0, M.rb[1]] : [0, 0, 0, 0]); f3('ro', M.rb ? M.rb.slice(2) : [0, 0, 0]);
-        gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); if (shapes[x.d[1]].one || M.x?.[3] < 3) gl.enable(gl.CULL_FACE); else gl.disable(gl.CULL_FACE);
+        gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); if (shapes[x.d[1]].one || M.x?.[3] < 3 || S.outside) gl.enable(gl.CULL_FACE); else gl.disable(gl.CULL_FACE);
         show(x);
       }
       gl.disable(gl.CULL_FACE); gl.depthMask(true);

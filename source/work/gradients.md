@@ -61,7 +61,7 @@ carousel:
     still_square: /images/work/gradients/petals_square.webp
     live: gradients
     piece: petals
-    alt: "Pinwheel of slim gradient petals with a thin ring behind it"
+    alt: "Two rows of gradient petals in a circle, violet outside, mint and lime inside"
   - light: /images/work/gradients/donuts.webp
     still_square: /images/work/gradients/donuts_square.webp
     live: gradients
@@ -83,10 +83,10 @@ carousel:
     piece: knot
     alt: "Gradient knot with thin orbit lines"
 role: 3D Design, Motion
-personal: true # quiet "Personal" beside the title on the main page, "Personal project" next to the scope on its own page
+personal: true # "Personal", the first word of the solution text, is brighter on the main page; "Personal project" next to the scope on its own page
 tech: Spline
 intro: "Black, neon and a bit of motion"
-solution: "3D series made in Spline: gradient objects and a GradiMals bunny, each with its own motion. Here they run live in the browser."
+solution: "Personal 3D series made in Spline: gradient objects and a GradiMals bunny, each with its own motion. Here they run live in the browser."
 scope:
   - 3D Design
   - Motion

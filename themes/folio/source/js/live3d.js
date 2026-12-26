@@ -68,7 +68,7 @@
         });
       };
       const seen = new IntersectionObserver(list => { list.forEach(e => share.set(e.target, e.isIntersecting ? e.intersectionRatio : 0)); sync(); }, { threshold: [0, .16, .4, .6, .9] });
-      const near = new IntersectionObserver(list => { if (list.some(e => e.isIntersecting)) { near.disconnect(); boxes.forEach(box => { box.querySelector('img').loading = 'eager'; }); load(); } }, { rootMargin: '200% 0px' });
+      const near = new IntersectionObserver(list => { if (list.some(e => e.isIntersecting)) { near.disconnect(); calm.touched.then(() => { boxes.forEach(box => { box.querySelector('img').loading = 'eager'; }); load(); }); } }, { rootMargin: '200% 0px' });
       boxes.forEach(box => {
         seen.observe(box); near.observe(box);
         // On the project page only: on the main page a click moves the slider or opens the project

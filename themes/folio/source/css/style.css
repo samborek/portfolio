@@ -42,6 +42,7 @@
   font-weight: 400;
   font-style: normal;
   font-display: swap;
+  unicode-range: U+0250-02BA, U+02BD-02C5, U+02C7-02D9, U+0300-1FFF, U+2070-20AB, U+20AD-2121, U+2123-218F, U+2194-2195, U+219A-2211, U+2213-2214, U+2216-25FF, U+E000-FDFF;
 }
 
 @font-face {
@@ -50,6 +51,7 @@
   font-weight: 500;
   font-style: normal;
   font-display: swap;
+  unicode-range: U+0250-02BA, U+02BD-02C5, U+02C7-02D9, U+0300-1FFF, U+2070-20AB, U+20AD-2121, U+2123-218F, U+2194-2195, U+219A-2211, U+2213-2214, U+2216-25FF, U+E000-FDFF;
 }
 
 @font-face {
@@ -58,6 +60,7 @@
   font-weight: 600;
   font-style: normal;
   font-display: swap;
+  unicode-range: U+0250-02BA, U+02BD-02C5, U+02C7-02D9, U+0300-1FFF, U+2070-20AB, U+20AD-2121, U+2123-218F, U+2194-2195, U+219A-2211, U+2213-2214, U+2216-25FF, U+E000-FDFF;
 }
 
 @font-face {
@@ -66,6 +69,7 @@
   font-weight: 700;
   font-style: normal;
   font-display: swap;
+  unicode-range: U+0250-02BA, U+02BD-02C5, U+02C7-02D9, U+0300-1FFF, U+2070-20AB, U+20AD-2121, U+2123-218F, U+2194-2195, U+219A-2211, U+2213-2214, U+2216-25FF, U+E000-FDFF;
 }
 
 @font-face {
@@ -74,6 +78,7 @@
   font-weight: 400;
   font-style: normal;
   font-display: swap;
+  unicode-range: U+0250-02BA, U+02BD-02C5, U+02C7-02D9, U+0300-1FFF, U+2070-20AB, U+20AD-2121, U+2123-218F, U+2194-2195, U+219A-2211, U+2213-2214, U+2216-25FF, U+E000-FDFF;
 }
 
 @font-face {
@@ -82,6 +87,7 @@
   font-weight: 500;
   font-style: normal;
   font-display: swap;
+  unicode-range: U+0250-02BA, U+02BD-02C5, U+02C7-02D9, U+0300-1FFF, U+2070-20AB, U+20AD-2121, U+2123-218F, U+2194-2195, U+219A-2211, U+2213-2214, U+2216-25FF, U+E000-FDFF;
 }
 
 @font-face {
@@ -90,6 +96,7 @@
   font-weight: 600;
   font-style: normal;
   font-display: swap;
+  unicode-range: U+0250-02BA, U+02BD-02C5, U+02C7-02D9, U+0300-1FFF, U+2070-20AB, U+20AD-2121, U+2123-218F, U+2194-2195, U+219A-2211, U+2213-2214, U+2216-25FF, U+E000-FDFF;
 }
 
 @font-face {
@@ -98,6 +105,81 @@
   font-weight: 700;
   font-style: normal;
   font-display: swap;
+  unicode-range: U+0250-02BA, U+02BD-02C5, U+02C7-02D9, U+0300-1FFF, U+2070-20AB, U+20AD-2121, U+2123-218F, U+2194-2195, U+219A-2211, U+2213-2214, U+2216-25FF, U+E000-FDFF;
+}
+
+/* The same fonts with Latin letters only, half the size. Browsers fetch a full file above only for the rarer
+   characters listed there. Made with pyftsubset from the files above */
+@font-face {
+  font-family: 'CalSansUI';
+  src: url('/font/CalSans/CalSansUI-Regular-latin.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-024F, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2190-2193, U+2196-2199, U+2212, U+2215;
+}
+
+@font-face {
+  font-family: 'CalSansUI';
+  src: url('/font/CalSans/CalSansUI-Medium-latin.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-024F, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2190-2193, U+2196-2199, U+2212, U+2215;
+}
+
+@font-face {
+  font-family: 'CalSansUI';
+  src: url('/font/CalSans/CalSansUI-SemiBold-latin.woff2') format('woff2');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-024F, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2190-2193, U+2196-2199, U+2212, U+2215;
+}
+
+@font-face {
+  font-family: 'CalSansUI';
+  src: url('/font/CalSans/CalSansUI-Bold-latin.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-024F, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2190-2193, U+2196-2199, U+2212, U+2215;
+}
+
+@font-face {
+  font-family: 'CalSansText';
+  src: url('/font/CalSans/CalSansText-Regular-latin.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-024F, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2190-2193, U+2196-2199, U+2212, U+2215;
+}
+
+@font-face {
+  font-family: 'CalSansText';
+  src: url('/font/CalSans/CalSansText-Medium-latin.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-024F, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2190-2193, U+2196-2199, U+2212, U+2215;
+}
+
+@font-face {
+  font-family: 'CalSansText';
+  src: url('/font/CalSans/CalSansText-SemiBold-latin.woff2') format('woff2');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-024F, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2190-2193, U+2196-2199, U+2212, U+2215;
+}
+
+@font-face {
+  font-family: 'CalSansText';
+  src: url('/font/CalSans/CalSansText-Bold-latin.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-024F, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2190-2193, U+2196-2199, U+2212, U+2215;
 }
 
 
@@ -7822,12 +7904,12 @@ a:hover {
 }
 
 /* The icons close their section, so the product screens don't read as part of it */
-.project-image-stack > .image-container--mobile-square:not(:last-child) {
+.project-image-stack > .image-container--mobile-square:has(+ .ui-slide) {
   margin-bottom: 5rem;
 }
 
 @media (max-width: 768px) {
-  .project-image-stack > .image-container--mobile-square:not(:last-child) {
+  .project-image-stack > .image-container--mobile-square:has(+ .ui-slide) {
     margin-bottom: 3rem;
   }
 }
@@ -8382,20 +8464,9 @@ a:hover {
 
 /* Main page: "View project" is the filled button on every project, so it's clear there is a page behind it.
    Live site stays outlined beside it. Phones: just "View" and a globe, so long headlines still fit. */
-/* Personal projects: a quiet word after the name, on the same line of text */
-.project-title:has(> .project-personal) {
-  align-items: baseline;
-  align-content: center;
-  flex-wrap: wrap;
-  column-gap: 0.625rem;
-}
-
-.project-personal {
-  color: var(--color-text-muted);
-  font-family: var(--font-body);
-  font-size: 0.8125rem;
-  font-weight: 500;
-  line-height: 1.2;
+/* Personal projects: the first word of the short description is a bit brighter, no tag beside the title */
+.project-subtitle .is-personal {
+  color: var(--color-text);
 }
 
 .project-title-row .project-actions {

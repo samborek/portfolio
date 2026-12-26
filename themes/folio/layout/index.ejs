@@ -240,9 +240,7 @@ src="<%- previewSrcs[0] || '' %>"
                                                                                                     alt="<%= project.title %>"
                                                                                                     loading="<%= pindex === 0 ? 'eager' : 'lazy' %>"
                                                                                                     decoding="async"
-                                                                                                    <%=pindex===0
-                                                                                                    ? 'fetchpriority="high"'
-                                                                                                    : '' %>
+                                                                                                    <%- pindex === 0 && slideIndex === 0 ? 'fetchpriority="high"' : '' %>
                                                                                                     draggable="false">
                                                                                             </div>
                                                                                         <% } %>
@@ -263,9 +261,7 @@ src="<%- previewSrcs[0] || '' %>"
                                                                                                     alt="<%= project.title %>"
                                                                                                     loading="<%= pindex === 0 ? 'eager' : 'lazy' %>"
                                                                                                     decoding="async"
-                                                                                                    <%=pindex===0
-                                                                                                    ? 'fetchpriority="high"'
-                                                                                                    : '' %>
+                                                                                                    <%- pindex === 0 && slideIndex === 0 ? 'fetchpriority="high"' : '' %>
                                                                                                     draggable="false">
                                                                                             <% } %>
                                                                                             <div
@@ -281,9 +277,7 @@ src="<%- previewSrcs[0] || '' %>"
                                                                                                             alt="<%= project.title %>"
                                                                                                             loading="<%= pindex === 0 ? 'eager' : 'lazy' %>"
                                                                                                             decoding="async"
-                                                                                                            <%=pindex===0
-                                                                                                            ? 'fetchpriority="high"'
-                                                                                                            : '' %>
+                                                                                                            <%- pindex === 0 && slideIndex === 0 ? 'fetchpriority="high"' : '' %>
                                                                                                             draggable="false">
                                                                                                     </div>
                                                                                                 <% } %>
@@ -292,10 +286,7 @@ src="<%- previewSrcs[0] || '' %>"
                                                                                                         alt="<%= project.title %>"
                                                                                                         loading="<%= pindex === 0 ? 'eager' : 'lazy' %>"
                                                                                                         decoding="async"
-                                                                                                        <%=pindex===0
-                                                                                                        ? 'fetchpriority="high"'
-                                                                                                        : ''
-                                                                                                        %>
+                                                                                                        <%- pindex === 0 && slideIndex === 0 ? 'fetchpriority="high"' : '' %>
                                                                                                     draggable="false"
                                                                                                     onload="this.parentElement.classList.add('loaded')">
                                                                                                 </div>
@@ -338,33 +329,26 @@ src="<%- previewSrcs[0] || '' %>"
                                                                                                             <img src="<%- url_for(lightItem) %>"
                             alt="<%= project.title %>"
                                                                                                                 class="theme-light-only"
-                                                                                                                loading="<%= slideIndex === 0 ? 'eager' : 'lazy' %>"
+                                                                                                                loading="<%= pindex === 0 && slideIndex === 0 ? 'eager' : 'lazy' %>"
                                                                                                                 decoding="async"
-                                                                                                                <%=pindex===0
-                                                                                                                ? 'fetchpriority="high"'
-                                                                                                                : '' %>
+                                                                                                                <%- pindex === 0 && slideIndex === 0 ? 'fetchpriority="high"' : '' %>
                                                                                                             draggable="false"
                                                                                                             onload="this.parentElement.classList.add('loaded')">
                                                                                                             <img src="<%- url_for(darkItem) %>"
                             alt="<%= project.title %>"
                                                                                                                 class="theme-dark-only"
-                                                                                                                loading="<%= slideIndex === 0 ? 'eager' : 'lazy' %>"
+                                                                                                                loading="<%= pindex === 0 && slideIndex === 0 ? 'eager' : 'lazy' %>"
                                                                                                                 decoding="async"
-                                                                                                                <%=pindex===0
-                                                                                                                ? 'fetchpriority="high"'
-                                                                                                                : '' %>
+                                                                                                                <%- pindex === 0 && slideIndex === 0 ? 'fetchpriority="high"' : '' %>
                                                                                                             draggable="false"
                                                                                                             onload="this.parentElement.classList.add('loaded')">
                                                                                                             <% } else {
                                                                                                                 %>
                                                                                                                 <img src="<%- url_for(lightItem) %>"
                                 alt="<%= project.title %>"
-                                                                                                                    loading="<%= slideIndex === 0 ? 'eager' : 'lazy' %>"
+                                                                                                                    loading="<%= pindex === 0 && slideIndex === 0 ? 'eager' : 'lazy' %>"
                                                                                                                     decoding="async"
-                                                                                                                    <%=pindex===0
-                                                                                                                    ? 'fetchpriority="high"'
-                                                                                                                    : ''
-                                                                                                                    %>
+                                                                                                                    <%- pindex === 0 && slideIndex === 0 ? 'fetchpriority="high"' : '' %>
                                                                                                                 draggable="false"
                                                                                                                 onload="this.parentElement.classList.add('loaded')">
                                                                                                                 <% } %>
@@ -417,7 +401,6 @@ src="<%- previewSrcs[0] || '' %>"
                                                             <% } else { %>
                                                             <a href="<%- url_for(project.path) %>" class="project-title-link"><%= project.title %></a>
                                                             <% } %>
-                                                            <% if (project.personal) { %><span class="project-personal">Personal</span><% } %>
                                                         </h3>
                                                         <%# Same main button on every project: opens its page. Live site, where there is one, is the quieter one beside it %>
                                                         <div class="project-actions">
@@ -451,7 +434,8 @@ src="<%- previewSrcs[0] || '' %>"
                                                                 </div>
                                                                 <% } else { %>
                                                                 <p class="project-subtitle">
-                                                                    <%= project.solution || project.intro %>
+                                                                    <% const lede = project.solution || project.intro; %>
+                                                                    <% if (project.personal && lede.startsWith('Personal ')) { %><span class="is-personal">Personal</span><%= lede.slice(8) %><% } else { %><%= lede %><% } %>
                                                                 </p>
                                                                 <% } %>
                                                             <% } %>
@@ -471,7 +455,28 @@ src="<%- previewSrcs[0] || '' %>"
                                         </div>
                             </section>
                             <% }); %>
-                            <%# Phones: square slides, zoomed in. Hold a screen for a moment to move it around %>
+                            <%# Pictures on slides that nobody sees yet wait, so the first screen gets the whole connection. main.js brings them in:
+                        a slide's when it shows, a whole project's when someone starts to scroll or swipe. Without scripts they load as usual %>
+                    <script>
+                        (() => {
+                            const names = ['srcset', 'src', 'poster'];
+                            window.folioHoldPictures = pictures => pictures.forEach(img => {
+                                const parts = img.parentElement.tagName === 'PICTURE' ? [...img.parentElement.children] : [img];
+                                parts.forEach(part => names.forEach(name => {
+                                    if (!part.hasAttribute(name)) return;
+                                    part.setAttribute('data-wait-' + name, part.getAttribute(name));
+                                    part.removeAttribute(name);
+                                }));
+                            });
+                            window.folioHoldPictures(document.querySelectorAll('#projects-main-content .project-section img[loading="lazy"]'));
+                            window.folioShowPictures = box => box.querySelectorAll('[data-wait-srcset], [data-wait-src], [data-wait-poster]').forEach(part => names.forEach(name => {
+                                if (!part.hasAttribute('data-wait-' + name)) return;
+                                part.setAttribute(name, part.getAttribute('data-wait-' + name));
+                                part.removeAttribute('data-wait-' + name);
+                            }));
+                        })();
+                    </script>
+                    <%# Phones: square slides, zoomed in. Hold a screen for a moment to move it around %>
                             <%- partial('_partial/mobile-drag') %>
 
                                 <!-- MORE WORK AREA -->
@@ -528,7 +533,7 @@ src="<%- previewSrcs[0] || '' %>"
                                             </a>
                                             <a href="https://dribbble.com/shots/7134761-Get-Ready-4-Next-BullRun" target="_blank" class="work-tile dribbble-grid-item">
                                                 <div class="tile-image-wrapper">
-                                                    <video src="<%- url_for('/images/work/dribbble/bullrun.mp4') %>?v=2" poster="<%- url_for('/images/work/dribbble/bullrun-poster.jpg') %>?v=2" muted loop playsinline webkit-playsinline preload="metadata"></video>
+                                                    <video src="<%- url_for('/images/work/dribbble/bullrun.mp4') %>?v=2" data-wait-poster="<%- url_for('/images/work/dribbble/bullrun-poster.webp') %>" aria-label="Blockchain and fintech design studio, mobile site" muted loop playsinline webkit-playsinline preload="none"></video>
                                                 </div>
                                             </a>
                                             <a href="https://dribbble.com/samborek" target="_blank" class="work-tile dribbble-grid-item">
@@ -551,7 +556,7 @@ src="<%- previewSrcs[0] || '' %>"
                                             </a>
                                             <a href="https://dribbble.com/shots/21192557" target="_blank" class="work-tile dribbble-grid-item">
                                                 <div class="tile-image-wrapper">
-                                                    <video src="<%- url_for('/images/work/dribbble/21192557.mp4') %>?v=2" poster="<%- url_for('/images/work/dribbble/21192557-poster.jpg') %>?v=2" muted loop playsinline webkit-playsinline preload="metadata"></video>
+                                                    <video src="<%- url_for('/images/work/dribbble/21192557.mp4') %>?v=2" data-wait-poster="<%- url_for('/images/work/dribbble/21192557-poster.webp') %>" aria-label="Telegram icon in 3D" muted loop playsinline webkit-playsinline preload="none"></video>
                                                 </div>
                                             </a>
                                             <a href="https://dribbble.com/shots/17787996" target="_blank" class="work-tile dribbble-grid-item">
@@ -566,7 +571,7 @@ src="<%- previewSrcs[0] || '' %>"
                                             </a>
                                             <a href="https://dribbble.com/shots/10804106" target="_blank" class="work-tile dribbble-grid-item">
                                                 <div class="tile-image-wrapper">
-                                                    <video src="<%- url_for('/images/work/dribbble/10804106.mp4') %>?v=2" poster="<%- url_for('/images/work/dribbble/10804106-poster.jpg') %>?v=2" muted loop playsinline webkit-playsinline preload="metadata"></video>
+                                                    <video src="<%- url_for('/images/work/dribbble/10804106.mp4') %>?v=2" data-wait-poster="<%- url_for('/images/work/dribbble/10804106-poster.webp') %>" aria-label="Apple Pay ordering panel redesign" muted loop playsinline webkit-playsinline preload="none"></video>
                                                 </div>
                                             </a>
                                             <a href="https://dribbble.com/shots/9403747" target="_blank" class="work-tile dribbble-grid-item">
@@ -882,6 +887,8 @@ src="<%- previewSrcs[0] || '' %>"
                             </video>
                         </div>
                         <% }); %>
+                        <%# Held back until someone starts to use the page or opens this tab %>
+                        <script>window.folioHoldPictures(document.querySelectorAll('.playground-item img'));</script>
             </div>
         </div>
     </div>
@@ -1544,7 +1551,10 @@ src="<%- previewSrcs[0] || '' %>"
 
         const videoItems = document.querySelectorAll('.playground-item');
         // A hidden panel still intersects its own scroll root. Observe only while open.
+        const playgroundPictures = () => window.folioShowPictures(playgroundView);
+        window.folioTouched.then(() => setTimeout(playgroundPictures, 1500));
         const syncPlaygroundVideos = (active) => {
+            if (active) playgroundPictures();
             videoObserver.disconnect();
             mobileFocusObserver.disconnect();
             videoItems.forEach(item => {
