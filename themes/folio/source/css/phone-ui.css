@@ -80,7 +80,7 @@
   line-height: 1;
 }
 
-/* Hydration: the start page on the laptop. Gazpacho and Geist, only the letters it uses */
+/* Hydration: the start page in its frame. Gazpacho and Geist, only the letters it uses */
 @font-face { font-family: 'LandingSerif'; src: url('/images/work/hydration-ui/gz.woff2') format('woff2'); font-weight: 500; font-display: block; }
 @font-face { font-family: 'LandingSerif'; src: url('/images/work/hydration-ui/gz-i.woff2') format('woff2'); font-weight: 400; font-style: italic; font-display: block; }
 @font-face { font-family: 'LandingSans'; src: url('/images/work/hydration-ui/geist.woff2') format('woff2'); font-weight: 400 500; font-display: block; }

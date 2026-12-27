@@ -94,10 +94,15 @@ carousel:
   - light: /images/work/hydration_4.webp
     dark: /images/work/hydration_4_dark.webp
     home_caption: *ui
-  # Mobile screens on black iPhones, light blue, close-up. Figma "Portfolio thing", section "Hydration iPhone". Sources: HydrationProjects/portfolio-hydration-phones
+  # Mobile screens in Safari on black iPhones, light blue: pool and trade. Figma "Portfolio thing", section "Hydration iPhone". Sources: HydrationProjects/portfolio-hydration-phones
   - light: /images/work/hydration_11.webp
     dark: /images/work/hydration_11_dark.webp
     mobile: { light: /images/work/hydration_11_mobile.webp, dark: /images/work/hydration_11_mobile_dark.webp }
+    home_caption: *ui
+  # The other mobile screens, right after: strategies, open position, loops (only the first two in the square). They replace the flat hydration_looper_mobile pictures, which are still in source/images/work
+  - light: /images/work/hydration_10.webp
+    dark: /images/work/hydration_10_dark.webp
+    mobile: { light: /images/work/hydration_10_mobile.webp, dark: /images/work/hydration_10_mobile_dark.webp }
     home_caption: *ui
   - light: /images/work/hydration_looper_strategies.webp
     dark: /images/work/hydration_looper_strategies_dark.webp
@@ -112,31 +117,17 @@ carousel:
   - light: /images/work/hydration_looper_details.webp
     dark: /images/work/hydration_looper_details_dark.webp
     home_caption: *ui
-  - light: /images/work/hydration_looper_mobile.webp
-    dark: /images/work/hydration_looper_mobile_dark.webp
-    home_caption: *ui
-    # Project page shows these two side by side; the home carousel uses the single image above.
-    columns:
-      - light: /images/work/hydration_looper_mobile_1.webp
-        dark: /images/work/hydration_looper_mobile_1_dark.webp
-      - light: /images/work/hydration_looper_mobile_2.webp
-        dark: /images/work/hydration_looper_mobile_2_dark.webp
   - light: /images/work/hydration_2.webp
     dark: /images/work/hydration_2_dark.webp
-    home_caption: *ui
-  # Mobile screens on three black iPhones: pool, trade, wallet
-  - light: /images/work/hydration_10.webp
-    dark: /images/work/hydration_10_dark.webp
-    mobile: { light: /images/work/hydration_10_mobile.webp, dark: /images/work/hydration_10_mobile_dark.webp }
     home_caption: *ui
   - light: /images/work/hydration_3.webp
     dark: /images/work/hydration_3_dark.webp
     home_caption: *ui
-  # Landing page on an angled MacBook: loads as on hydration.net, then scrolls (js/phone-ui.js, scene laptop). Sources: HydrationProjects/portfolio-hydration-landing
+  # Landing page in a plain rounded frame: starts on the loading page (also the still picture), enters as on hydration.net, then scrolls (js/phone-ui.js, scene page). Sources: HydrationProjects/portfolio-hydration-landing
   - light: /images/work/hydration_12.webp
     dark: /images/work/hydration_12.webp
     mobile: { light: /images/work/hydration_12_mobile.webp, dark: /images/work/hydration_12_mobile.webp }
-    ui: laptop
+    ui: page
     image_scale: 1
     # Shown above the slide on the project page, and under both landing slides on the main page
     note: &landing
