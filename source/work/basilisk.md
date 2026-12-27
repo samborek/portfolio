@@ -19,17 +19,19 @@ carousel:
       title: "Built from the ground up"
       text: "I designed the <strong>exchange UI</strong> that let the team launch its first product after bootstrapping the project. I also built the <strong>design system</strong> and kept improving the interface, adding new subproducts and pages with our internal team and community feedback."
     home_caption: {}
+  # Mobile site in Safari on 3D iPhones, this one and basilisk_11 (HydrationProjects/portfolio-basilisk/phones). They replace the flat basilisk_mobile pictures, which are still in source/images/work
+  - light: /images/work/basilisk_10.webp
+    dark: /images/work/basilisk_10.webp
+    mobile: { light: /images/work/basilisk_10_mobile.webp, dark: /images/work/basilisk_10_mobile.webp }
   - /images/work/basilisk_3.webp
   - /images/work/basilisk_7.webp
   - /images/work/basilisk_8.webp
   - /images/work/basilisk_4.webp
   - /images/work/basilisk_9.webp
-  - light: /images/work/basilisk_mobile.webp
-    # Project page shows these two side by side; the home carousel uses the single image above.
-    columns:
-      - light: /images/work/basilisk_mobile_1.webp
-      - light: /images/work/basilisk_mobile_2.webp
   - /images/work/basilisk_2.webp
+  - light: /images/work/basilisk_11.webp
+    dark: /images/work/basilisk_11.webp
+    mobile: { light: /images/work/basilisk_11_mobile.webp, dark: /images/work/basilisk_11_mobile.webp }
   - /images/work/basilisk_5.webp
 intro: "Decentralized Exchange built on Kusama"
 client: GalacticCouncil

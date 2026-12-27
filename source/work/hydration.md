@@ -94,6 +94,11 @@ carousel:
   - light: /images/work/hydration_4.webp
     dark: /images/work/hydration_4_dark.webp
     home_caption: *ui
+  # Mobile screens on black iPhones, light blue, close-up. Figma "Portfolio thing", section "Hydration iPhone". Sources: HydrationProjects/portfolio-hydration-phones
+  - light: /images/work/hydration_11.webp
+    dark: /images/work/hydration_11_dark.webp
+    mobile: { light: /images/work/hydration_11_mobile.webp, dark: /images/work/hydration_11_mobile_dark.webp }
+    home_caption: *ui
   - light: /images/work/hydration_looper_strategies.webp
     dark: /images/work/hydration_looper_strategies_dark.webp
     home_caption: *ui
@@ -119,9 +124,31 @@ carousel:
   - light: /images/work/hydration_2.webp
     dark: /images/work/hydration_2_dark.webp
     home_caption: *ui
+  # Mobile screens on three black iPhones: pool, trade, wallet
+  - light: /images/work/hydration_10.webp
+    dark: /images/work/hydration_10_dark.webp
+    mobile: { light: /images/work/hydration_10_mobile.webp, dark: /images/work/hydration_10_mobile_dark.webp }
+    home_caption: *ui
   - light: /images/work/hydration_3.webp
     dark: /images/work/hydration_3_dark.webp
     home_caption: *ui
+  # Landing page on an angled MacBook: loads as on hydration.net, then scrolls (js/phone-ui.js, scene laptop). Sources: HydrationProjects/portfolio-hydration-landing
+  - light: /images/work/hydration_12.webp
+    dark: /images/work/hydration_12.webp
+    mobile: { light: /images/work/hydration_12_mobile.webp, dark: /images/work/hydration_12_mobile.webp }
+    ui: laptop
+    image_scale: 1
+    # Shown above the slide on the project page, and under both landing slides on the main page
+    note: &landing
+      title: "Landing page"
+      text: "Designed the new hydration.net, from the first load to the footer."
+  # Its other sections in two columns that drift past each other
+  - light: /images/work/hydration_13.webp
+    dark: /images/work/hydration_13.webp
+    mobile: { light: /images/work/hydration_13_mobile.webp, dark: /images/work/hydration_13_mobile.webp }
+    ui: columns
+    image_scale: 1
+    home_caption: *landing
   # Hidden: the still icons are now part of the moving ones below. Uncomment to bring the slide back.
   # - light: /images/work/hydration_6.jpg
   #   dark: /images/work/hydration_6_dark.jpg
