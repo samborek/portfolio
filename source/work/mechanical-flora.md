@@ -7,7 +7,7 @@ meta_description: "Personal 3D project where nature meets machine: each flower g
 layout: project
 category: 3D
 year: 2023
-order: 1.5
+order: 0.5
 cover: /images/work/flora/genesis.webp
 hero_image: /images/work/flora/genesis.webp
 # Drawn live by js/flora.js, no video. Each flower keeps the look and motion of its Spline scene.

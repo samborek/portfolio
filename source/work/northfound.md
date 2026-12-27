@@ -53,7 +53,7 @@ carousel:
     light: /images/work/northfound/wireframe-exact.webp
     alt: "Northfound mark in sky blue on navy"
     home_caption: *logo
-  - light: /images/work/northfound/in-use.webp
+  - light: /images/work/northfound/in-use-ice-cap.webp
   - live: northfound
     scene: versions
     light: /images/work/northfound/versions-exact.webp
