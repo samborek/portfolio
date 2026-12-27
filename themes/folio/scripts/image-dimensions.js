@@ -42,6 +42,17 @@ function readSize(file) {
       offset += 2 + buf.readUInt16BE(offset + 2);
     }
   }
+  // SVG: only when the root tag states its own width and height, so the reserved box matches what the browser draws anyway
+  const head = buf.toString('utf8', 0, Math.min(buf.length, 4096));
+  const svg = head.match(/<svg\b[^>]*>/i);
+  if (svg) {
+    const num = (name) => {
+      const m = svg[0].match(new RegExp('\\s' + name + '\\s*=\\s*["\']\\s*([\\d.]+)(px)?\\s*["\']'));
+      return m ? Math.round(parseFloat(m[1])) : 0;
+    };
+    const width = num('width'), height = num('height');
+    if (width && height) return { width, height };
+  }
   return null;
 }
 
@@ -53,7 +64,7 @@ hexo.extend.filter.register('after_render:html', function (html) {
     let size = null;
     let rel;
     try { rel = decodeURIComponent(src.split(/[?#]/)[0]); } catch (e) { rel = null; }
-    if (rel && /\.(png|jpe?g|webp|gif)$/i.test(rel)) {
+    if (rel && /\.(png|jpe?g|webp|gif|svg)$/i.test(rel)) {
       for (const root of roots) {
         const file = path.join(root, rel);
         if (!file.startsWith(root) || !fs.existsSync(file)) continue;

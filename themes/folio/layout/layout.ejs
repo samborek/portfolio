@@ -10,7 +10,9 @@
                 ? page.title + (page.category ? ' ' + page.category : '') + ' Product Design Case Study'
                 : page.title
         );
-        const metaTitle = pageTitle ? pageTitle + ' // ' + config.title : config.title;
+        // Search results show about 60 characters, so inner pages end with the name only and the project stays readable
+        const siteName = (config.title || '').split(' // ')[0];
+        const metaTitle = pageTitle ? pageTitle + ' // ' + siteName : config.title;
         const metaDescription = page.meta_description || page.description || page.solution || page.problem || page.intro || config.description;
         const metaKeywords = page.keywords || config.keywords;
         const metaImagePath = page.og_image || page.cover || page.hero_image || '/images/work/hydration_1.jpg';
@@ -221,9 +223,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no">
     <%# Tell the Pinterest browser extension not to put its "Save" button on our images %>
     <meta name="pinterest" content="nopin" description="Sorry, pinning is turned off for this site.">
-    <title>
-        <%= metaTitle %>
-    </title>
+    <title><%= metaTitle %></title>
     <meta name="description" content="<%= metaDescription %>">
     <meta name="keywords" content="<%= metaKeywords %>">
     <meta name="author" content="<%= config.author %>">

@@ -2,6 +2,8 @@
 updated: 2026-09-24
 title: Hydration
 short_title: Hydration
+# Search result snippet, under about 155 characters so it is not cut off
+meta_description: "New UI across every Hydration page, with a simpler approach and a stronger design system, so DeFi trading and lending feel consistent and clear."
 layout: project
 category: DeFi
 year: 2024

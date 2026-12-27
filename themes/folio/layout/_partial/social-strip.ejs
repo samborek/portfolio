@@ -8,7 +8,9 @@
         <% strip.items.forEach(function(item) { %>
             <div class="image-container">
                 <div class="image-skeleton"></div>
+                <% const srcset = strip_srcset(item.src); %>
                 <img src="<%- url_for(item.src) %>" alt="<%= item.alt %>" width="1016" height="1280"
+                    <% if (srcset) { %>srcset="<%- srcset %>" sizes="(max-width: 768px) 72vw, (max-width: 1023px) 30vw, 24rem" data-zoom-src="<%- url_for(item.src) %>"<% } %>
                     loading="lazy" decoding="async" draggable="false"
                     onload="this.parentElement.classList.add('loaded')">
             </div>

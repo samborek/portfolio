@@ -3,7 +3,7 @@ updated: 2026-06-02
 title: Offer
 layout: page
 meta_title: Product Design Offer
-meta_description: Product design, UI/UX, design systems, prototyping, visual direction, and design-to-development support for digital products, websites, mobile apps, and AI-assisted front-end work.
+meta_description: Product design, UI/UX, design systems, prototyping and design-to-code support for digital products, websites, mobile apps and AI-assisted front-end work.
 keywords: Product Design Offer, Product Designer for Hire, UI UX Design Services, Design Systems, Landing Page Design, Mobile App Design, Web App Design, Figma Prototyping, Design to Development
 ---
 

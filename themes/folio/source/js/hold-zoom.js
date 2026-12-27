@@ -29,7 +29,7 @@
     const isVideo = media.tagName === 'VIDEO';
     if (!isVideo || media.readyState < 2) {
       const img = new Image();
-      img.src = isVideo ? media.poster : media.currentSrc || media.src;
+      img.src = isVideo ? media.poster : media.dataset.zoomSrc || media.currentSrc || media.src; // zoomSrc: the full file when a smaller one is on screen
       img.alt = '';
       return { el: img, stop() {} };
     }

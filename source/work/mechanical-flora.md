@@ -2,6 +2,8 @@
 updated: 2026-12-25
 title: Mechanical Flora
 short_title: Mechanical Flora
+# Search result snippet, under about 155 characters so it is not cut off
+meta_description: "Personal 3D project where nature meets machine: each flower grows from one small part, a pleat, a pixel or a sliver of glass, until it feels alive."
 layout: project
 category: 3D
 year: 2023
