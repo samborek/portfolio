@@ -3632,3 +3632,9 @@
 
 /* Portfolio copy only: on wide screens the wallet crystal covered the card's text, so it stands higher */
 @media (min-width:1025px){.card-wallets .card-bg img{translate:4% -66%}}
+
+/* Portfolio copy only: the ice block with keys on Team & Permissions */
+.card-team .card-bg{display:block}
+.card-team .card-bg img{width:min(82%,312px);top:-8%;right:-9%;left:auto;transform:none}
+@media (max-width:1024px){.card-team .card-bg img{width:138px;top:-20px;right:-32px}}
+@media (max-width:640px){.card-team .card-bg img{width:86px;top:-10px;right:-18px}}

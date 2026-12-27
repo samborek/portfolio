@@ -224,7 +224,7 @@ src="<%- previewSrcs[0] || '' %>"
                                                                                 <% const isObject=typeof
                                                                                     imgUrl==='object' && imgUrl !==null;
                                                                                     const lightItem=isObject ?
-                                                                                    imgUrl.light : imgUrl; const
+                                                                                    (imgUrl.home_light || imgUrl.light) : imgUrl; const
                                                                                     darkItem=isObject ? imgUrl.dark :
                                                                                     null; const isJson=(lightItem &&
                                                                                     lightItem.endsWith('.json')); %>

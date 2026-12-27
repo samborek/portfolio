@@ -253,6 +253,8 @@
   --view-headline-tracking: -0.015em;
   --view-subhead-size: clamp(0.9375rem, 0.6vw + 0.8rem, var(--size-lg));
   --view-eyebrow-size: 0.8125rem;
+  /* Project pages: the description and the texts above the images */
+  --project-text-size: clamp(1rem, 1.25vw, 1.125rem);
   --top-nav-pill-height: 2.35rem;
   --top-nav-pill-py: 0.55rem;
   --top-nav-pill-px: 1.05rem;
@@ -1857,8 +1859,8 @@ html.entrance-running .index-page .sidebar-cta-wrapper {
   }
 }
 
-/* Not the small pictures inside the moving app screens (phone-ui.css) */
-.project-slide-item img:not(:where(.phone-ui *)) {
+/* Not the small pictures inside the moving app screens (phone-ui.css), nor the layers of the iPhone and laptop slides (nf-depth, nf-laptop) */
+.project-slide-item img:not(:where(.phone-ui *, .nf-depth *, .nf-laptop *)) {
   position: absolute;
   inset: 0;
   width: 100% !important;
@@ -5501,7 +5503,7 @@ img.is-retrying {
   color: var(--color-text-muted);
 }
 
-/* Top of a project page. Laptops: the title across the page, under it the text on the left and scope and credits on the right.
+/* Top of a project page. Laptops: the title across the page, under it the text and, close beside it, scope and credits.
    Smaller screens: one under the other. */
 .project-hero {
   display: grid;
@@ -5524,14 +5526,14 @@ img.is-retrying {
   }
 }
 
-/* Same large type as the texts above the images (.project-lede p), so the whole page reads in one size */
+/* Same type as the texts above the images (.project-lede p), so the whole page reads in one size */
 .project-page .project-body .hero-main > p {
   max-width: 34em;
   margin: 0 0 0.75em;
   font-family: var(--font-display);
-  font-size: clamp(1.1875rem, 1.7vw, 1.625rem);
+  font-size: var(--project-text-size);
   font-weight: 500;
-  line-height: 1.4;
+  line-height: 1.5;
   text-wrap: pretty;
 }
 
@@ -5572,7 +5574,7 @@ img.is-retrying {
 .project-page .project-body .hero-fact h2 {
   max-width: none;
   margin: 0;
-  font-size: 1.125rem;
+  font-size: 1rem;
   font-weight: 600;
   line-height: 1.4;
   letter-spacing: 0;
@@ -5581,7 +5583,7 @@ img.is-retrying {
 .project-page .project-body .hero-fact p {
   max-width: 26rem;
   margin: 0;
-  font-size: 1rem;
+  font-size: 0.9375rem;
   text-wrap: pretty;
 }
 
@@ -5592,8 +5594,8 @@ img.is-retrying {
 
 @media (min-width: 1024px) {
   .project-hero {
-    grid-template-columns: minmax(0, 1fr) 18rem;
-    column-gap: 4rem;
+    grid-template-columns: minmax(0, 38.25rem) 18rem; /* as wide as the text gets, so scope and credits stand right next to it */
+    column-gap: clamp(3rem, 5vw, 6rem);
   }
 
   .hero-title {
@@ -5602,7 +5604,7 @@ img.is-retrying {
   }
 
   .hero-facts {
-    padding-top: 0.5625rem; /* first heading level with the summary line */
+    padding-top: 0.125rem; /* first heading level with the summary line */
   }
 
   /* Room for it here: the text lines up with its heading, the icon stands alone on the left */
@@ -7862,7 +7864,7 @@ a:hover {
   color: var(--color-text-muted);
 }
 
-/* Small title and one large text above a slide or the social posts */
+/* Small title and one text above a slide or the social posts */
 .project-lede {
   padding: 5rem 0 3rem;
 }
@@ -7879,9 +7881,9 @@ a:hover {
   margin: 0;
   max-width: 34em;
   font-family: var(--font-display);
-  font-size: clamp(1.1875rem, 1.7vw, 1.625rem);
+  font-size: var(--project-text-size);
   font-weight: 500;
-  line-height: 1.4;
+  line-height: 1.5;
   color: var(--color-text-muted);
   text-wrap: balance;
 }
@@ -8602,6 +8604,61 @@ a:hover {
   width: 100%;
   height: 100%;
 }
+/* iPhones between ice and mountains: every picture is a layer of its own */
+.nf-depth {
+  position: absolute;
+  inset: 0;
+}
+.project-slide-item .nf-depth {
+  transform: scale(var(--carousel-image-scale, 1.05)); /* as the still picture there, so the switch isn't visible */
+}
+.image-container .nf-stage .nf-depth img {
+  position: absolute;
+  z-index: 0; /* the order in the page decides, mist included */
+  inset: auto;
+  max-width: none;
+  height: auto !important; /* pictures in a slide are otherwise stretched to fill it */
+  object-fit: fill;
+  opacity: 1;
+  filter: none;
+  transition: none;
+  transform: translate(-50%, -50%);
+  will-change: transform;
+}
+.nf-depth i {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  background: linear-gradient(180deg, #eaf6fb00 55%, rgba(234, 246, 251, 0.9) 100%);
+}
+/* Two logo cards next to each other, the page shows between them */
+:root .image-container.image-container--northfound[data-northfound='pair'][data-live] {
+  --carousel-image-scale: 1; /* the still picture sits exactly under the live cards */
+  background: none !important; /* no loading shine between the cards */
+  animation: none !important;
+}
+.nf-pair {
+  display: flex;
+  gap: 0.98cqw;
+  height: 100%;
+  border-radius: inherit;
+}
+.nf-pair > div {
+  flex: 1278 1 0;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  background: var(--card);
+  border-radius: inherit;
+}
+.nf-pair > div + div {
+  flex-grow: 750;
+}
+.nf-pair svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
 .nf-colours {
   display: flex;
   height: 100%;
@@ -8661,9 +8718,54 @@ a:hover {
   transform-origin: 0 0;
   pointer-events: none;
 }
+/* The landing page on a laptop in ice: still picture, page, ice on top */
+.nf-laptop {
+  position: absolute;
+  inset: 0;
+}
+.project-slide-item .nf-laptop {
+  transform: scale(var(--carousel-image-scale, 1.05)); /* as the still picture there */
+}
+.nf-screen {
+  position: absolute;
+  top: 0;
+  left: 0;
+  background: #e8f8ff;
+  transform-origin: 0 0;
+}
+.image-container .nf-stage .nf-laptop img {
+  position: absolute;
+  inset: auto;
+  z-index: 1;
+  max-width: none;
+  object-fit: fill;
+  opacity: 1;
+  filter: none;
+  transition: none;
+  transform: none;
+}
+.image-container[data-northfound='laptop'] > picture img {
+  object-position: 54% 50%;
+}
 @media (max-width: 768px) {
   .project-image-stack > .image-container--northfound {
     aspect-ratio: 1 !important;
+  }
+  .project-image-stack > .image-container--northfound[data-northfound='laptop'] {
+    aspect-ratio: 4 / 3 !important; /* square would cut the laptop */
+  }
+  .project-image-stack > .image-container--northfound[data-northfound='pair'] {
+    aspect-ratio: 4 / 5 !important;
+  }
+  .nf-pair {
+    flex-direction: column;
+    gap: var(--space-sm, 0.75rem);
+  }
+  .nf-pair > div {
+    flex-grow: 1;
+  }
+  .nf-pair > div + div {
+    flex-grow: 2;
   }
   .nf-colours {
     flex-direction: column;

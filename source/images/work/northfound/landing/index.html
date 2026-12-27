@@ -46,7 +46,7 @@
       }
     }
   </style>
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=4">
 </head>
 <body data-version="v2">
 
@@ -362,7 +362,7 @@
 
           <div class="card card-team">
             <div class="card-bg" aria-hidden="true">
-              <img src="assets/featureRocks/global.webp" alt="" loading="lazy">
+              <img src="assets/featureRocks/team.webp" alt="" loading="lazy">
             </div>
             <svg class="card-icon" viewBox="0 0 31 31" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
               <path d="M29.45 18.6965V21.3121C29.45 22.5969 28.4098 23.6371 27.125 23.6371H23.0042C23.0393 23.4506 23.0562 23.2532 23.0562 23.0559V19.5684C23.0562 17.8125 22.4459 16.1621 21.3997 14.8601C21.8816 14.4653 22.4338 14.1626 23.0381 13.9761C22.0148 13.4469 21.3113 12.3777 21.3113 11.1401C21.3113 9.37333 22.7414 7.94336 24.508 7.94336C26.2748 7.94336 27.7047 9.37348 27.7047 11.1401C27.7047 12.3777 27.0012 13.4481 25.9779 13.9761C27.9893 14.6033 29.4484 16.4815 29.4484 18.6965L29.45 18.6965Z" fill="#003A56"/>
@@ -838,17 +838,17 @@
     var navDelay = 0.02;
     var badgeDelay = 0.08;
     var lineDelay = isMobile ? 0.15 : 0.2;
-    var subtextDelay = isMobile ? 0.27 : 0.3;
-    var waitlistDelay = isMobile ? 0.33 : 0.34;
-    var statsDelay = isMobile ? 0.4 : 0.39;
-    var dashUiLoadDelay = isMobile ? 0.56 : 0.48;
+    var subtextDelay = isMobile ? 0.32 : 0.42;
+    var waitlistDelay = isMobile ? 0.42 : 0.54;
+    var statsDelay = isMobile ? 0.54 : 0.39;
+    var dashUiLoadDelay = isMobile ? 0.62 : 0.6;
     var rocksDelay = isMobile ? 0.6 : 0.54;
 
     gsap.set(h1, { opacity: 1 });
     gsap.set('.hero-left .badge', { opacity: 0, y: isMobile ? 8 : 11, filter: 'blur(5px)' });
     gsap.set(lines, { opacity: 0, filter: isMobile ? 'blur(6px)' : 'blur(10px)', y: isMobile ? 12 : 16 });
     gsap.set('.hero-left .subtext', { opacity: 0, y: isMobile ? 8 : 10, filter: 'blur(4px)' });
-    gsap.set('.hero-left .waitlist-form', { opacity: 0, y: isMobile ? 8 : 9, filter: 'blur(3px)' });
+    gsap.set('.hero-left .waitlist-form-shell, .hero-left .waitlist-status', { opacity: 0, y: isMobile ? 10 : 14, filter: 'blur(6px)' });
     gsap.set('.hero-right .hero-stat', { opacity: 0, y: isMobile ? 10 : 15 });
     gsap.set('.hero-dashboard', { opacity: 0, y: isMobile ? 22 : 28, filter: isMobile ? 'blur(6px)' : 'blur(8px)' });
 
@@ -863,8 +863,8 @@
         duration: isMobile ? 0.42 : 0.62,
         stagger: lineStagger,
       }, lineDelay)
-      .to('.hero-left .subtext', { opacity: 1, y: 0, filter: 'blur(0px)', duration: isMobile ? 0.26 : 0.36 }, subtextDelay)
-      .to('.hero-left .waitlist-form', { opacity: 1, y: 0, filter: 'blur(0px)', duration: isMobile ? 0.28 : 0.34 }, waitlistDelay)
+      .to('.hero-left .subtext', { opacity: 1, y: 0, filter: 'blur(0px)', duration: isMobile ? 0.36 : 0.54 }, subtextDelay)
+      .to('.hero-left .waitlist-form-shell, .hero-left .waitlist-status', { opacity: 1, y: 0, filter: 'blur(0px)', duration: isMobile ? 0.4 : 0.58, stagger: isMobile ? 0.08 : 0.1 }, waitlistDelay)
       .to(
         '.hero-right .hero-stat',
         { opacity: 1, y: 0, duration: isMobile ? 0.4 : 0.62, stagger: isMobile ? 0.08 : 0.1 },

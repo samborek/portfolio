@@ -142,7 +142,8 @@
                             <% } else { %>
                                 <%# mobile: optional square versions for phones %>
                                 <% const mobileItem = (isObject && item.mobile) || null; %>
-                                <div class="image-container<%= mobileItem ? ' image-container--mobile-square' : '' %>"<% if (isObject && item.ui && item.image_scale) { %> style="--carousel-image-scale:<%= item.image_scale %>"<% } %>>
+                                <%# ratio: a picture longer than 16:9, shown whole. home_light: what the main page slider shows instead %>
+                                <div class="image-container<%= mobileItem ? ' image-container--mobile-square' : '' %>"<% if (isObject && item.ui && item.image_scale) { %> style="--carousel-image-scale:<%= item.image_scale %>"<% } else if (isObject && item.ratio) { %> style="aspect-ratio:<%= item.ratio %>"<% } %>>
                                     <div class="image-skeleton"></div>
                                     <% if (page.blur) { %>
                                         <div class="image-placeholder"
