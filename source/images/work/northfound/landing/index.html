@@ -1,0 +1,1372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Northfound — The operating system for your business treasury</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta name="robots" content="noindex">
+  <script>
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  </script>
+  <script>document.documentElement.classList.add('nf-rocks-defer');</script>
+  <style>
+    html.nf-rocks-defer .hero .hero-rock-stage {
+      opacity: 0;
+    }
+    html.nf-rocks-defer .hero .hero-dashboard {
+      opacity: 0;
+    }
+    html.nf-rocks-defer .hero > nav .hero-nav-pad {
+      opacity: 0;
+    }
+    html.nf-rocks-defer .hero-left .badge,
+    html.nf-rocks-defer .hero-left .headline,
+    html.nf-rocks-defer .hero-left .subtext,
+    html.nf-rocks-defer .hero-left .waitlist-form,
+    html.nf-rocks-defer .hero-right .hero-stat {
+      opacity: 0;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html.nf-rocks-defer .hero .hero-rock-stage {
+        opacity: 1;
+      }
+      html.nf-rocks-defer .hero .hero-dashboard {
+        opacity: 1;
+      }
+      html.nf-rocks-defer .hero > nav .hero-nav-pad {
+        opacity: 1;
+      }
+      html.nf-rocks-defer .hero-left .badge,
+      html.nf-rocks-defer .hero-left .headline,
+      html.nf-rocks-defer .hero-left .subtext,
+      html.nf-rocks-defer .hero-left .waitlist-form,
+      html.nf-rocks-defer .hero-right .hero-stat {
+        opacity: 1;
+      }
+    }
+  </style>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-version="v2">
+
+
+  <section class="hero">
+    <div class="hero-bg" aria-hidden="true">
+      <div class="hero-rock-stage">
+        <picture>
+          <source srcset="assets/rock-left.webp" type="image/webp">
+          <img src="assets/rock-left.webp" class="hero-rock hero-rock--left" alt="" decoding="async" width="1024" height="998">
+        </picture>
+      </div>
+      <div class="hero-rock-stage">
+        <picture>
+          <source srcset="assets/rock-right.webp" type="image/webp">
+          <img src="assets/rock-right.webp" class="hero-rock hero-rock--right" alt="" decoding="async" width="1024" height="710">
+        </picture>
+      </div>
+    </div>
+
+    <nav>
+      <div class="hero-nav-pad">
+      <div class="hero-nav-inner">
+      <a href="#" class="logo" aria-label="Northfound home">
+        <svg width="132" height="25" viewBox="0 0 132 25" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M18.5957 21.25C11.841 21.25 8.116 16.927 6.34277 10.3096V21.25H0V3.75H18.5957V21.25ZM6.03711 4.54199C6.03533 4.5514 5.70667 6.28528 5.11719 6.875C4.52976 7.46242 2.80607 7.79175 2.78418 7.7959C2.81046 7.80089 4.53045 8.12921 5.11719 8.71582C5.70266 9.30129 6.03082 11.0157 6.03711 11.0488C6.04233 11.0213 6.37156 9.30227 6.95801 8.71582C7.54604 8.12803 9.2718 7.79954 9.29102 7.7959C9.27854 7.79354 7.54706 7.46405 6.95801 6.875C6.36688 6.28374 6.03711 4.54199 6.03711 4.54199Z" fill="#131313"/>
+          <path d="M28.0251 19V6.60623H29.9019L35.9394 13.7769C36.081 13.9422 36.2168 14.1133 36.3466 14.2904C36.4883 14.4556 36.624 14.6268 36.7538 14.8038C36.7184 14.5441 36.6948 14.2373 36.683 13.8831C36.6712 13.5172 36.6653 13.1513 36.6653 12.7854V6.60623H38.9316V19H37.3204L31.0527 11.546C30.9111 11.3808 30.7694 11.2155 30.6278 11.0503C30.4979 10.8732 30.3681 10.6962 30.2383 10.5191C30.2737 10.7788 30.2973 11.0916 30.3091 11.4575C30.3209 11.8116 30.3268 12.1716 30.3268 12.5375V19H28.0251ZM45.2492 19.2302C44.305 19.2302 43.461 19.0118 42.7174 18.5751C41.9738 18.1383 41.3895 17.56 40.9645 16.8399C40.5514 16.1081 40.3449 15.2996 40.3449 14.4143C40.3449 13.529 40.5514 12.7205 40.9645 11.9887C41.3895 11.2568 41.9738 10.6726 42.7174 10.2358C43.461 9.7991 44.305 9.58074 45.2492 9.58074C46.2053 9.58074 47.0493 9.7991 47.7811 10.2358C48.5247 10.6726 49.1031 11.2568 49.5162 11.9887C49.9412 12.7205 50.1536 13.529 50.1536 14.4143C50.1536 15.2996 49.9412 16.1081 49.5162 16.8399C49.1031 17.56 48.5247 18.1383 47.7811 18.5751C47.0493 19.0118 46.2053 19.2302 45.2492 19.2302ZM45.2492 17.0524C45.7568 17.0524 46.1994 16.9344 46.5772 16.6983C46.9549 16.4504 47.2441 16.1258 47.4447 15.7245C47.6572 15.3232 47.7634 14.8864 47.7634 14.4143C47.7634 13.9304 47.6572 13.4877 47.4447 13.0864C47.2441 12.6851 46.9549 12.3664 46.5772 12.1303C46.1994 11.8824 45.7568 11.7585 45.2492 11.7585C44.7417 11.7585 44.2991 11.8824 43.9213 12.1303C43.5436 12.3664 43.2485 12.6851 43.0361 13.0864C42.8354 13.4877 42.7351 13.9304 42.7351 14.4143C42.7351 14.8864 42.8354 15.3232 43.0361 15.7245C43.2485 16.1258 43.5436 16.4504 43.9213 16.6983C44.2991 16.9344 44.7417 17.0524 45.2492 17.0524ZM51.3886 19V9.7932H53.708V11.546C53.8614 10.885 54.1742 10.3834 54.6464 10.0411C55.1185 9.68697 55.7559 9.53352 56.5586 9.58074V11.8293H56.2222C55.5376 11.8293 54.9592 12.0477 54.487 12.4844C54.0149 12.9212 53.7788 13.5231 53.7788 14.2904V19H51.3886ZM61.2263 19C60.3174 19 59.621 18.7757 59.137 18.3272C58.6531 17.8787 58.4111 17.1527 58.4111 16.1494V11.8293H57.1186V9.7932H58.4111V7.93414L60.8014 7.68626V9.7932H62.7489V11.8293H60.8014V16.0255C60.8014 16.5921 61.0492 16.8754 61.545 16.8754H62.5365V19H61.2263ZM63.725 19V6.07507H66.1152V11.068C66.6109 10.0765 67.5375 9.58074 68.8949 9.58074C69.5559 9.58074 70.152 9.73418 70.6832 10.0411C71.2143 10.348 71.6334 10.7847 71.9403 11.3513C72.2471 11.9178 72.4006 12.5907 72.4006 13.3697V19H70.0104V13.954C70.0104 13.1513 69.8274 12.5729 69.4615 12.2188C69.0956 11.8529 68.6175 11.67 68.0274 11.67C67.5198 11.67 67.0713 11.8529 66.6818 12.2188C66.304 12.5729 66.1152 13.1513 66.1152 13.954V19H63.725ZM74.4131 19V11.8293H73.1206V9.7932H74.4131V9.17351C74.4131 8.24103 74.6904 7.4915 75.2452 6.92493C75.8 6.35836 76.5436 6.07507 77.4761 6.07507H78.4676V8.11119H77.8479C77.1515 8.11119 76.8033 8.4771 76.8033 9.20892V9.7932H78.6801V11.8293H76.8033V19H74.4131ZM83.7585 19.2302C82.8142 19.2302 81.9702 19.0118 81.2266 18.5751C80.483 18.1383 79.8987 17.56 79.4738 16.8399C79.0606 16.1081 78.8541 15.2996 78.8541 14.4143C78.8541 13.529 79.0606 12.7205 79.4738 11.9887C79.8987 11.2568 80.483 10.6726 81.2266 10.2358C81.9702 9.7991 82.8142 9.58074 83.7585 9.58074C84.7145 9.58074 85.5585 9.7991 86.2903 10.2358C87.034 10.6726 87.6123 11.2568 88.0255 11.9887C88.4504 12.7205 88.6628 13.529 88.6628 14.4143C88.6628 15.2996 88.4504 16.1081 88.0255 16.8399C87.6123 17.56 87.034 18.1383 86.2903 18.5751C85.5585 19.0118 84.7145 19.2302 83.7585 19.2302ZM83.7585 17.0524C84.266 17.0524 84.7086 16.9344 85.0864 16.6983C85.4641 16.4504 85.7533 16.1258 85.9539 15.7245C86.1664 15.3232 86.2726 14.8864 86.2726 14.4143C86.2726 13.9304 86.1664 13.4877 85.9539 13.0864C85.7533 12.6851 85.4641 12.3664 85.0864 12.1303C84.7086 11.8824 84.266 11.7585 83.7585 11.7585C83.2509 11.7585 82.8083 11.8824 82.4306 12.1303C82.0528 12.3664 81.7577 12.6851 81.5453 13.0864C81.3446 13.4877 81.2443 13.9304 81.2443 14.4143C81.2443 14.8864 81.3446 15.3232 81.5453 15.7245C81.7577 16.1258 82.0528 16.4504 82.4306 16.6983C82.8083 16.9344 83.2509 17.0524 83.7585 17.0524ZM93.3149 19.2125C92.6539 19.2125 92.0579 19.059 91.5267 18.7521C90.9955 18.4452 90.5765 18.0085 90.2696 17.4419C89.9627 16.8636 89.8093 16.1907 89.8093 15.4235V9.7932H92.1995V14.8392C92.1995 15.6301 92.3588 16.2085 92.6775 16.5744C92.9962 16.9403 93.4507 17.1232 94.0409 17.1232C94.5484 17.1232 94.991 16.9403 95.3688 16.5744C95.7583 16.2085 95.953 15.6301 95.953 14.8392V9.7932H98.3433V19H96.0239V17.619C95.7996 18.1501 95.4691 18.5515 95.0324 18.8229C94.6074 19.0826 94.035 19.2125 93.3149 19.2125ZM99.9304 19V9.7932H102.285V11.1388C102.769 10.1001 103.708 9.58074 105.1 9.58074C105.761 9.58074 106.357 9.73418 106.889 10.0411C107.42 10.348 107.839 10.7847 108.146 11.3513C108.453 11.9178 108.606 12.5907 108.606 13.3697V19H106.216V13.954C106.216 13.1513 106.033 12.5729 105.667 12.2188C105.301 11.8529 104.823 11.67 104.233 11.67C103.725 11.67 103.277 11.8529 102.887 12.2188C102.509 12.5729 102.321 13.1513 102.321 13.954V19H99.9304ZM114.315 19.2302C113.477 19.2302 112.709 19.0177 112.013 18.5928C111.328 18.156 110.78 17.5777 110.366 16.8576C109.965 16.1258 109.764 15.3173 109.764 14.432C109.764 13.771 109.883 13.1513 110.119 12.5729C110.355 11.9828 110.679 11.4693 111.092 11.0326C111.506 10.584 111.984 10.2358 112.527 9.98796C113.081 9.72828 113.677 9.59844 114.315 9.59844C115.106 9.59844 115.725 9.74599 116.174 10.0411C116.622 10.3362 116.971 10.7257 117.218 11.2096V6.07507H119.609V19H117.289V17.495C117.041 18.0144 116.687 18.4334 116.227 18.7521C115.778 19.0708 115.141 19.2302 114.315 19.2302ZM114.704 17.0701C115.235 17.0701 115.69 16.9521 116.068 16.716C116.457 16.4681 116.758 16.1435 116.971 15.7422C117.183 15.3409 117.289 14.9042 117.289 14.432C117.289 13.9481 117.183 13.5054 116.971 13.1041C116.758 12.7028 116.457 12.3782 116.068 12.1303C115.69 11.8824 115.235 11.7585 114.704 11.7585C114.197 11.7585 113.748 11.8824 113.359 12.1303C112.981 12.3664 112.686 12.6851 112.473 13.0864C112.261 13.4877 112.155 13.9304 112.155 14.4143C112.155 14.8746 112.261 15.3114 112.473 15.7245C112.686 16.1258 112.981 16.4504 113.359 16.6983C113.748 16.9462 114.197 17.0701 114.704 17.0701Z" fill="#131313"/>
+        </svg>
+      </a>
+      <div class="nav-buttons">
+        <a href="#" class="nav-btn-outline" aria-label="Book a demo">
+          <svg class="nav-btn-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M8 2v4M16 2v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            <rect x="3" y="6" width="18" height="16" rx="2" stroke="currentColor" stroke-width="2"/>
+            <path d="M3 11h18" stroke="currentColor" stroke-width="2"/>
+          </svg>
+          <span class="nav-btn-label">Book a demo</span>
+        </a>
+      </div>
+      </div>
+      </div>
+    </nav>
+
+    <div class="hero-inner">
+      <div class="hero-container">
+        <div class="hero-top">
+          <div class="hero-left">
+            <div class="badge">
+              <div class="badge-dot"></div>
+              <span class="badge-text">Now in private beta</span>
+            </div>
+
+            <h1 class="headline">The operating system for your business treasury</h1>
+
+            <p class="subtext">
+              Earn yield on idle cash, send global payments, swap assets, and
+              monitor everything in one non-custodial platform built for serious businesses.
+            </p>
+
+            <div id="hero-waitlist" class="waitlist-form waitlist-form--hero" data-waitlist-form data-state="idle">
+              <form class="waitlist-form-shell" autocomplete="off" novalidate data-form-type="other">
+                <label class="sr-only" for="hero-waitlist-email">Email address</label>
+                <input
+                  id="hero-waitlist-email"
+                  class="waitlist-input"
+                  name="waitlist_contact"
+                  type="text"
+                  inputmode="email"
+                  autocomplete="off"
+                  autocapitalize="none"
+                  autocorrect="off"
+                  spellcheck="false"
+                  data-lpignore="true"
+                  data-1p-ignore="true"
+                  data-bwignore="true"
+                  placeholder="Email address"
+                  required
+                >
+                <button type="submit" class="waitlist-submit">Join waitlist</button>
+              </form>
+              <p class="waitlist-status" aria-live="polite">
+                <span class="waitlist-state waitlist-state--idle">We will email you when the next slots open.</span>
+                <span class="waitlist-state waitlist-state--saving">Saving your spot...</span>
+                <span class="waitlist-state waitlist-state--success">You are on the list. We will be in touch soon.</span>
+                <span class="waitlist-state waitlist-state--error">Enter a valid email address.</span>
+              </p>
+            </div>
+          </div>
+
+          <div class="hero-right">
+            <ul class="hero-stats" role="list">
+              <li class="hero-stat hero-stat--lead">
+                <div class="hero-stat-inner">
+                  <span class="stat-value">12%</span>
+                  <span class="stat-label">Max vault APY</span>
+                </div>
+              </li>
+              <li class="hero-stat">
+                <div class="hero-stat-inner">
+                  <span class="stat-value">3 chains</span>
+                  <span class="stat-label stat-label--full">Ethereum, Solana, Polkadot</span>
+                  <span class="stat-label stat-label--compact">ETH, SOL, DOT</span>
+                </div>
+              </li>
+              <li class="hero-stat">
+                <div class="hero-stat-inner">
+                  <span class="stat-value">&lt; 30s</span>
+                  <span class="stat-label">Onboarding time</span>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="hero-dashboard">
+          <article class="dash-ui" aria-label="Northfound treasury dashboard preview">
+            <aside class="dash-sidebar">
+              <div class="dash-sidebar-head">
+                <div class="dash-brand">
+                  <svg class="dash-brand-mark" viewBox="0 0 19 18" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <path d="M18.596 17.5C11.841 17.5 8.116 13.177 6.343 6.56V17.5H0V0H18.596V17.5ZM6.299 0.567C6.299 0.567 6.013 2.081 5.5 2.595C4.99 3.105 3.491 3.39 3.473 3.394C3.484 3.396 4.988 3.682 5.5 4.193C6.013 4.707 6.299 6.221 6.299 6.221C6.299 6.221 6.585 4.707 7.099 4.193C7.608 3.684 9.103 3.398 9.125 3.394C9.098 3.388 7.608 3.103 7.099 2.595C6.585 2.081 6.299 0.567 6.299 0.567Z" fill="#000"/>
+                  </svg>
+                  <div class="dash-brand-text">
+                    <span class="dash-brand-name">Northfound</span>
+                    <span class="dash-brand-sub">Treasury</span>
+                  </div>
+                </div>
+              </div>
+              <nav class="dash-nav" aria-label="Sidebar">
+                <div class="dash-nav-group">
+                  <div class="dash-nav-label">Overview</div>
+                  <span class="dash-nav-item is-active"><span class="dash-nav-icon" aria-hidden="true">◉</span><span class="dash-nav-item-label">Dashboard</span></span>
+                  <span class="dash-nav-item"><span class="dash-nav-icon" aria-hidden="true">◈</span><span class="dash-nav-item-label">Positions</span></span>
+                  <span class="dash-nav-item"><span class="dash-nav-icon" aria-hidden="true">⇄</span><span class="dash-nav-item-label">Transactions</span></span>
+                </div>
+                <div class="dash-nav-group">
+                  <div class="dash-nav-label">Trade</div>
+                  <span class="dash-nav-item"><span class="dash-nav-icon" aria-hidden="true">◎</span><span class="dash-nav-item-label">Vaults</span></span>
+                  <span class="dash-nav-item"><span class="dash-nav-icon" aria-hidden="true">⇌</span><span class="dash-nav-item-label">Swap</span></span>
+                  <span class="dash-nav-item is-muted"><span class="dash-nav-icon" aria-hidden="true">◇</span><span class="dash-nav-item-row"><span class="dash-nav-item-label">Commodities</span><span class="dash-soon">Soon</span></span></span>
+                  <span class="dash-nav-item is-muted dash-nav-item--tall"><span class="dash-nav-icon" aria-hidden="true">◈</span><span class="dash-nav-item-row"><span class="dash-nav-item-label dash-nav-item-label--multiline">Prediction Markets</span><span class="dash-soon">Soon</span></span></span>
+                  <span class="dash-nav-item"><span class="dash-nav-icon" aria-hidden="true">⇌</span><span class="dash-nav-item-label">FOREX</span></span>
+                </div>
+                <div class="dash-nav-group">
+                  <div class="dash-nav-label">Transact</div>
+                  <span class="dash-nav-item"><span class="dash-nav-icon" aria-hidden="true">▤</span><span class="dash-nav-item-label">Banking</span></span>
+                  <span class="dash-nav-item"><span class="dash-nav-icon" aria-hidden="true">⬡</span><span class="dash-nav-item-label">On-chain</span></span>
+                  <span class="dash-nav-item"><span class="dash-nav-icon" aria-hidden="true">▣</span><span class="dash-nav-item-label">Cards</span></span>
+                </div>
+                <div class="dash-nav-group">
+                  <div class="dash-nav-label">Management</div>
+                  <span class="dash-nav-item"><span class="dash-nav-icon" aria-hidden="true">◻</span><span class="dash-nav-item-label">Team</span></span>
+                  <span class="dash-nav-item"><span class="dash-nav-icon" aria-hidden="true">◎</span><span class="dash-nav-item-label">Settings</span></span>
+                </div>
+              </nav>
+              <div class="dash-sidebar-foot">
+                <div class="dash-user">
+                  <div class="dash-user-avatar" aria-hidden="true">T</div>
+                  <div class="dash-user-meta">
+                    <div class="dash-user-name">Turnkey User</div>
+                    <div class="dash-user-role">Session</div>
+                  </div>
+                  <div class="dash-user-theme" aria-hidden="true">☾</div>
+                </div>
+              </div>
+            </aside>
+            <div class="dash-main">
+              <div class="dash-main-inner">
+                <header class="dash-header">
+                  <div>
+                    <div class="dash-portfolio-label">Total portfolio value</div>
+                    <div class="dash-portfolio-value">$5,124,840.42</div>
+                    <div class="dash-portfolio-meta">
+                      <span class="dash-pill">+12.4% this month</span>
+                      <span class="dash-sync">Last sync: Apr 15, 2026 · 10:45 AM UTC</span>
+                    </div>
+                  </div>
+                  <span class="dash-btn">Export Report</span>
+                </header>
+                <div class="dash-kpis">
+                  <div class="dash-kpi">
+                    <div class="dash-kpi-head">
+                      <span class="dash-kpi-label">Monthly P&amp;L</span>
+                      <span class="dash-kpi-icon">↗</span>
+                    </div>
+                    <div class="dash-kpi-value">+$424,840</div>
+                    <div class="dash-kpi-sub pos">+9.0% vs prior month</div>
+                  </div>
+                  <div class="dash-kpi">
+                    <div class="dash-kpi-head">
+                      <span class="dash-kpi-label">Unrealized P&amp;L</span>
+                      <span class="dash-kpi-icon">◈</span>
+                    </div>
+                    <div class="dash-kpi-value">+$118,200</div>
+                    <div class="dash-kpi-sub muted">Open positions</div>
+                  </div>
+                  <div class="dash-kpi">
+                    <div class="dash-kpi-head">
+                      <span class="dash-kpi-label">Realized P&amp;L</span>
+                      <span class="dash-kpi-icon">✓</span>
+                    </div>
+                    <div class="dash-kpi-value">+$306,640</div>
+                    <div class="dash-kpi-sub pos">Closed this month</div>
+                  </div>
+                  <div class="dash-kpi">
+                    <div class="dash-kpi-head">
+                      <span class="dash-kpi-label">Excess liquidity</span>
+                      <span class="dash-kpi-icon">◎</span>
+                    </div>
+                    <div class="dash-kpi-value">$1,240,000</div>
+                    <div class="dash-kpi-sub muted">Available to deploy</div>
+                  </div>
+                </div>
+                <div class="dash-grid">
+                  <div class="dash-card">
+                    <div class="dash-card-title">Portfolio performance (P&amp;L)</div>
+                    <p class="dash-chart-hint">Net of all fees and gas · All accounts</p>
+                    <div class="dash-chart-tabs">
+                      <span class="dash-chart-tab">1D</span>
+                      <span class="dash-chart-tab">1W</span>
+                      <span class="dash-chart-tab is-active">1M</span>
+                      <span class="dash-chart-tab">1Y</span>
+                      <span class="dash-chart-tab">ALL</span>
+                    </div>
+                    <svg class="dash-chart-svg" viewBox="0 0 400 90" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                      <defs>
+                        <linearGradient id="dashChartFill" x1="0" y1="0" x2="0" y2="1">
+                          <stop offset="0%" stop-color="#5ec876" stop-opacity="0.22"/>
+                          <stop offset="100%" stop-color="#5ec876" stop-opacity="0"/>
+                        </linearGradient>
+                      </defs>
+                      <polygon fill="url(#dashChartFill)" points="0,80 36.364,70 72.727,76 109.091,50 145.455,60 181.818,40 218.182,44 254.545,20 290.909,24 327.273,10 363.636,16 400,0 400,80"/>
+                      <polyline fill="none" stroke="#5ec876" stroke-width="2" stroke-linejoin="round" points="0,80 36.364,70 72.727,76 109.091,50 145.455,60 181.818,40 218.182,44 254.545,20 290.909,24 327.273,10 363.636,16 400,0"/>
+                    </svg>
+                    <div class="dash-chart-labels">
+                      <span>Apr</span><span>May</span><span>Jun</span><span>Jul</span><span>Aug</span><span>Sep</span><span>Oct</span><span>Nov</span><span>Dec</span><span>Jan</span><span>Feb</span><span>Mar</span>
+                    </div>
+                  </div>
+                  <div class="dash-card">
+                    <div class="dash-card-title">Asset breakdown</div>
+                    <p class="dash-donut-hint">By category</p>
+                    <div class="dash-donut-row">
+                      <svg class="dash-donut-svg" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <circle cx="40" cy="40" r="28" fill="none" stroke="#2563eb" stroke-width="13" stroke-dasharray="80 100" stroke-linecap="round" transform="rotate(-90 40 40)"/>
+                        <circle cx="40" cy="40" r="28" fill="none" stroke="#0ea5e9" stroke-width="13" stroke-dasharray="62 100" stroke-linecap="round" transform="rotate(199 40 40)"/>
+                        <circle cx="40" cy="40" r="28" fill="none" stroke="#6366f1" stroke-width="13" stroke-dasharray="18 100" stroke-linecap="round" transform="rotate(122 40 40)"/>
+                        <circle cx="40" cy="40" r="28" fill="none" stroke="#7dd3fc" stroke-width="13" stroke-dasharray="16 100" stroke-linecap="round" transform="rotate(87 40 40)"/>
+                      </svg>
+                      <div class="dash-legend">
+                        <div class="dash-legend-item"><span class="dash-dot" style="background:#2563eb"></span><span class="dash-legend-label">Vaults</span><span class="dash-legend-pct">45%</span></div>
+                        <div class="dash-legend-item"><span class="dash-dot" style="background:#0ea5e9"></span><span class="dash-legend-label">DeFi yield</span><span class="dash-legend-pct">35%</span></div>
+                        <div class="dash-legend-item"><span class="dash-dot" style="background:#6366f1"></span><span class="dash-legend-label">Spot crypto</span><span class="dash-legend-pct">10%</span></div>
+                        <div class="dash-legend-item"><span class="dash-dot" style="background:#7dd3fc"></span><span class="dash-legend-label">Cash</span><span class="dash-legend-pct">10%</span></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="features-wrapper">
+    <div class="features-card">
+      <div class="features-inner">
+        <div class="features-left">
+          <div class="section-header-headline">
+            <p class="features-label">Platform capabilities</p>
+            <h2 class="features-heading">Everything your treasury needs</h2>
+          </div>
+          <p class="features-desc">One platform for every move your money makes.<br> From stablecoin yield to SWIFT wires, with self-custody and team controls built in.</p>
+        </div>
+
+        <div class="cards">
+
+          <div class="card card-vault">
+            <div class="card-bg" aria-hidden="true">
+              <img src="assets/featureRocks/vault.webp" alt="" loading="lazy">
+            </div>
+            <img src="icons/vault-icon.svg" class="card-icon" alt="">
+            <div class="card-body">
+              <div class="card-title">DeFi Yield<br> Vaults</div>
+              <div class="card-desc">Earn up to 12% APY on stablecoins. One-click deployment into Aave, Morpho, and Hydration — with real-time yield tracking.</div>
+            </div>
+          </div>
+
+          <div class="card card-forex span-2">
+            <div class="card-bg" aria-hidden="true">
+              <img class="forex-rock-1" src="assets/featureRocks/forex-1.webp" alt="" loading="lazy">
+              <img class="forex-rock-2" src="assets/featureRocks/forex-2.webp" alt="" loading="lazy">
+            </div>
+            <img src="icons/forex.svg" class="card-icon" alt="">
+            <div class="card-body">
+              <div class="card-title">FOREX<br> Exchange</div>
+              <div class="card-desc">Exchange between 8+ currencies at institutional mid-market rates. T+1 SWIFT settlement or instant internal transfers.</div>
+            </div>
+          </div>
+
+          <div class="card card-global span-2">
+            <div class="card-bg" aria-hidden="true">
+              <img class="global-rock-1" src="assets/featureRocks/global1.webp" alt="" loading="lazy">
+              <img class="global-rock-2" src="assets/featureRocks/global2.webp" alt="" loading="lazy">
+            </div>
+            <img src="icons/global.svg" class="card-icon" alt="">
+            <div class="card-body">
+              <div class="card-title">Global Payments</div>
+              <div class="card-desc">Send SEPA, ACH, and SWIFT wire transfers from one interface. Fully KYB-verified, with per-payment confirmation and audit trail.</div>
+            </div>
+          </div>
+
+          <div class="card card-team">
+            <div class="card-bg" aria-hidden="true">
+              <img src="assets/featureRocks/global.webp" alt="" loading="lazy">
+            </div>
+            <svg class="card-icon" viewBox="0 0 31 31" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M29.45 18.6965V21.3121C29.45 22.5969 28.4098 23.6371 27.125 23.6371H23.0042C23.0393 23.4506 23.0562 23.2532 23.0562 23.0559V19.5684C23.0562 17.8125 22.4459 16.1621 21.3997 14.8601C21.8816 14.4653 22.4338 14.1626 23.0381 13.9761C22.0148 13.4469 21.3113 12.3777 21.3113 11.1401C21.3113 9.37333 22.7414 7.94336 24.508 7.94336C26.2748 7.94336 27.7047 9.37348 27.7047 11.1401C27.7047 12.3777 27.0012 13.4481 25.9779 13.9761C27.9893 14.6033 29.4484 16.4815 29.4484 18.6965L29.45 18.6965Z" fill="#003A56"/>
+              <path d="M7.94356 19.5683V23.0558C7.94356 23.2532 7.96052 23.4506 7.99564 23.6371H3.8748C2.59001 23.6371 1.5498 22.5969 1.5498 21.3121V18.6965C1.5498 16.4817 3.00897 14.6048 5.02025 13.9761C3.99701 13.4469 3.29346 12.3777 3.29346 11.1401C3.29346 9.37333 4.72358 7.94336 6.49018 7.94336C8.25678 7.94336 9.6869 9.37348 9.6869 11.1401C9.6869 12.3777 8.98336 13.4481 7.96011 13.9761C8.56436 14.1626 9.11656 14.4641 9.59852 14.8601C8.55227 16.1618 7.94194 17.8123 7.94194 19.5684L7.94356 19.5683Z" fill="#003A56"/>
+              <path d="M17.1591 13.3998C18.5783 12.764 19.5688 11.3424 19.5688 9.68691C19.5688 7.43941 17.7476 5.61816 15.5001 5.61816C13.2526 5.61816 11.4313 7.43941 11.4313 9.68691C11.4313 11.3423 12.4219 12.7639 13.8411 13.3998C11.1165 14.1312 9.10645 16.6123 9.10645 19.5682V23.0557C9.10645 24.3393 10.1479 25.3807 11.4314 25.3807H19.5689C20.8525 25.3807 21.8939 24.3393 21.8939 23.0557V19.5682C21.8939 16.6123 19.8847 14.1311 17.1591 13.3998Z" fill="#003A56"/>
+            </svg>
+            <div class="card-body">
+              <div class="card-title">Team<br> &amp; Permissions</div>
+              <div class="card-desc">Invite team members with fine-grained roles — Admin, Operator, and Viewer. Multi-device passkey management with session control.</div>
+            </div>
+          </div>
+
+          <div class="card card-swap">
+            <div class="card-bg" aria-hidden="true">
+              <img src="assets/featureRocks/swap.webp" alt="" loading="lazy">
+            </div>
+            <img src="icons/swap-icon.svg" class="card-icon" alt="">
+            <div class="card-body">
+              <div class="card-title">Swap<br> at best price</div>
+              <div class="card-desc">Token swaps routed through Uniswap v3 and aggregators. Live pricing, configurable slippage, and instant confirmation.</div>
+            </div>
+          </div>
+
+          <div class="card card-wallets span-2">
+            <div class="card-bg" aria-hidden="true">
+              <img src="assets/featureRocks/wallets.webp" alt="" loading="lazy">
+            </div>
+            <svg class="card-icon" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M25.1878 15.5002H26.1566C26.6894 15.5002 27.1253 15.0642 27.1253 14.5314V9.68765C27.1253 9.15483 26.6894 8.7189 26.1566 8.7189H23.3956L21.4581 6.7814H24.2191C24.7519 6.7814 25.1878 6.34548 25.1878 5.81265C25.1878 5.27983 24.7519 4.8439 24.2191 4.8439H19.5207L14.9674 0.290625C14.5799 -0.096875 13.9987 -0.096875 13.6112 0.290625L9.05789 4.8439H2.90625C1.30783 4.8439 0 6.15173 0 7.75015V26.1564C0 26.6892 0.435922 27.1252 0.96875 27.1252H26.1563C26.6891 27.1252 27.125 26.6892 27.125 26.1564V20.3439C27.125 19.8111 26.6891 19.3752 26.1563 19.3752H25.1875C24.1219 19.3752 23.25 18.5033 23.25 17.4377C23.25 16.372 24.1222 15.5002 25.1878 15.5002ZM5.1832 8.7189H2.90662C2.37379 8.7189 1.93787 8.28298 1.93787 7.75015C1.93787 7.21733 2.37379 6.7814 2.90662 6.7814H7.12076L5.1832 8.7189ZM7.8957 8.7189L14.2895 2.32516L20.6832 8.7189H7.8957Z" fill="#003A56"/>
+            </svg>
+            <div class="card-body">
+              <div class="card-title">Self-Custody Wallets</div>
+              <div class="card-desc">Non-custodial MPC wallets on Ethereum, Solana, and Polkadot.<br>No seed phrases. Signed with passkey biometrics.</div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section class="roadmap-band" id="roadmap" aria-label="Roadmap">
+    <div class="roadmap-inner" id="roadmap-inner">
+
+      <!-- Path SVG: absolutely positioned, spans full inner height alongside items -->
+      <div class="roadmap-svg-wrap" aria-hidden="true">
+          <svg id="roadmap-svg" class="roadmap-svg" viewBox="0 0 239 849" preserveAspectRatio="xMidYMin meet" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Base path: always visible, light -->
+            <path class="rpath-base" d="M29.9677 0C27.9487 3.36195 24.5838 5.37912 21.2189 5.37912L7.75937 6.05151C1.02958 8.06868 -0.316379 13.4478 2.37554 19.4993L5.06745 32.9471L10.4513 38.9986L17.1811 41.6882L18.527 47.7397L16.5081 52.4465L18.527 59.1704L16.5081 61.8599L18.527 66.5667V70.601L21.8919 75.9801L22.5649 80.6869L20.546 86.066L22.5649 91.4451L17.854 96.1518L14.4892 103.548L7.08638 109.6C6.41341 115.651 13.1432 121.703 25.2568 126.409L36.6975 135.823L42.7543 137.84L52.176 142.547L59.5787 143.892H68.3274L75.0572 147.254C80.4411 158.684 88.5168 162.718 96.5926 154.65L99.9575 157.339L102.649 163.391V166.753L105.341 171.46C106.687 179.528 108.033 180.873 114.763 178.183L126.204 172.804L134.279 168.77L149.085 160.029L151.777 159.357L166.582 168.098C170.62 170.787 172.639 176.839 175.331 183.563L179.369 192.304L186.099 198.355L192.829 210.458C194.847 215.837 195.52 219.199 191.483 223.906L193.501 230.63L196.866 233.319L198.885 238.026L206.288 245.423H207.634V251.474C208.98 255.508 213.018 257.526 218.402 258.87L221.094 261.56L223.113 269.629L227.15 275.68L229.842 287.111L237.245 292.49V297.869L235.899 305.265L236.572 316.696L233.88 324.092L235.226 335.523C237.245 344.936 235.899 346.953 231.861 350.315L230.515 360.401L222.44 365.78L217.056 372.504L213.691 379.901L204.942 393.348L202.923 404.107L187.445 413.52C183.407 416.882 183.407 420.244 186.772 426.968V433.02L184.753 436.381V442.433L180.715 453.864L182.734 463.277L184.753 465.967L189.464 480.087L195.52 490.845L200.231 494.879L203.596 505.638L200.231 512.362L199.558 524.465L203.596 532.533L204.942 539.257L201.577 546.654L203.596 556.067C198.212 558.757 190.137 566.825 176.004 574.894C168.601 578.928 165.236 591.704 158.507 600.445L149.758 599.772L149.085 614.565L140.336 621.289L136.971 626.668L134.952 635.409L136.298 641.461L137.644 650.202L145.72 655.581L146.393 661.632L145.047 671.046L145.72 675.752L149.758 678.442L145.72 685.838C147.739 690.545 156.488 691.217 163.217 688.528L165.236 689.873V695.924L161.871 710.044C163.217 715.423 169.947 717.441 178.696 719.458L179.369 723.492L178.696 731.561C179.369 737.612 182.061 740.302 188.791 739.63L192.156 747.026L204.942 761.146L210.326 770.56L219.075 783.335L221.094 790.731L222.44 792.076V800.145L223.786 805.524L220.421 819.644L213.691 827.04L213.018 841.161L211.672 849.229"/>
+            <!-- Fill path: dark, animated via stroke-dashoffset -->
+            <path id="rpath-fill" class="rpath-fill" d="M29.9677 0C27.9487 3.36195 24.5838 5.37912 21.2189 5.37912L7.75937 6.05151C1.02958 8.06868 -0.316379 13.4478 2.37554 19.4993L5.06745 32.9471L10.4513 38.9986L17.1811 41.6882L18.527 47.7397L16.5081 52.4465L18.527 59.1704L16.5081 61.8599L18.527 66.5667V70.601L21.8919 75.9801L22.5649 80.6869L20.546 86.066L22.5649 91.4451L17.854 96.1518L14.4892 103.548L7.08638 109.6C6.41341 115.651 13.1432 121.703 25.2568 126.409L36.6975 135.823L42.7543 137.84L52.176 142.547L59.5787 143.892H68.3274L75.0572 147.254C80.4411 158.684 88.5168 162.718 96.5926 154.65L99.9575 157.339L102.649 163.391V166.753L105.341 171.46C106.687 179.528 108.033 180.873 114.763 178.183L126.204 172.804L134.279 168.77L149.085 160.029L151.777 159.357L166.582 168.098C170.62 170.787 172.639 176.839 175.331 183.563L179.369 192.304L186.099 198.355L192.829 210.458C194.847 215.837 195.52 219.199 191.483 223.906L193.501 230.63L196.866 233.319L198.885 238.026L206.288 245.423H207.634V251.474C208.98 255.508 213.018 257.526 218.402 258.87L221.094 261.56L223.113 269.629L227.15 275.68L229.842 287.111L237.245 292.49V297.869L235.899 305.265L236.572 316.696L233.88 324.092L235.226 335.523C237.245 344.936 235.899 346.953 231.861 350.315L230.515 360.401L222.44 365.78L217.056 372.504L213.691 379.901L204.942 393.348L202.923 404.107L187.445 413.52C183.407 416.882 183.407 420.244 186.772 426.968V433.02L184.753 436.381V442.433L180.715 453.864L182.734 463.277L184.753 465.967L189.464 480.087L195.52 490.845L200.231 494.879L203.596 505.638L200.231 512.362L199.558 524.465L203.596 532.533L204.942 539.257L201.577 546.654L203.596 556.067C198.212 558.757 190.137 566.825 176.004 574.894C168.601 578.928 165.236 591.704 158.507 600.445L149.758 599.772L149.085 614.565L140.336 621.289L136.971 626.668L134.952 635.409L136.298 641.461L137.644 650.202L145.72 655.581L146.393 661.632L145.047 671.046L145.72 675.752L149.758 678.442L145.72 685.838C147.739 690.545 156.488 691.217 163.217 688.528L165.236 689.873V695.924L161.871 710.044C163.217 715.423 169.947 717.441 178.696 719.458L179.369 723.492L178.696 731.561C179.369 737.612 182.061 740.302 188.791 739.63L192.156 747.026L204.942 761.146L210.326 770.56L219.075 783.335L221.094 790.731L222.44 792.076V800.145L223.786 805.524L220.421 819.644L213.691 827.04L213.018 841.161L211.672 849.229"/>
+            <!-- Tent marker: positioned by JS at path start -->
+            <g id="roadmap-tent" opacity="0">
+              <path fill="#B8D6E4" fill-rule="evenodd" d="m69.766 29.828c0.19922-0.003906 0.42578 0.078125 0.59375 0.1875s0.30078 0.25391 0.375 0.4375c7.1602 11.871 14.406 22.816 22.094 34.25 0.14844 0.21875 0.20703 0.49219 0.15625 0.75s-0.1875 0.47656-0.40625 0.625-0.49219 0.20703-0.75 0.15625-0.51172-0.1875-0.65625-0.40625c-1.5078-2.2461-2.9883-4.4688-4.4688-6.6875v10.031c0 0.26172-0.097656 0.50391-0.28125 0.6875s-0.45703 0.3125-0.71875 0.3125h-71.594c-0.26172 0-0.53516-0.12891-0.71875-0.3125s-0.28125-0.42578-0.28125-0.6875v-10.062l-4.25 6.6562c-0.14062 0.22656-0.36719 0.37891-0.625 0.4375-0.12891 0.027344-0.27734 0.054687-0.40625 0.03125s-0.26172-0.085937-0.375-0.15625c-0.22266-0.14453-0.38281-0.36719-0.4375-0.625-0.027344-0.12891-0.023437-0.27734 0-0.40625s0.082031-0.26562 0.15625-0.375l21.938-34.25c0.085937-0.19531 0.21875-0.36328 0.40625-0.46875 0.011719-0.007813 0.046875 0.007813 0.0625 0 0.003906-0.003906-0.003906-0.03125 0-0.03125 0.13672-0.070313 0.28516-0.089844 0.4375-0.09375 0.054687 0 0.10156-0.007813 0.15625 0zm1 4.5625v33.781h13.938v-11.875c0-0.050781-0.007813-0.10938 0-0.15625-4.7461-7.1484-9.3711-14.289-13.938-21.75zm-2 0.03125l-6.0938 10.125-7.8125 12.969v10.656h13.906zm-15.906 22.875h-37.75v10.875h37.75v-10.781c-0.003906-0.03125 0-0.0625 0-0.09375z"/>
+            </g>
+
+            <!-- Mountain marker: positioned by JS at path end -->
+            <g id="roadmap-mountain" opacity="0">
+              <path fill="#B8D6E4" d="M104.959 42.1524L100.328 38.5541L97.2412 33.4135L99.8137 32.3854L97.2412 27.2449L92.0962 22.1043L86.9511 16.4497L85.4076 18.5059L79.7481 23.6465L77.1756 19.02L64.8275 2.05622L63.7985 0L62.255 2.57027L53.5084 12.8514L48.3634 12.3373L45.7908 15.4216L43.2183 21.5903L33.9573 25.7027L26.2397 26.7308H25.2107L23.1527 24.1605L23.6672 26.7308L21.0947 21.5903L23.6672 24.1605L25.2107 26.7308L23.1527 24.1605L21.0947 21.5903L10.2901 37.0119L5.65954 42.1524L4.63053 46.2649L0.514503 48.8351L0 51.4054L5.14504 48.8351L8.23206 44.2087L12.8626 41.1243L14.9206 34.4416L23.1527 23.1324L28.2977 26.7308H33.9573L28.8122 30.8432L23.1527 38.5541V41.1243L33.4427 33.4135L27.7832 42.1524L22.6382 49.3492L28.2977 46.2649L36.5298 38.5541L41.6748 28.787L46.8198 24.1605L48.3634 29.3011L50.9359 18.5059L54.0229 19.02L56.0809 28.787L57.1099 21.5903L59.6824 18.5059L64.8275 16.4497L66.371 13.8795L63.7985 12.8514V3.08432L80.2626 23.1324L77.6901 28.787L68.9435 35.9838L59.6824 49.3492L64.313 47.293L67.4 41.1243L75.1176 34.4416L80.2626 33.4135L84.8931 29.3011L85.4076 33.4135L87.9802 24.1605L90.5527 23.6465L100.843 38.5541L104.959 42.1524Z"/>
+            </g>
+            <!-- Dots: JS will call getPointAtLength to position exactly on path -->
+            <circle class="rdot" data-idx="0" cx="18" cy="60" r="4"/>
+            <circle class="rdot" data-idx="1" cx="195" cy="181" r="4"/>
+            <circle class="rdot" data-idx="2" cx="234" cy="302" r="4"/>
+            <circle class="rdot" data-idx="3" cx="183" cy="423" r="4"/>
+            <circle class="rdot" data-idx="4" cx="201" cy="544" r="4"/>
+            <circle class="rdot" data-idx="5" cx="146" cy="665" r="4"/>
+            <circle class="rdot" data-idx="6" cx="219" cy="786" r="4"/>
+          </svg>
+        </div>
+
+      <!-- Straight line path (tablet / mobile) -->
+      <div class="roadmap-line-wrap" aria-hidden="true">
+        <svg id="roadmap-line-svg" class="roadmap-line-svg" viewBox="0 0 24 1000" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <line class="rline-base" x1="12" y1="0" x2="12" y2="1000" />
+          <line id="rline-fill" class="rline-fill" x1="12" y1="0" x2="12" y2="1000" />
+          <g id="roadmap-tent-line" opacity="0">
+            <path fill="#B8D6E4" fill-rule="evenodd" d="m69.766 29.828c0.19922-0.003906 0.42578 0.078125 0.59375 0.1875s0.30078 0.25391 0.375 0.4375c7.1602 11.871 14.406 22.816 22.094 34.25 0.14844 0.21875 0.20703 0.49219 0.15625 0.75s-0.1875 0.47656-0.40625 0.625-0.49219 0.20703-0.75 0.15625-0.51172-0.1875-0.65625-0.40625c-1.5078-2.2461-2.9883-4.4688-4.4688-6.6875v10.031c0 0.26172-0.097656 0.50391-0.28125 0.6875s-0.45703 0.3125-0.71875 0.3125h-71.594c-0.26172 0-0.53516-0.12891-0.71875-0.3125s-0.28125-0.42578-0.28125-0.6875v-10.062l-4.25 6.6562c-0.14062 0.22656-0.36719 0.37891-0.625 0.4375-0.12891 0.027344-0.27734 0.054687-0.40625 0.03125s-0.26172-0.085937-0.375-0.15625c-0.22266-0.14453-0.38281-0.36719-0.4375-0.625-0.027344-0.12891-0.023437-0.27734 0-0.40625s0.082031-0.26562 0.15625-0.375l21.938-34.25c0.085937-0.19531 0.21875-0.36328 0.40625-0.46875 0.011719-0.007813 0.046875 0.007813 0.0625 0 0.003906-0.003906-0.003906-0.03125 0-0.03125 0.13672-0.070313 0.28516-0.089844 0.4375-0.09375 0.054687 0 0.10156-0.007813 0.15625 0zm1 4.5625v33.781h13.938v-11.875c0-0.050781-0.007813-0.10938 0-0.15625-4.7461-7.1484-9.3711-14.289-13.938-21.75zm-2 0.03125l-6.0938 10.125-7.8125 12.969v10.656h13.906zm-15.906 22.875h-37.75v10.875h37.75v-10.781c-0.003906-0.03125 0-0.0625 0-0.09375z"/>
+          </g>
+          <g id="roadmap-mountain-line" opacity="0">
+            <path fill="#B8D6E4" d="M104.959 42.1524L100.328 38.5541L97.2412 33.4135L99.8137 32.3854L97.2412 27.2449L92.0962 22.1043L86.9511 16.4497L85.4076 18.5059L79.7481 23.6465L77.1756 19.02L64.8275 2.05622L63.7985 0L62.255 2.57027L53.5084 12.8514L48.3634 12.3373L45.7908 15.4216L43.2183 21.5903L33.9573 25.7027L26.2397 26.7308H25.2107L23.1527 24.1605L23.6672 26.7308L21.0947 21.5903L23.6672 24.1605L25.2107 26.7308L23.1527 24.1605L21.0947 21.5903L10.2901 37.0119L5.65954 42.1524L4.63053 46.2649L0.514503 48.8351L0 51.4054L5.14504 48.8351L8.23206 44.2087L12.8626 41.1243L14.9206 34.4416L23.1527 23.1324L28.2977 26.7308H33.9573L28.8122 30.8432L23.1527 38.5541V41.1243L33.4427 33.4135L27.7832 42.1524L22.6382 49.3492L28.2977 46.2649L36.5298 38.5541L41.6748 28.787L46.8198 24.1605L48.3634 29.3011L50.9359 18.5059L54.0229 19.02L56.0809 28.787L57.1099 21.5903L59.6824 18.5059L64.8275 16.4497L66.371 13.8795L63.7985 12.8514V3.08432L80.2626 23.1324L77.6901 28.787L68.9435 35.9838L59.6824 49.3492L64.313 47.293L67.4 41.1243L75.1176 34.4416L80.2626 33.4135L84.8931 29.3011L85.4076 33.4135L87.9802 24.1605L90.5527 23.6465L100.843 38.5541L104.959 42.1524Z"/>
+          </g>
+          <circle class="rdot-line" data-idx="0" cx="12" cy="50" r="5"/>
+          <circle class="rdot-line" data-idx="1" cx="12" cy="200" r="5"/>
+          <circle class="rdot-line" data-idx="2" cx="12" cy="350" r="5"/>
+          <circle class="rdot-line" data-idx="3" cx="12" cy="500" r="5"/>
+          <circle class="rdot-line" data-idx="4" cx="12" cy="650" r="5"/>
+          <circle class="rdot-line" data-idx="5" cx="12" cy="800" r="5"/>
+          <circle class="rdot-line" data-idx="6" cx="12" cy="950" r="5"/>
+        </svg>
+      </div>
+
+      <!-- Left: sticky text column -->
+      <div class="roadmap-left">
+        <p class="roadmap-kicker">Coming next</p>
+        <h2 class="roadmap-title">What's on<br>the roadmap</h2>
+        <p class="roadmap-intro">Each stop adds a new treasury capability, moving from broader asset exposure to stronger automation and controls.</p>
+      </div>
+
+      <!-- Right: milestone list -->
+      <div class="roadmap-right" id="roadmap-right">
+        <article class="roadmap-item" data-idx="0">
+          <img class="roadmap-item-icon" src="assets/roadmapIcons/commodities.svg" alt="">
+          <div class="roadmap-item-body">
+            <div class="roadmap-item-meta"><span>Q3 2026</span></div>
+            <h3 class="roadmap-item-title">Commodities</h3>
+            <p class="roadmap-item-desc">Gain treasury exposure to gold, silver, and energy via tokenised products.</p>
+          </div>
+        </article>
+        <article class="roadmap-item" data-idx="1">
+          <img class="roadmap-item-icon" src="assets/roadmapIcons/prediction.svg" alt="">
+          <div class="roadmap-item-body">
+            <div class="roadmap-item-meta"><span>Q3 2026</span></div>
+            <h3 class="roadmap-item-title">Prediction Markets</h3>
+            <p class="roadmap-item-desc">Allocate to on-chain prediction markets as an uncorrelated yield source.</p>
+          </div>
+        </article>
+        <article class="roadmap-item" data-idx="2">
+          <img class="roadmap-item-icon" src="assets/roadmapIcons/cards.svg" alt="">
+          <div class="roadmap-item-body">
+            <div class="roadmap-item-meta"><span>Q3 2026</span></div>
+            <h3 class="roadmap-item-title">Employee Expense Cards</h3>
+            <p class="roadmap-item-desc">Issue virtual cards with per-card spending limits, merchant controls, and real-time receipts.</p>
+          </div>
+        </article>
+        <article class="roadmap-item" data-idx="3">
+          <img class="roadmap-item-icon" src="assets/roadmapIcons/strategies.svg" alt="">
+          <div class="roadmap-item-body">
+            <div class="roadmap-item-meta"><span>Q4 2026</span></div>
+            <h3 class="roadmap-item-title">Automated Strategies</h3>
+            <p class="roadmap-item-desc">Rules-based rebalancing: auto-deploy excess cash into best-yield vaults.</p>
+          </div>
+        </article>
+        <article class="roadmap-item" data-idx="4">
+          <img class="roadmap-item-icon" src="assets/roadmapIcons/protocols.svg" alt="">
+          <div class="roadmap-item-body">
+            <div class="roadmap-item-meta"><span>Q4 2026</span></div>
+            <h3 class="roadmap-item-title">More DeFi Protocols</h3>
+            <p class="roadmap-item-desc">Expanding to Compound, Sky (formerly MakerDAO DSR), and Curve.</p>
+          </div>
+        </article>
+        <article class="roadmap-item" data-idx="5">
+          <img class="roadmap-item-icon" src="assets/roadmapIcons/accouting-integrations.svg" alt="">
+          <div class="roadmap-item-body">
+            <div class="roadmap-item-meta"><span>Q4 2026</span></div>
+            <h3 class="roadmap-item-title">Accounting Integrations</h3>
+            <p class="roadmap-item-desc">Native sync with QuickBooks, Xero, and NetSuite — every transaction auto-categorised.</p>
+          </div>
+        </article>
+        <article class="roadmap-item" data-idx="6">
+          <img class="roadmap-item-icon" src="assets/roadmapIcons/controls.svg" alt="">
+          <div class="roadmap-item-body">
+            <div class="roadmap-item-meta"><span>Q1 2027</span></div>
+            <h3 class="roadmap-item-title">Role-Based Access Controls</h3>
+            <p class="roadmap-item-desc">Granular permissions per action type — require dual approval for large transfers.</p>
+          </div>
+        </article>
+      </div>
+
+    </div>
+  </section>
+
+  
+
+  <footer class="site-footer" aria-label="Footer">
+    <div class="site-footer-mountains is-left" aria-hidden="true">
+      <img src="assets/leftMt.webp" alt="" decoding="async">
+    </div>
+    <div class="site-footer-mountains is-right" aria-hidden="true">
+      <img src="assets/righMt.webp" alt="" decoding="async">
+    </div>
+    <div class="site-footer-inner">
+      <div class="site-footer-upper">
+        <div class="site-footer-cta">
+          <div class="site-footer-cta-copy">
+            <p class="site-footer-kicker">Get started today</p>
+            <h2 class="site-footer-cta-title">Ready to put your<br>treasury to work?</h2>
+            <p class="site-footer-cta-subtitle">
+              Set up your account in under a minute. No seed phrases. No banks. Just your passkey.
+            </p>
+          </div>
+          <div class="waitlist-form waitlist-form--footer" data-waitlist-form data-state="idle">
+            <form class="waitlist-form-shell" autocomplete="off" novalidate data-form-type="other">
+              <label class="sr-only" for="footer-waitlist-email">Email address</label>
+              <input
+                id="footer-waitlist-email"
+                class="waitlist-input"
+                name="waitlist_contact"
+                type="text"
+                inputmode="email"
+                autocomplete="off"
+                autocapitalize="none"
+                autocorrect="off"
+                spellcheck="false"
+                data-lpignore="true"
+                data-1p-ignore="true"
+                data-bwignore="true"
+                placeholder="Email address"
+                required
+              >
+              <button type="submit" class="waitlist-submit">Join waitlist</button>
+            </form>
+            <p class="waitlist-status" aria-live="polite">
+              <span class="waitlist-state waitlist-state--idle">We will email you when the next slots open.</span>
+              <span class="waitlist-state waitlist-state--saving">Saving your spot...</span>
+              <span class="waitlist-state waitlist-state--success">You are on the list. We will be in touch soon.</span>
+              <span class="waitlist-state waitlist-state--error">Enter a valid email address.</span>
+            </p>
+          </div>
+        </div>
+
+        <div class="site-footer-visual" aria-hidden="true">
+          <img src="assets/iceAxeCrack.webp" alt="">
+        </div>
+      </div>
+    </div>
+
+    <div class="site-footer-bottom">
+      <div class="site-footer-inner">
+        <div class="site-footer-brand">
+          <a href="#" class="site-footer-logo" aria-label="Northfound home">
+            <img src="assets/footer-logo-mark.svg" alt="">
+            <span>Northfound</span>
+          </a>
+          <p class="site-footer-meta">A modern operating system for business treasuries.</p>
+        </div>
+        <nav class="site-footer-links" aria-label="Footer links">
+          <a href="#" rel="noopener">Book a demo</a>
+          <a href="#" rel="noopener">Log in</a>
+          <a href="#" rel="noopener">Privacy</a>
+          <a href="#" rel="noopener">Terms</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+(function () {
+  var featuresCard = document.querySelector('.features-card');
+  var roadmapKicker = document.querySelector('.roadmap-kicker');
+  var siteFooter = document.querySelector('.site-footer');
+  var root = document.documentElement;
+  if (!featuresCard) return;
+
+  var reduce =
+    window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var mqFeaturesMobile =
+    window.matchMedia && window.matchMedia('(max-width: 768px)');
+
+  /** 0..1 — card settles from stretched / square-cornered toward final layout while scrolling into view */
+  function featuresSettleT() {
+    var vh = window.innerHeight || 1;
+    var top = featuresCard.getBoundingClientRect().top;
+    /* Match prior view-timeline intent: easing window as section enters viewport */
+    var bandStart = vh * 0.92;
+    var bandEnd = vh * 0.34;
+    var t = (bandStart - top) / (bandStart - bandEnd);
+    return Math.max(0, Math.min(1, t));
+  }
+
+  function applyFeaturesCardSettle() {
+    if (reduce) {
+      featuresCard.style.removeProperty('transform');
+      featuresCard.style.removeProperty('border-radius');
+      return;
+    }
+    var t = featuresSettleT();
+    var mobile = mqFeaturesMobile && mqFeaturesMobile.matches;
+    var sx = mobile ? 1.05 + (1 - 1.05) * t : 1.09 + (1 - 1.09) * t;
+    var sy = mobile ? 1.02 + (1 - 1.02) * t : 1.04 + (1 - 1.04) * t;
+    var radius = 26 * t;
+    featuresCard.style.transform =
+      'scaleX(' +
+      sx +
+      ') scaleY(' +
+      sy +
+      ') translateZ(0)';
+    featuresCard.style.borderRadius = radius + 'px';
+  }
+
+  function blendChannel(a, b, t) {
+    return Math.round(a + (b - a) * t);
+  }
+
+  function setSurfaceBlend(t) {
+    t = Math.max(0, Math.min(1, t));
+    /* Keep a consistent tinted surface; don't fade to pure white near roadmap. */
+    var r = blendChannel(0xe8, 0xe8, t);
+    var g = blendChannel(0xf8, 0xf8, t);
+    var b = blendChannel(0xff, 0xff, t);
+    var hex =
+      '#' +
+      [r, g, b]
+        .map(function (x) {
+          return ('0' + x.toString(16)).slice(-2);
+        })
+        .join('');
+    root.style.setProperty('--surface-blend', hex);
+  }
+
+  function computeT() {
+    if (!roadmapKicker) return 0;
+    var vh = window.innerHeight || 1;
+    var refY = vh * 0.42;
+    var cardB = featuresCard.getBoundingClientRect().bottom;
+    var kickT = roadmapKicker.getBoundingClientRect().top;
+    var span = kickT - cardB;
+    if (span < 12) {
+      return kickT < refY ? 1 : 0;
+    }
+    return (refY - cardB) / span;
+  }
+
+  var scheduled = false;
+  function onScrollOrResize() {
+    if (scheduled) return;
+    scheduled = true;
+    requestAnimationFrame(function () {
+      scheduled = false;
+      // Footer reveal (makes the "slides out from under roadmap" effect visible)
+      if (siteFooter && !reduce) {
+        var vh2 = window.innerHeight || 1;
+        var top2 = siteFooter.getBoundingClientRect().top;
+        var start2 = vh2 * 0.92;
+        var end2 = vh2 * 0.46;
+        var t2 = (start2 - top2) / (start2 - end2);
+        t2 = Math.max(0, Math.min(1, t2));
+        siteFooter.style.setProperty('--footer-reveal-t', t2.toFixed(4));
+        // Footer drift stays inside the clipped footer paint boundary, so it can't widen the page.
+        var ctaPy = (1 - t2) * 14;
+        var visualPy = (1 - t2) * 26;
+        var visualPx = (1 - t2) * 10;
+        siteFooter.style.setProperty('--footer-cta-py', ctaPy.toFixed(1) + 'px');
+        siteFooter.style.setProperty('--footer-visual-py', visualPy.toFixed(1) + 'px');
+        siteFooter.style.setProperty('--footer-visual-px', visualPx.toFixed(1) + 'px');
+      } else if (siteFooter) {
+        siteFooter.style.setProperty('--footer-reveal-t', '1');
+        siteFooter.style.setProperty('--footer-cta-py', '0px');
+        siteFooter.style.setProperty('--footer-visual-py', '0px');
+        siteFooter.style.setProperty('--footer-visual-px', '0px');
+      }
+      if (reduce) {
+        var kickT = roadmapKicker
+          ? roadmapKicker.getBoundingClientRect().top
+          : Infinity;
+        setSurfaceBlend(kickT < (window.innerHeight || 1) * 0.65 ? 1 : 0);
+        applyFeaturesCardSettle();
+        return;
+      }
+      setSurfaceBlend(computeT());
+      applyFeaturesCardSettle();
+    });
+  }
+
+  setSurfaceBlend(reduce ? 0 : computeT());
+  applyFeaturesCardSettle();
+  if (siteFooter) siteFooter.style.setProperty('--footer-reveal-t', reduce ? '1' : '0');
+  window.addEventListener('scroll', onScrollOrResize, { passive: true });
+  window.addEventListener('northfound:lenis-scroll', onScrollOrResize, { passive: true });
+  window.addEventListener('resize', onScrollOrResize);
+})();
+
+</script>
+
+  <script>
+(function () {
+  var hero = document.querySelector('.hero');
+  if (!hero) return;
+
+  var reduceMq = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var mobileMq = window.matchMedia('(max-width: 768px)');
+
+  function zeroParallax() {
+    hero.style.setProperty('--rock-parallax-left-y', '0px');
+    hero.style.setProperty('--rock-parallax-right-y', '0px');
+  }
+
+  var scheduled = false;
+  function tick() {
+    scheduled = false;
+    if (reduceMq.matches) {
+      zeroParallax();
+      return;
+    }
+
+    var h = hero.offsetHeight || 1;
+    var top = hero.offsetTop;
+    var blend = window.innerHeight * 0.22;
+    var raw = window.scrollY - top + blend;
+    var clamped = Math.min(Math.max(raw, 0), h * 1.05);
+    var m = mobileMq.matches ? 0.65 : 1;
+
+    hero.style.setProperty('--rock-parallax-left-y', (clamped * 0.0286 * m).toFixed(2) + 'px');
+    hero.style.setProperty('--rock-parallax-right-y', (clamped * -0.0195 * m).toFixed(2) + 'px');
+  }
+
+  function requestTick() {
+    if (scheduled) return;
+    scheduled = true;
+    requestAnimationFrame(tick);
+  }
+
+  window.addEventListener('scroll', requestTick, { passive: true });
+  window.addEventListener('northfound:lenis-scroll', requestTick, { passive: true });
+  window.addEventListener('resize', requestTick, { passive: true });
+  function mqChange(mq, fn) {
+    if (mq.addEventListener) mq.addEventListener('change', fn);
+    else if (mq.addListener) mq.addListener(fn);
+  }
+  mqChange(reduceMq, tick);
+  mqChange(mobileMq, tick);
+  tick();
+})();
+  </script>
+
+  <script src="gsap.min.js"></script>
+  <script>
+(function () {
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce || typeof gsap === 'undefined') {
+    document.documentElement.classList.remove('nf-rocks-defer');
+    return;
+  }
+
+  gsap.set('.hero .hero-rock-stage', { opacity: 0, filter: 'blur(3px)', y: 12 });
+  gsap.set('.hero > nav .hero-nav-pad', { opacity: 0, y: -10 });
+
+  function groupHeadlineWordsIntoLines(h1) {
+    var wordNodes = [].slice.call(h1.querySelectorAll('.headline-word'));
+    if (!wordNodes.length) return;
+    var lines = [];
+    var cur = [];
+    var lastTop = null;
+    wordNodes.forEach(function (w) {
+      var top = Math.round(w.getBoundingClientRect().top);
+      if (lastTop !== null && top !== lastTop) {
+        lines.push(cur);
+        cur = [];
+      }
+      cur.push(w);
+      lastTop = top;
+    });
+    if (cur.length) lines.push(cur);
+    while (h1.firstChild) h1.removeChild(h1.firstChild);
+    lines.forEach(function (lineWords) {
+      var lineEl = document.createElement('span');
+      lineEl.className = 'headline-line';
+      lineWords.forEach(function (w, j) {
+        lineEl.appendChild(w);
+        if (j < lineWords.length - 1) lineEl.appendChild(document.createTextNode(' '));
+      });
+      h1.appendChild(lineEl);
+    });
+  }
+
+  function buildFlatWords(h1, text) {
+    var words = text.split(/\s+/);
+    h1.textContent = '';
+    words.forEach(function (word, i) {
+      var span = document.createElement('span');
+      span.className = 'headline-word';
+      span.textContent = word;
+      h1.appendChild(span);
+      if (i < words.length - 1) h1.appendChild(document.createTextNode(' '));
+    });
+  }
+
+  function startHeroEntrance(h1) {
+    var isMobile = window.matchMedia('(max-width: 640px)').matches;
+    var lines = h1.querySelectorAll('.headline-line');
+    var ease = isMobile ? 'power2.out' : 'power3.out';
+    var lineStagger = { each: isMobile ? 0.08 : 0.12, ease: ease };
+    var navDelay = 0.02;
+    var badgeDelay = 0.08;
+    var lineDelay = isMobile ? 0.15 : 0.2;
+    var subtextDelay = isMobile ? 0.27 : 0.3;
+    var waitlistDelay = isMobile ? 0.33 : 0.34;
+    var statsDelay = isMobile ? 0.4 : 0.39;
+    var dashUiLoadDelay = isMobile ? 0.56 : 0.48;
+    var rocksDelay = isMobile ? 0.6 : 0.54;
+
+    gsap.set(h1, { opacity: 1 });
+    gsap.set('.hero-left .badge', { opacity: 0, y: isMobile ? 8 : 11, filter: 'blur(5px)' });
+    gsap.set(lines, { opacity: 0, filter: isMobile ? 'blur(6px)' : 'blur(10px)', y: isMobile ? 12 : 16 });
+    gsap.set('.hero-left .subtext', { opacity: 0, y: isMobile ? 8 : 10, filter: 'blur(4px)' });
+    gsap.set('.hero-left .waitlist-form', { opacity: 0, y: isMobile ? 8 : 9, filter: 'blur(3px)' });
+    gsap.set('.hero-right .hero-stat', { opacity: 0, y: isMobile ? 10 : 15 });
+    gsap.set('.hero-dashboard', { opacity: 0, y: isMobile ? 22 : 28, filter: isMobile ? 'blur(6px)' : 'blur(8px)' });
+
+    var tl = gsap.timeline({ defaults: { ease: ease } });
+
+    tl.to('.hero > nav .hero-nav-pad', { opacity: 1, y: 0, duration: isMobile ? 0.34 : 0.55 }, navDelay)
+      .to('.hero-left .badge', { opacity: 1, y: 0, filter: 'blur(0px)', duration: isMobile ? 0.3 : 0.52 }, badgeDelay)
+      .to(lines, {
+        opacity: 1,
+        filter: 'blur(0px)',
+        y: 0,
+        duration: isMobile ? 0.42 : 0.62,
+        stagger: lineStagger,
+      }, lineDelay)
+      .to('.hero-left .subtext', { opacity: 1, y: 0, filter: 'blur(0px)', duration: isMobile ? 0.26 : 0.36 }, subtextDelay)
+      .to('.hero-left .waitlist-form', { opacity: 1, y: 0, filter: 'blur(0px)', duration: isMobile ? 0.28 : 0.34 }, waitlistDelay)
+      .to(
+        '.hero-right .hero-stat',
+        { opacity: 1, y: 0, duration: isMobile ? 0.4 : 0.62, stagger: isMobile ? 0.08 : 0.1 },
+        statsDelay
+      )
+      .to('.hero-dashboard', {
+        opacity: 1,
+        y: 0,
+        filter: 'blur(0px)',
+        duration: isMobile ? 0.74 : 0.92,
+        ease: isMobile ? 'power2.out' : 'power3.out',
+      }, dashUiLoadDelay)
+      .to(
+        '.hero .hero-rock-stage',
+        {
+          opacity: 1,
+          filter: 'blur(0px)',
+          y: 0,
+          duration: isMobile ? 0.92 : 1.14,
+          stagger: isMobile ? 0.07 : 0.1,
+          ease: isMobile ? 'power2.out' : 'sine.out',
+        },
+        rocksDelay
+      );
+
+    tl.eventCallback('onComplete', function () {
+      document.documentElement.classList.remove('nf-rocks-defer');
+    });
+  }
+
+  /** Build pre-grouped lines directly from `<br>`-delimited markup so authored
+      line breaks override natural CSS wrap. */
+  function measureAndRun(h1, text) {
+    buildFlatWords(h1, text);
+    var afterLayout = function () {
+      groupHeadlineWordsIntoLines(h1);
+      window.northfoundIntro = function () {
+        gsap.set('.hero .hero-rock-stage', { opacity: 0, filter: 'blur(3px)', y: 12 });
+        gsap.set('.hero > nav .hero-nav-pad', { opacity: 0, y: -10 });
+        document.documentElement.classList.remove('nf-rocks-defer');
+        startHeroEntrance(h1);
+      };
+    };
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(function () {
+        requestAnimationFrame(function () {
+          requestAnimationFrame(afterLayout);
+        });
+      });
+    } else {
+      requestAnimationFrame(function () {
+        requestAnimationFrame(afterLayout);
+      });
+    }
+  }
+
+  var section = document.querySelector('.hero');
+  var h1 = section && section.querySelector('.headline');
+  if (!section || !h1) return;
+
+  var rawHtml = h1.innerHTML.replace(/<br\s*\/?>/gi, '\n');
+  var tmp = document.createElement('div');
+  tmp.innerHTML = rawHtml;
+  var text = tmp.textContent.trim();
+  if (!text) return;
+  measureAndRun(h1, text.replace(/\n/g, ' '));
+})();
+  </script>
+
+  <script>
+(function () {
+  var STORAGE_KEY = 'northfound.waitlist.email';
+  var forms = Array.prototype.slice.call(document.querySelectorAll('[data-waitlist-form]'));
+  if (!forms.length) return;
+
+  var savedEmail = '';
+  try {
+    savedEmail = localStorage.getItem(STORAGE_KEY) || '';
+  } catch (e) {}
+
+  function paintSaved(email) {
+    forms.forEach(function (formWrap) {
+      var input = formWrap.querySelector('.waitlist-input');
+      var button = formWrap.querySelector('.waitlist-submit');
+      if (!input || !button) return;
+      input.value = email;
+      formWrap.dataset.state = 'success';
+      button.disabled = false;
+      button.textContent = 'Saved';
+    });
+  }
+
+  if (savedEmail) paintSaved(savedEmail);
+
+  forms.forEach(function (formWrap) {
+    var form = formWrap.querySelector('form');
+    var input = formWrap.querySelector('.waitlist-input');
+    var button = formWrap.querySelector('.waitlist-submit');
+    if (!form || !input || !button) return;
+
+    var defaultLabel = button.textContent;
+    var timer = null;
+
+    function setState(state) {
+      formWrap.dataset.state = state;
+    }
+
+    function resetIdle() {
+      setState('idle');
+      button.disabled = false;
+      button.textContent = defaultLabel;
+    }
+
+    if (!savedEmail) {
+      resetIdle();
+    }
+
+    input.addEventListener('input', function () {
+      if (formWrap.dataset.state !== 'idle') resetIdle();
+    });
+
+    form.addEventListener('submit', function (event) {
+      event.preventDefault();
+
+      var email = input.value.trim();
+      var isValidEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+      if (!isValidEmail) {
+        setState('error');
+        button.disabled = false;
+        button.textContent = defaultLabel;
+        input.focus();
+        return;
+      }
+
+      if (timer) clearTimeout(timer);
+      setState('saving');
+      button.disabled = true;
+      button.textContent = 'Saving...';
+
+      timer = window.setTimeout(function () {
+        try {
+          localStorage.setItem(STORAGE_KEY, email);
+        } catch (e) {}
+        savedEmail = email;
+        paintSaved(email);
+      }, 850);
+    });
+  });
+})();
+  </script>
+
+  <script>
+(function () {
+  var svgEl = document.getElementById('roadmap-svg');
+  var fillPath = document.getElementById('rpath-fill');
+  var lineSvg = document.getElementById('roadmap-line-svg');
+  var lineFill = document.getElementById('rline-fill');
+  var mountain = document.getElementById('roadmap-mountain');
+  var tent = document.getElementById('roadmap-tent');
+  var tentLine = document.getElementById('roadmap-tent-line');
+  var mountainLine = document.getElementById('roadmap-mountain-line');
+  var items = document.querySelectorAll('.roadmap-item');
+  var dots = document.querySelectorAll('.rdot');
+  var dotsLine = document.querySelectorAll('.rdot-line');
+  if (!fillPath || !items.length || !svgEl) return;
+
+  var totalLen = 0;
+  var activeFillEl = null;
+  var dotLens = [];
+  var active = -1;
+  var paintedActive = null;
+  var paintedFillEl = null;
+  var needsPaint = true;
+  var updateScheduled = false;
+
+  function isCompactRoadmap() {
+    return window.matchMedia('(max-width: 1024px)').matches;
+  }
+
+  function lenAtY(targetY) {
+    var curvyLen = fillPath.getTotalLength();
+    var lo = 0;
+    var hi = curvyLen;
+    for (var i = 0; i < 28; i++) {
+      var mid = (lo + hi) / 2;
+      if (fillPath.getPointAtLength(mid).y < targetY) lo = mid;
+      else hi = mid;
+    }
+    return (lo + hi) / 2;
+  }
+
+  function svgPtToViewportXY(svg, x, y) {
+    var pt = svg.createSVGPoint();
+    pt.x = x;
+    pt.y = y;
+    var m = svg.getScreenCTM();
+    if (!m) return null;
+    var sp = pt.matrixTransform(m);
+    return { x: sp.x, y: sp.y };
+  }
+
+  /** Client (viewport) pixel coords → SVG user space; required when meet/slice or scale differ from naive relY/svgH. */
+  function clientPointToSvgUser(svg, clientX, clientY) {
+    var pt = svg.createSVGPoint();
+    pt.x = clientX;
+    pt.y = clientY;
+    var m = svg.getScreenCTM();
+    if (!m) return null;
+    try {
+      return pt.matrixTransform(m.inverse());
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function tailToPathAtViewportY(svg, clientX, clientY, itemRect) {
+    var user = clientPointToSvgUser(svg, clientX, clientY);
+    if (!user) return null;
+    var svgY = Math.max(1, Math.min(1090, user.y));
+    var len = lenAtY(svgY);
+    var pt = fillPath.getPointAtLength(len);
+    var vp = svgPtToViewportXY(svg, pt.x, pt.y);
+    if (!vp) return null;
+    var tail = vp.x - itemRect.right;
+    tail = Math.max(0, tail);
+    var cap = window.innerWidth - itemRect.right - 2;
+    return Math.round(Math.min(cap, tail));
+  }
+
+  function applySeparatorTailsCurvy() {
+    if (!svgEl || !fillPath || !items.length) return;
+    var sr = svgEl.getBoundingClientRect();
+    var cx = sr.left + sr.width / 2;
+    Array.from(items).forEach(function (item, i) {
+      var itemRect = item.getBoundingClientRect();
+      var bottomTail = tailToPathAtViewportY(svgEl, cx, itemRect.bottom, itemRect);
+      if (bottomTail !== null) {
+        item.style.setProperty('--roadmap-separator-tail-bottom', bottomTail + 'px');
+      }
+      if (i === 0) {
+        var topTail = tailToPathAtViewportY(svgEl, cx, itemRect.top, itemRect);
+        if (topTail !== null) {
+          item.style.setProperty('--roadmap-separator-tail-top', topTail + 'px');
+        }
+      }
+    });
+  }
+
+  function applySeparatorTailsLine() {
+    var wrap = document.querySelector('.roadmap-line-wrap');
+    if (!wrap || !items.length) return;
+    var wrapRect = wrap.getBoundingClientRect();
+    var pathX = wrapRect.left + wrapRect.width * 0.5;
+    Array.from(items).forEach(function (item, i) {
+      var itemRect = item.getBoundingClientRect();
+      var tail = pathX - itemRect.right;
+      tail = Math.max(0, tail);
+      var cap = window.innerWidth - itemRect.right - 2;
+      tail = Math.min(cap, tail);
+      item.style.setProperty('--roadmap-separator-tail-bottom', Math.round(tail) + 'px');
+      if (i === 0) {
+        item.style.setProperty('--roadmap-separator-tail-top', Math.round(tail) + 'px');
+      }
+    });
+  }
+
+  function applySeparatorTails() {
+    if (!items.length) return;
+    if (isCompactRoadmap()) applySeparatorTailsLine();
+    else applySeparatorTailsCurvy();
+  }
+
+  function initDotsCurvy() {
+    activeFillEl = fillPath;
+    var svgRect = svgEl.getBoundingClientRect();
+    if (svgRect.width < 2 || svgRect.height < 2) return;
+
+    totalLen = fillPath.getTotalLength();
+    fillPath.style.strokeDasharray = String(totalLen);
+    fillPath.style.strokeDashoffset = String(totalLen);
+
+    var svgH = svgRect.height;
+    var VB_H = 849;
+
+    dotLens = Array.from(items).map(function (item) {
+      var h3 = item.querySelector('h3');
+      var target = h3 || item;
+      var rect = target.getBoundingClientRect();
+      var clientX = rect.left + rect.width / 2;
+      var clientY = rect.top + rect.height / 2;
+      var user = clientPointToSvgUser(svgEl, clientX, clientY);
+      var svgY;
+      if (user) {
+        svgY = Math.max(1, Math.min(VB_H - 5, user.y));
+      } else {
+        var scrollY = window.pageYOffset;
+        var svgAbsTop = svgRect.top + scrollY;
+        var headlineAbs = rect.top + scrollY + rect.height / 2;
+        var relY = headlineAbs - svgAbsTop;
+        svgY = Math.max(1, Math.min(VB_H - 5, (relY / svgH) * VB_H));
+      }
+      return lenAtY(svgY);
+    });
+
+    dots.forEach(function (dot, i) {
+      if (i < dotLens.length) {
+        var pt = fillPath.getPointAtLength(dotLens[i]);
+        dot.setAttribute('cx', pt.x);
+        dot.setAttribute('cy', pt.y);
+      }
+    });
+
+    if (tent) {
+      var TW = 64;
+      var TH = 64;
+      var tStart = fillPath.getPointAtLength(0);
+      var tentNudgePx = 10;
+      var tentNudgeUser = tentNudgePx / (TW / 100);
+      tent.setAttribute(
+        'transform',
+        'translate(' +
+          (tStart.x - TW / 2).toFixed(2) +
+          ',' +
+          (tStart.y - TH / 2 - tentNudgeUser - 4).toFixed(2) +
+          ') scale(' +
+          (TW / 100).toFixed(4) +
+          ')'
+      );
+      tent.setAttribute('opacity', '0.95');
+    }
+    if (mountain) {
+      var MW = 78;
+      var MH = 39;
+      var mEnd = fillPath.getPointAtLength(totalLen);
+      mountain.setAttribute(
+        'transform',
+        'translate(' +
+          (mEnd.x - MW / 2 + 10).toFixed(2) +
+          ',' +
+          (mEnd.y - MH / 2 + 22).toFixed(2) +
+          ') scale(' +
+          (MW / 105).toFixed(4) +
+          ')'
+      );
+      mountain.setAttribute('opacity', '0.9');
+    }
+
+    applySeparatorTails();
+  }
+
+  function initDotsLine() {
+    if (!lineFill || !lineSvg) return;
+    activeFillEl = lineFill;
+
+    var wrap = document.querySelector('.roadmap-line-wrap');
+    if (!wrap) return;
+    var wrapRect = wrap.getBoundingClientRect();
+    if (wrapRect.height < 2) return;
+
+    totalLen = lineFill.getTotalLength();
+    lineFill.style.strokeDasharray = String(totalLen);
+    lineFill.style.strokeDashoffset = String(totalLen);
+
+    var LINE_VB = 1000;
+
+    dotLens = Array.from(items).map(function (item) {
+      var h3 = item.querySelector('h3');
+      var target = h3 || item;
+      var rect = target.getBoundingClientRect();
+      var cy = rect.top + rect.height / 2;
+      var t = (cy - wrapRect.top) / wrapRect.height;
+      var svgY = Math.max(8, Math.min(LINE_VB - 8, t * LINE_VB));
+      return (svgY / LINE_VB) * totalLen;
+    });
+
+    dotsLine.forEach(function (dot, i) {
+      if (i < dotLens.length) {
+        var y = (dotLens[i] / totalLen) * LINE_VB;
+        dot.setAttribute('cx', 12);
+        dot.setAttribute('cy', y.toFixed(2));
+      }
+    });
+
+    if (tentLine) {
+      var TW = 64;
+      var TH = 64;
+      var tentNudgePx = 10;
+      var tentNudgeUser = tentNudgePx / (TW / 100);
+      tentLine.setAttribute(
+        'transform',
+        'translate(' +
+          (12 - TW / 2).toFixed(2) +
+          ',' +
+          (0 - TH / 2 - tentNudgeUser).toFixed(2) +
+          ') scale(' +
+          (TW / 100).toFixed(4) +
+          ')'
+      );
+      tentLine.setAttribute('opacity', '0.95');
+    }
+    if (mountainLine) {
+      var MW = 78;
+      var MH = 39;
+      mountainLine.setAttribute(
+        'transform',
+        'translate(' +
+          (12 - MW / 2 + 10).toFixed(2) +
+          ',' +
+          (LINE_VB - MH / 2 - 20).toFixed(2) +
+          ') scale(' +
+          (MW / 105).toFixed(4) +
+          ')'
+      );
+      mountainLine.setAttribute('opacity', '0.9');
+    }
+
+    applySeparatorTails();
+  }
+
+  function initDots() {
+    if (isCompactRoadmap()) {
+      initDotsLine();
+    } else {
+      initDotsCurvy();
+    }
+    needsPaint = true;
+  }
+
+  function paintActive() {
+    if (!dotLens.length || !activeFillEl) return;
+    if (!needsPaint && active === paintedActive && activeFillEl === paintedFillEl) return;
+    if (isCompactRoadmap()) {
+      dotsLine.forEach(function (dot, i) {
+        dot.classList.toggle('is-active', i <= active);
+      });
+    } else {
+      dots.forEach(function (dot, i) {
+        dot.classList.toggle('is-active', i <= active);
+      });
+    }
+    items.forEach(function (item, i) {
+      item.classList.toggle('is-active', i === active);
+    });
+    if (tent) tent.classList.toggle('is-active', active >= 0);
+    if (tentLine) tentLine.classList.toggle('is-active', active >= 0);
+    var isLast = active === items.length - 1;
+    if (mountain) mountain.classList.toggle('is-active', isLast);
+    if (mountainLine) mountainLine.classList.toggle('is-active', isLast);
+    var targetOffset = active < 0 ? totalLen : isLast ? 0 : Math.max(0, totalLen - dotLens[active]);
+    activeFillEl.style.strokeDashoffset = String(targetOffset);
+    paintedActive = active;
+    paintedFillEl = activeFillEl;
+    needsPaint = false;
+  }
+
+  function update() {
+    if (!dotLens.length || !activeFillEl) return;
+    var vh = window.innerHeight;
+    var newActive = -1;
+    var threshold = vh * 0.6;
+    var hysteresis = 18;
+    items.forEach(function (item, i) {
+      var rect = item.getBoundingClientRect();
+      var itemMid = rect.top + rect.height * 0.5;
+      var edge = i >= active ? threshold - hysteresis : threshold + hysteresis;
+      if (itemMid < edge) newActive = i;
+    });
+    if (!needsPaint && newActive === active) return;
+    active = newActive;
+    paintActive();
+  }
+
+  function scheduleUpdate() {
+    if (updateScheduled) return;
+    updateScheduled = true;
+    requestAnimationFrame(function () {
+      updateScheduled = false;
+      update();
+    });
+  }
+
+  requestAnimationFrame(function () {
+    requestAnimationFrame(function () {
+      initDots();
+      update();
+    });
+  });
+
+  // Re-sync after fonts/images finish loading (may shift layout/SVG coords).
+  window.addEventListener('load', function () {
+    initDots();
+    update();
+  });
+
+  window.addEventListener('scroll', scheduleUpdate, { passive: true });
+  window.addEventListener('northfound:lenis-scroll', scheduleUpdate, { passive: true });
+  window.addEventListener('resize', function () {
+    initDots();
+    update();
+  });
+})();
+  </script>
+
+</body>
+</html>

@@ -14,6 +14,7 @@ This is a reading guide to the public portfolio. Project pages are the source fo
 ## Selected projects
 
 - [Hydration](https://msambora.com/work/hydration.html): DeFi interface redesign, design tokens, mobile experience, and QA. [Product](https://app.hydration.net/).
+- [Northfound](https://msambora.com/work/northfound.html): Brand identity, live logo animations and landing page for a business treasury platform. [Site](https://northfound.vercel.app).
 - [HydraDX](https://msambora.com/work/hydradx.html): Product UI and design system work.
 - [Basilisk](https://msambora.com/work/basilisk.html): Trading, wallet, and farming interface design.
 - [Plaant](https://msambora.com/work/plaant.html): Brand and app design for home hydroponics.

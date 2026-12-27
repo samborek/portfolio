@@ -8582,3 +8582,113 @@ a:hover {
   .project-title-row .project-actions { gap: 0.35rem; }
   .project-actions .project-pill-button--view { padding: 0 0.55rem 0 0.6rem; }
 }
+
+/* Northfound: live logo slides and the landing page that runs inside a slide (js/northfound.js) */
+.image-container--northfound {
+  container-type: inline-size;
+}
+.nf-stage {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  border-radius: inherit;
+}
+.image-container--northfound.is-live > picture {
+  visibility: hidden;
+}
+.nf-stage > svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.nf-colours {
+  display: flex;
+  height: 100%;
+}
+.nf-colours > div {
+  display: flex;
+  flex: var(--w) 1 0;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 1cqw;
+  min-width: 0;
+  padding: 0 0 3.1cqw 1.95cqw;
+  overflow: hidden;
+  white-space: nowrap;
+  transform: translateY(100%);
+  transition:
+    flex-grow 1s cubic-bezier(0.65, 0, 0.35, 1),
+    transform 1s cubic-bezier(0.16, 1, 0.3, 1) calc(var(--i) * 0.07s);
+}
+.nf-colours.is-in > div {
+  transform: none;
+}
+.nf-colours b {
+  font: 600 2.75cqw/1.1 'CalSansUI', sans-serif;
+}
+.nf-colours span {
+  font: 500 1.27cqw/1.4 'Inter', sans-serif;
+}
+.nf-colours > .is-wide {
+  flex-grow: calc(var(--w) + 330);
+}
+@media (hover: hover) {
+  .nf-colours:hover > div {
+    flex-grow: var(--w);
+  }
+  .nf-colours:hover > div:hover {
+    flex-grow: calc(var(--w) + 330);
+  }
+}
+.nf-page {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+.nf-page.is-ready {
+  opacity: 1;
+}
+.nf-page.is-away {
+  opacity: 0;
+}
+.nf-page iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  border: 0;
+  transform-origin: 0 0;
+  pointer-events: none;
+}
+@media (max-width: 768px) {
+  .project-image-stack > .image-container--northfound {
+    aspect-ratio: 1 !important;
+  }
+  .nf-colours {
+    flex-direction: column;
+  }
+  .nf-colours > div {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 0;
+    padding: 0 6cqw;
+  }
+  .nf-colours b {
+    font-size: 6cqw;
+  }
+  .nf-colours span {
+    font-size: 3.3cqw;
+    text-align: right;
+  }
+  /* A phone standing in the slide */
+  .nf-page--phone {
+    inset: 8cqw auto auto 20cqw;
+    width: 60cqw;
+    height: calc(760px * var(--k, 0.6));
+    overflow: hidden;
+    border-radius: 7cqw;
+    box-shadow: 0 0 0 1.6cqw #0d0d0e, 0 8cqw 16cqw rgba(0, 25, 44, 0.35);
+  }
+}

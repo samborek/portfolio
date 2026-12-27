@@ -7,7 +7,15 @@
 <%# A 3D slide drawn live in the browser (WebGL2). live: caps or cans, the script with that name in js/.
     live_images: its picture sheet, plus a _small one for phones. The still shows first, and stays with
     reduced motion or without WebGL. It matches the first live frame, so the switch isn't visible. %>
-<% if (item.grid) { %>
+<% if (item.live === 'northfound') { %>
+<%# live: northfound, scene: construction, logo, wireframe… Drawn by js/northfound.js, styles at the end of style.css. The still is a frame from Figma %>
+<div class="image-container image-container--video image-container--northfound loaded" data-live data-northfound="<%= item.scene %>">
+    <picture>
+        <img src="<%- url_for(item.light) %>" alt="<%= item.alt || '' %>" <%- still %> decoding="async" draggable="false">
+    </picture>
+</div>
+<script defer src="<%- url_for('/js/northfound.js') %>?v=3"></script>
+<% } else if (item.grid) { %>
 <%# live: gradients or flora, grid: four pieces in one slide, wide and narrow tiles swap sides in the second row %>
 <div class="image-container image-container--video image-container--grid loaded" data-live>
     <% item.grid.forEach(function(tile) { %>
