@@ -223,12 +223,20 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   };
   document.addEventListener('mouseover', (e) => prefetch(e.target.closest('a')), { passive: true });
-  // Touch screens have no hover: fetch a project page (about 10 KB) once its link has been on screen for a moment
-  if (window.matchMedia('(hover: none)').matches && window.IntersectionObserver && !navigator.connection?.saveData) {
+  // Fetch a project page (about 10 KB) once its link has been on screen for a moment, so a click doesn't wait for the server.
+  // Touch screens have no hover, and with a mouse a quick click comes too soon after it.
+  // Chrome and Edge keep a page asked for with speculation rules ready to open; a plain prefetch waits there until all pictures are in
+  const fetchAhead = (link) => {
+    if (!HTMLScriptElement.supports?.('speculationrules')) { prefetch(link); return; }
+    if (prefetchUrls.has(link.href)) return;
+    prefetchUrls.add(link.href);
+    document.head.append(Object.assign(document.createElement('script'), { type: 'speculationrules', textContent: JSON.stringify({ prefetch: [{ urls: [link.href], eagerness: 'immediate' }] }) }));
+  };
+  if (window.IntersectionObserver && !navigator.connection?.saveData) {
     const waiting = new Map();
     const inView = new IntersectionObserver((entries) => entries.forEach(({ target, isIntersecting }) => {
       clearTimeout(waiting.get(target));
-      if (isIntersecting) waiting.set(target, setTimeout(() => { inView.unobserve(target); prefetch(target); }, 300));
+      if (isIntersecting) waiting.set(target, setTimeout(() => { inView.unobserve(target); fetchAhead(target); }, 300));
     }));
     document.querySelectorAll('a[href*="/work/"]:not([target])').forEach((link) => inView.observe(link));
   }

@@ -65,3 +65,26 @@ hexo.extend.filter.register('after_generate', async function () {
     }
   }
 });
+
+// 5. Opening a project page asks the server for as little as possible:
+//    - every stylesheet and script gets an address that changes with its content (?v=...), so the browser keeps it for good (vercel.json)
+//      and never asks again whether it is still current. This replaces version numbers written by hand in the published pages
+//    - the two small stylesheets only project pages use go straight into those pages: nothing extra to wait for before they show
+const crypto = require('crypto');
+
+hexo.extend.filter.register('after_generate', async function () {
+  if (!/^(g|d)/.test(this.env.cmd || '')) return; // not in the local preview
+  const read = file => new Promise((done, fail) => {
+    const parts = [];
+    this.route.get(file).on('data', part => parts.push(Buffer.from(part))).on('end', () => done(Buffer.concat(parts))).on('error', fail);
+  });
+  const files = this.route.list(), stamps = {}, small = {};
+  for (const file of files) if (/^(js|css)\/.+\.(js|css)$/.test(file)) stamps[file] = crypto.createHash('sha256').update(await read(file)).digest('hex').slice(0, 10);
+  for (const file of ['css/hold-zoom.css', 'css/phone-ui.css']) if (stamps[file]) small[file] = (await read(file)).toString().replace(/\/\*[\s\S]*?\*\//g, '').replace(/\s*\n\s*/g, '\n').trim();
+  for (const file of files.filter(name => name.endsWith('.html') && !name.startsWith('images/'))) {
+    const page = (await read(file)).toString();
+    this.route.set(file, page
+      .replace(/<link rel="stylesheet" href="\/(css\/[\w-]+\.css)(?:\?v=\w+)?">/g, (tag, name) => small[name] ? `<style>${small[name]}</style>` : tag)
+      .replace(/(["'])\/((?:js|css)\/[\w./-]+\.(?:js|css))(?:\?v=\w+)?\1/g, (all, quote, name) => stamps[name] ? `${quote}/${name}?v=${stamps[name]}${quote}` : all));
+  }
+}, 20); // after the steps above, which change what is in those files
