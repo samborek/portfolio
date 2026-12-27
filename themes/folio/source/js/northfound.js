@@ -151,18 +151,20 @@
       round: Infinity, color: 'linear-gradient(180deg,#a9d3ec 0%,#cfe8f5 48%,#eef8fc 100%)', depth: true, pointer: true,
       // Places on the wide and the square slide: centre x and y in %, width in % of the slide height, turn.
       // move: how far it runs ahead of the page (minus: stays behind), in % of the height. turn: extra turn on the way. lean: sideways with the mouse. float: up and down by itself, and how many seconds that takes. tilt: how much it turns to the mouse, in degrees
+      // small: width of the smaller copy (NAME-small.webp) and of the picture itself. Phones and normal computer screens take the copy.
+      // After a new render: cwebp -q 80 -alpha_q 90 -m 6 -sharp_yuv -resize WIDTH 0 NAME.webp -o NAME-small.webp
       layers: [
         { name: 'peak-left', at: [[.96, 78.19, 67.12, 0], [-2.54, 79.09, 49.46, 0]], move: -2.5, lean: -.15 },
         { name: 'peak-right', at: [[93.51, 73.83, 85.18, 0], [94.68, 75.37, 63.88, 0]], move: -3.5, lean: -.25 },
         { mist: true },
-        { name: 'crystal', at: [[60.95, 49.07, 107.41, -8], [46.78, 53.87, 92.07, -20]], move: -1.5, turn: 1, lean: -.3, float: [.25, 13] },
+        { name: 'crystal', small: [900, 1626], at: [[60.95, 49.07, 107.41, -8], [46.78, 53.87, 92.07, -20]], move: -1.5, turn: 1, lean: -.3, float: [.25, 13] },
         { name: 'left-plastic', at: [[36.33, 43.98, 33.31, 0], [27, 44.29, 31.57, 0]], move: 1.5, turn: -.3, lean: .3, float: [.3, 9], tilt: 1.2 },
         { name: 'right-plastic', at: [[63.65, 56.02, 33.38, 0], [73, 55.68, 31.57, 0]], move: 4, turn: .4, lean: .6, float: [-.35, 10.6], tilt: 1.6 },
-        { name: 'rock', at: [[12.55, 91.67, 61.7, -6], [11.48, 89.35, 33.05, -14]], move: 7, turn: -2.5, lean: 1, float: [.4, 11.4] },
-        { name: 'shard', at: [[12.02, 27.08, 32.07, 20], [95.03, 8.06, 25.1, 20]], move: 5.5, turn: 5, lean: .8, float: [-.5, 9.8] }
+        { name: 'rock', small: [450, 899], at: [[12.55, 91.67, 61.7, -6], [11.48, 89.35, 33.05, -14]], move: 7, turn: -2.5, lean: 1, float: [.4, 11.4] },
+        { name: 'shard', small: [300, 582], at: [[12.02, 27.08, 32.07, 20], [95.03, 8.06, 25.1, 20]], move: 5.5, turn: 5, lean: .8, float: [-.5, 9.8] }
       ],
       html(square) {
-        return `<div class="nf-depth">${this.layers.map(l => { if (l.mist) return '<i></i>'; const [x, y, w] = l.at[+square]; return `<img src="${SRC}phones/${l.name}.webp" alt="" draggable="false" style="left:${x}%;top:${y}%;width:${square ? w : w * 1462 / 2600}%">`; }).join('')}</div>`;
+        return `<div class="nf-depth">${this.layers.map(l => { if (l.mist) return '<i></i>'; const [x, y, w] = l.at[+square], url = `${SRC}phones/${l.name}`; return `<img ${l.small ? `srcset="${url}-small.webp ${l.small[0]}w, ${url}.webp ${l.small[1]}w" sizes="${square ? l.small[0] / 3 + 'px' : (w * .5623).toFixed() + 'vw'}" ` : ''}src="${url}.webp" alt="" draggable="false" style="left:${x}%;top:${y}%;width:${square ? w : w * 1462 / 2600}%">`; }).join('')}</div>`;
       },
       find(el) { const imgs = each(el, 'img'); return { stage: el, layers: this.layers.filter(l => l.name).map((l, i) => ({ ...l, el: imgs[i], base: l.at[+phone.matches][3] })), life: 0, s: null }; },
       // s: where the slide is on its way through the screen, 1 as it comes in below, 0 in the middle, -1 as it leaves. life: 0 is the still picture, 1 is fully moving

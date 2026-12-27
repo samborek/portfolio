@@ -64,7 +64,7 @@
         <span class="fn-meta"><%= [next.category, next.year].filter(Boolean).join(' · ') %></span>
       </span>
     </span>
-    <span class="fn-pic"><img src="<%- url_for(next.cover || next.hero_image) %>" alt="" loading="lazy" decoding="async"></span>
+    <span class="fn-pic"><img src="<%- url_for(next.cover || next.hero_image) %>" alt="" data-sizes="(max-width: 768px) 400px, 46vw" loading="lazy" decoding="async"></span>
   </a>
   <% if (slides.length) { %>
   <%# Nothing in here loads before the mouse is on the tile %>

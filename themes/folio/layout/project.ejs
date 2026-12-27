@@ -136,7 +136,7 @@
                                 <div class="raw-shader-image loaded" data-shader-effect="<%= page.shader_effect %>" <% if (page.shader_settings) { %>data-shader-settings='<%- JSON.stringify(page.shader_settings) %>'<% } %>>
                                     <img src="<%- url_for(lightItem) %>" alt="<%= page.title %>"
                                         loading="<%= index === 0 ? 'eager' : 'lazy' %>"
-                                        <%=index===0 ? 'fetchpriority="high"' : '' %>
+                                        <%-index===0 ? 'fetchpriority="high"' : '' %>
                                     onload="this.parentElement.classList.add('loaded')">
                                 </div>
                             <% } else { %>
@@ -178,7 +178,7 @@
                                                             alt="<%= page.title %>"
                                                             loading="<%= index === 0 ? 'eager' : 'lazy' %>"
                                                             decoding="async"
-                                                            <%=index===0 ? 'fetchpriority="high"' : '' %>>
+                                                            <%-index===0 ? 'fetchpriority="high"' : '' %>>
                                                     <% } %>
                                                     <div class="unicorn-scene-skeleton"></div>
                                                 </div>
@@ -205,7 +205,7 @@
                                                         <% } else { %>
                                                             <img src="<%- url_for(lightItem) %>" alt="<%= page.title %>"
                                                                 loading="<%= index === 0 ? 'eager' : 'lazy' %>"
-                                                                <%=index===0 ? 'fetchpriority="high"' : '' %>
+                                                                <%-index===0 ? 'fetchpriority="high"' : '' %>
                                                             onload="this.parentElement.classList.add('loaded')">
                                                             <% } %>
                                                                 <% } %>

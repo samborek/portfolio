@@ -1,5 +1,5 @@
 <%# Change a set's version when its script or .bin changes, so browsers never mix an old file with a new one %>
-<% const pieceSets = { gradients: { attr: 'gradient', version: '37' }, flora: { attr: 'flora', version: '17' } }, tools = '?v=5'; %>
+<% const pieceSets = { gradients: { attr: 'gradient', version: '38' }, flora: { attr: 'flora', version: '17' } }, tools = '?v=5'; %>
 <%# first: the slide that opens a project page. Its still is the first big picture there, so it loads at once %>
 <% const still = locals.first ? 'loading="eager" fetchpriority="high"' : 'loading="lazy"'; %>
 <%# calm.js spreads the loading of every set into small steps while nobody scrolls. tools: version of calm, live3d, cans and caps %>
@@ -15,7 +15,7 @@
         <img src="<%- url_for(item.light) %>" alt="<%= item.alt || '' %>" <%- still %> decoding="async" draggable="false">
     </picture>
 </div>
-<script defer src="<%- url_for('/js/northfound.js') %>?v=18"></script>
+<script defer src="<%- url_for('/js/northfound.js') %>?v=19"></script>
 <% } else if (item.grid) { %>
 <%# live: gradients or flora, grid: four pieces in one slide, wide and narrow tiles swap sides in the second row %>
 <div class="image-container image-container--video image-container--grid loaded" data-live>

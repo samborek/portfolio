@@ -358,7 +358,9 @@ precision highp float;uniform sampler2D tN,tD;uniform vec4 q;out vec4 C;void mai
     addEventListener('click', e => { if (Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 10) return; const it = under(e); if (it) { it.s.press = (it.s.press || 0) + 1; it.s.tap = 0; } }); // a real press, not the start of a swipe
     const ratio = Math.min(devicePixelRatio || 1, phone ? 2 : 1.5);
     let loading, ready = false, frame = 0, last = 0; const warmed = new Set();
-    const load = () => loading || (loading = fetch(boxes[0].dataset.gradientFile).then(r => { if (!r.ok) throw 0; return r.arrayBuffer(); }).then(setup).catch(() => false).then(ok => { ready = ok; if (ok) ready_(); return ok; }));
+    // The published file is packed (gzip, scripts/page-weight.js), the one in the local preview isn't. Low priority: the stills on screen go first
+    const unpack = data => { const [a, b] = new Uint8Array(data, 0, 2); return a === 0x1f && b === 0x8b ? new Response(new Blob([data]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer() : data; };
+    const load = () => loading || (loading = fetch(boxes[0].dataset.gradientFile, { priority: 'low' }).then(r => { if (!r.ok) throw 0; return r.arrayBuffer(); }).then(unpack).then(setup).catch(() => false).then(ok => { ready = ok; if (ok) ready_(); return ok; }));
     // Every piece draws a few times at a tiny size first, one new shader at a time, so its real first picture is quick. Pieces on screen go first
     const ready_ = async () => {
       const names = [...new Set(items.map(i => i.name))], shown = n => items.some(i => i.seen > .02 && i.name === n); onScreen = () => items.some(i => i.seen > .02 && !warmed.has(i.name));
@@ -418,6 +420,6 @@ precision highp float;uniform sampler2D tN,tD;uniform vec4 q;out vec4 C;void mai
     addEventListener('pageshow', e => { if (!e.persisted) return; rest(); items.forEach(it => { it.at = 0; }); sync(); });
   };
   window.folioGradients = { setup, draw, REACT }; // for checks and for making the stills
-  const go = () => requestAnimationFrame(start); // after the sliders have made their copies
+  const go = () => requestAnimationFrame(() => setTimeout(start, 60)); // after the sliders have made their copies, and once the first still is on screen: its 3D data comes after it
   if (document.readyState === 'complete') go(); else addEventListener('load', go);
 })();
