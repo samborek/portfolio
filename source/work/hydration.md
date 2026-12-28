@@ -112,9 +112,10 @@ carousel:
   - light: /images/work/hydration_looper_main.webp
     dark: /images/work/hydration_looper_main_dark.webp
     home_caption: *ui
-  - light: /images/work/hydration_looper_leverage.webp
-    dark: /images/work/hydration_looper_leverage_dark.webp
-    home_caption: *ui
+  # Hidden: long and short position forms. Uncomment to bring the slide back.
+  # - light: /images/work/hydration_looper_leverage.webp
+  #   dark: /images/work/hydration_looper_leverage_dark.webp
+  #   home_caption: *ui
   # Looper loop details (split across two cards) + open position detail with PnL chart.
   - light: /images/work/hydration_looper_details.webp
     dark: /images/work/hydration_looper_details_dark.webp
