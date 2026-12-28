@@ -1595,9 +1595,18 @@ document.addEventListener('DOMContentLoaded', () => {
   // Reveal the first carousel as one surface after its visible media settles.
   const initialCarousel = document.querySelector('#project-0 .project-carousel-wrapper.is-initializing');
   if (initialCarousel) {
-    const CAROUSEL_STEP = 380; // ms into the entrance sequence, after the intro (style.css)
+    // ms into the entrance sequence: after the buttons, before the theme switch (--i in style.css)
+    const INTRO_CAROUSEL = document.documentElement.classList.contains('entrance-quick') ? 380 : 840;
     let entranceStarted = null;
     const expectsShader = !reducedMotion && !window.matchMedia('(max-width: 768px), (pointer: coarse)').matches;
+    // Chromium unpacks a large picture only when it first has to show it: do that before the slider moves, not during its fade
+    const unpacked = new WeakSet();
+    const unpack = img => {
+      if (img.dataset.unpacking || !img.currentSrc || !img.complete) return;
+      img.dataset.unpacking = '';
+      const done = () => { unpacked.add(img); delete img.dataset.unpacking; };
+      img.decode().then(done, done);
+    };
     const revealWhenReady = () => {
       // The entrance starts once fonts are in (layout.ejs); keep the carousel's place in it
       if (entranceStarted === null && (reducedMotion || !document.documentElement.classList.contains('entrance-pending'))) {
@@ -1608,10 +1617,11 @@ document.addEventListener('DOMContentLoaded', () => {
         const rect = img.getBoundingClientRect();
         return rect.width > 0 && rect.right > 0 && rect.left < window.innerWidth;
       });
-      const imagesReady = visibleImages.every(img => img.complete);
+      visibleImages.filter(img => !unpacked.has(img)).forEach(unpack);
+      const imagesReady = visibleImages.every(img => unpacked.has(img));
       const shader = initialCarousel.querySelector('.is-active-slide .raw-shader-image');
       const shaderReady = !expectsShader || !shader || shader.classList.contains('shader-ready');
-      if (reducedMotion || elapsed >= 900 || (elapsed >= CAROUSEL_STEP && imagesReady && shaderReady)) {
+      if (reducedMotion || elapsed >= INTRO_CAROUSEL + 520 || (elapsed >= INTRO_CAROUSEL && imagesReady && shaderReady)) {
         // Commit settled child styles before starting the parent fade.
         initialCarousel.offsetHeight;
         initialCarousel.classList.remove('is-initializing');
@@ -1786,7 +1796,31 @@ document.addEventListener('DOMContentLoaded', () => {
     observer.observe(root, { attributes: true, attributeFilter: ['class'] });
   };
 
-  const startUnicornStudio = () => afterEntrance(initUnicornStudio);
+  // The first visit has to build the glass buttons' shaders, and Unicorn Studio stops the whole page until they are done
+  // (Chromium, about 0.15 s on a fast Mac). Build the same ones in the background first: the browser then has them ready
+  const warmButtons = async () => {
+    const files = [...new Set([...document.querySelectorAll('.unicorn-btn[data-us-project-src]')].map(btn => btn.dataset.usProjectSrc))];
+    const gl = files.length && !reducedMotion && document.createElement('canvas').getContext('webgl2', { antialias: false });
+    const ext = gl && gl.getExtension('KHR_parallel_shader_compile');
+    if (!ext) return;
+    const pairs = new Map();
+    (await Promise.all(files.map(file => fetch(file).then(r => r.json())))).forEach(scene => scene.history.forEach(layer => {
+      const mix = layer.data?.compositeShader;
+      (layer.compiledVertexShaders || []).forEach((vs, i) => pairs.set(vs + layer.compiledFragmentShaders[i], [vs, layer.compiledFragmentShaders[i]]));
+      if (mix) pairs.set(mix.vertexShader + mix.fragmentShader, [mix.vertexShader, mix.fragmentShader]);
+    }));
+    for (const [vs, fs] of pairs.values()) {
+      const program = gl.createProgram();
+      [[gl.VERTEX_SHADER, vs], [gl.FRAGMENT_SHADER, fs]].forEach(([type, code]) => { const shader = gl.createShader(type); gl.shaderSource(shader, code); gl.compileShader(shader); gl.attachShader(program, shader); });
+      gl.linkProgram(program);
+      while (!gl.isContextLost() && !gl.getProgramParameter(program, ext.COMPLETION_STATUS_KHR)) await new Promise(done => setTimeout(done, 20));
+    }
+    gl.getExtension('WEBGL_lose_context')?.loseContext();
+  };
+  const startUnicornStudio = () => afterEntrance(() => {
+    // The buttons keep their CSS look meanwhile. Whatever happens, they start within 3 seconds
+    Promise.race([warmButtons().catch(() => {}), new Promise(done => setTimeout(done, 3000))]).then(initUnicornStudio);
+  });
   if (window.UnicornStudio) {
     startUnicornStudio();
   } else {

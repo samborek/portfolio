@@ -191,32 +191,41 @@
         // until the page content is styled and its fonts are in, so a cold first load
         // plays them on screen instead of while the browser is still busy loading.
         (function () {
-            if (window.folioReducedMotion || <%= page.layout === 'project' %>) return; // project pages show at once
+            if (window.folioReducedMotion) return;
             const root = document.documentElement;
-            root.classList.add('entrance-pending');
+            root.classList.add('entrance-pending', 'title-pending');
+            // Back on the main page from a project: the same intro, but quicker. A reload plays it in full again
+            const visit = performance.getEntriesByType('navigation')[0]?.type;
+            if (visit === 'back_forward' || (visit !== 'reload' && document.referrer.startsWith(location.origin + '/work/'))) root.classList.add('entrance-quick');
             let started = false;
             let waiting = false;
+            // A page prepared in the background (speculation rules below) waits with its entrance until someone really opens it
+            const opened = document.prerendering ? new Promise(resolve => document.addEventListener('prerenderingchange', resolve, { once: true })) : Promise.resolve();
             const start = () => {
                 if (started) return;
                 started = true;
                 requestAnimationFrame(() => requestAnimationFrame(() => {
                     root.classList.remove('entrance-pending');
                     root.classList.add('entrance-running');
-                    setTimeout(() => root.classList.remove('entrance-running'), 1400);
+                    setTimeout(() => root.classList.remove('entrance-running'), <%= page.path === 'index.html' ? 1900 : 1400 %>);
                 }));
             };
             const whenReady = () => {
                 if (waiting) return;
                 waiting = true;
+                // The big title waits for its own font, however late: otherwise it would start in a stand-in font and jump to the right one on the way in
+                const showTitle = () => root.classList.remove('title-pending');
+                if (document.fonts?.load) document.fonts.load('<%= page.layout === 'project' ? 600 : 700 %> 1em CalSansUI').then(showTitle, showTitle); else showTitle();
+                opened.then(() => setTimeout(showTitle, 2500)); // the font never came: show it anyway
                 const fonts = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
-                Promise.race([fonts, new Promise(resolve => setTimeout(resolve, 600))]).then(start);
+                Promise.all([opened, Promise.race([fonts, new Promise(resolve => setTimeout(resolve, <%= page.layout === 'project' ? 300 : 600 %>))])]).then(start);
             };
             // Called right after the page markup (below), once style.css has applied:
             // no need to wait for the scripts and images that follow it.
             window.folioEntranceReady = whenReady;
             document.addEventListener('DOMContentLoaded', whenReady, { once: true });
             // Never keep the page waiting longer than this, even if a script is slow or fails.
-            setTimeout(start, 3000);
+            opened.then(() => setTimeout(start, 3000));
         })();
 
     </script>
