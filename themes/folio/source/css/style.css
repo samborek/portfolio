@@ -1074,7 +1074,7 @@ html:is(.entrance-pending, .entrance-running) .project-page .hero-title {
 .project-page .hero-main,
 .project-page .hero-facts,
 .project-page .project-image-stack > :nth-child(-n + 4) {
-  animation: folioProjectIn 0.7s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  animation: folioProjectIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) backwards;
 }
 
 /* Starts at 1%, not 0: speed tests skip text that begins fully invisible and would report a later picture instead */
@@ -1085,13 +1085,26 @@ html:is(.entrance-pending, .entrance-running) .project-page .hero-title {
   }
 }
 
-.project-page .hero-title { animation-delay: 0.06s; }
-.project-page .hero-main { animation-delay: 0.14s; }
-.project-page .hero-facts { animation-delay: 0.22s; }
-.project-page .project-image-stack > :nth-child(-n + 4) { animation-delay: 0.3s; }
-.project-page .project-image-stack > :nth-child(2) { animation-delay: 0.36s; }
-.project-page .project-image-stack > :nth-child(3) { animation-delay: 0.42s; }
-.project-page .project-image-stack > :nth-child(4) { animation-delay: 0.48s; }
+/* Blended with the previous page (layout.ejs): that blend is the fade, so the content only moves. Fading it in as well
+   left an almost empty screen between the two pages, which felt like a lag. */
+html.entrance-blend .project-page :is(.project-header-top, .hero-title, .hero-main, .hero-facts),
+html.entrance-blend .project-page .project-image-stack > :nth-child(-n + 4) {
+  animation-name: folioProjectRise;
+}
+
+@keyframes folioProjectRise {
+  from {
+    transform: translateY(16px);
+  }
+}
+
+.project-page .hero-title { animation-delay: 0.02s; }
+.project-page .hero-main { animation-delay: 0.05s; }
+.project-page .hero-facts { animation-delay: 0.08s; }
+.project-page .project-image-stack > :nth-child(-n + 4) { animation-delay: 0.1s; }
+.project-page .project-image-stack > :nth-child(2) { animation-delay: 0.13s; }
+.project-page .project-image-stack > :nth-child(3) { animation-delay: 0.16s; }
+.project-page .project-image-stack > :nth-child(4) { animation-delay: 0.19s; }
 
 @media (prefers-reduced-motion: reduce) {
   .project-page :is(.project-header-top, .hero-title, .hero-main, .hero-facts),
@@ -1104,9 +1117,21 @@ html:is(.entrance-pending, .entrance-running) .project-page .hero-title {
   }
 }
 
-::view-transition-old(root),
+/* The new page fades in over the old one, which stays as it is. The browser's own blend mixes both with a special mode
+   (plus-lighter) that Chromium first has to build graphics code for: a freeze of about 0.1 s on a first visit */
+::view-transition-old(root) {
+  animation: none;
+}
+
 ::view-transition-new(root) {
-  animation-duration: 0.18s;
+  animation: folioPageIn 0.18s ease both;
+  mix-blend-mode: normal;
+}
+
+@keyframes folioPageIn {
+  from {
+    opacity: 0;
+  }
 }
 
 /* Main page intro: one thing after the other, top to bottom. Menu, icons, name, both headline lines, buttons, then the
@@ -5226,7 +5251,6 @@ body.project-page {
 
 .image-container.loaded img {
   opacity: 1;
-  filter: blur(0);
 }
 
 .image-placeholder {
@@ -5299,6 +5323,26 @@ body.project-page {
 
   .raw-shader-image.shader-ready > img {
     opacity: 1 !important;
+  }
+}
+
+/* Project pages: a plain, softly pulsing surface instead of the blurred shine. Chromium builds graphics code for every new
+   kind of gradient and blur the first time it draws one. Here that landed right as the page opened, only while the pictures
+   weren't in yet: on a first visit it stopped the page for up to 0.13 s, and a refresh was smooth. */
+.project-page .image-container {
+  background: color-mix(in srgb, var(--color-bg-secondary) 88%, var(--color-text) 12%);
+}
+
+.project-page .image-skeleton {
+  background: color-mix(in srgb, var(--color-text) 6%, transparent);
+  filter: none;
+  transform: none;
+  animation-name: folioSoftPulse;
+}
+
+@keyframes folioSoftPulse {
+  50% {
+    opacity: 0.35;
   }
 }
 
@@ -5566,7 +5610,7 @@ html.entrance-running .tile-image-wrapper,
   color: var(--color-text) !important;
   text-decoration: none;
   transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04) !important;
+  box-shadow: none !important; /* a soft one here costs a freeze as the page opens, see folioSoftPulse */
   line-height: 1 !important;
 }
 

@@ -197,6 +197,9 @@
             // Back on the main page from a project: the same intro, but quicker. A reload plays it in full again
             const visit = performance.getEntriesByType('navigation')[0]?.type;
             if (visit === 'back_forward' || (visit !== 'reload' && document.referrer.startsWith(location.origin + '/work/'))) root.classList.add('entrance-quick');
+            <% if (page.layout === 'project') { %>// The browser blends the previous page into this one: the content is there from the first frame and only moves into place (style.css)
+            window.addEventListener('pagereveal', (e) => { if (e.viewTransition) root.classList.add('entrance-blend'); }, { once: true });
+            <% } %>
             let started = false;
             let waiting = false;
             // A page prepared in the background (speculation rules below) waits with its entrance until someone really opens it

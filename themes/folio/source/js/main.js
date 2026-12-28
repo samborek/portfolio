@@ -210,28 +210,20 @@ document.addEventListener('DOMContentLoaded', () => {
     restoreScrollState();
   }
 
-  // --- Performance: Instant Link Prefetching ---
-  const prefetchUrls = new Set();
-  const prefetch = (link) => {
-    const url = link && link.href;
-    if (url && url.startsWith(window.location.origin) && !prefetchUrls.has(url) && !url.includes('#')) {
-      const prefetchLink = document.createElement('link');
-      prefetchLink.rel = 'prefetch';
-      prefetchLink.href = url;
-      document.head.appendChild(prefetchLink);
-      prefetchUrls.add(url);
-    }
-  };
-  document.addEventListener('mouseover', (e) => prefetch(e.target.closest('a')), { passive: true });
-  // Fetch a project page (about 10 KB) once its link has been on screen for a moment, so a click doesn't wait for the server.
-  // Touch screens have no hover, and with a mouse a quick click comes too soon after it.
-  // Chrome and Edge keep a page asked for with speculation rules ready to open; a plain prefetch waits there until all pictures are in
+  // --- Performance: pages fetched ahead ---
+  // An ordinary request, kept for a few minutes (vercel.json), so a click reads the page from the browser's own cache.
+  // Not <link rel="prefetch"> or speculation rules: ad blockers such as uBlock Origin, built into some Chromium browsers,
+  // switch both off, and then every click waited for the server.
+  const fetched = new Map(); // address and when: after 4 minutes a hover asks again, before the kept copy runs out
   const fetchAhead = (link) => {
-    if (!HTMLScriptElement.supports?.('speculationrules')) { prefetch(link); return; }
-    if (prefetchUrls.has(link.href)) return;
-    prefetchUrls.add(link.href);
-    document.head.append(Object.assign(document.createElement('script'), { type: 'speculationrules', textContent: JSON.stringify({ prefetch: [{ urls: [link.href], eagerness: 'immediate' }] }) }));
+    const url = link && link.href;
+    if (!url || Date.now() - fetched.get(url) < 240000 || !url.startsWith(window.location.origin) || url.includes('#') || link.hasAttribute('download')) return;
+    fetched.set(url, Date.now());
+    fetch(url, { priority: 'low' }).then((page) => page.arrayBuffer()).catch(() => fetched.delete(url));
   };
+  document.addEventListener('mouseover', (e) => fetchAhead(e.target.closest('a')), { passive: true });
+  // Project pages (about 10 KB) already once their link has been on screen for a moment:
+  // touch screens have no hover, and with a mouse a quick click comes too soon after it.
   if (window.IntersectionObserver && !navigator.connection?.saveData) {
     const waiting = new Map();
     const inView = new IntersectionObserver((entries) => entries.forEach(({ target, isIntersecting }) => {
