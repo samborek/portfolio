@@ -10,7 +10,12 @@ cover: /images/work/plaant_main.webp
 og_image: /images/work/plaant_main.jpg # JPG: some link previews still skip WebP
 hero_image: /images/work/plaant_main.webp
 carousel:
-  - /images/work/plaant_main.webp
+  - light: /images/work/plaant_main.webp
+    # Text beside the app slides, project page only. The empty home_caption keeps it off the main page.
+    note:
+      title: "App for phone & tablet"
+      text: "I designed the app for <strong>phones and tablets</strong> as one system, with each layout made for its screen: the light schedule is a dial on the phone and a timeline on the tablet. Plants, water, temperature and humidity are <strong>visible at a glance</strong>. From there you can set the light and nutrients, follow the crop guide, save a timelapse or visit the store."
+    home_caption: {}
   - /images/work/plaant_2.webp
   # App screens in 3D phones, rendered in Blender (HydrationProjects/portfolio-plaant/phones3d). Each of the eight app screens shows once:
   # 17 menu, home, shop. 18 light, guide. 20 timelapse, search, environment
