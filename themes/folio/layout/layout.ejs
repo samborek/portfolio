@@ -15,7 +15,7 @@
         const metaTitle = pageTitle ? pageTitle + ' // ' + siteName : config.title;
         const metaDescription = page.meta_description || page.description || page.solution || page.problem || page.intro || config.description;
         const metaKeywords = page.keywords || config.keywords;
-        const metaImagePath = page.og_image || page.cover || page.hero_image || '/images/work/hydration_pool.jpg';
+        const metaImagePath = page.og_image || page.cover || page.hero_image || '/images/work/hydration_laptop.jpg';
         const metaImage = /^https?:\/\//.test(metaImagePath) ? metaImagePath : siteUrl + url_for(metaImagePath);
         const canonicalPath = page.path === 'index.html' ? '/' : url_for(page.path || '');
         const canonicalUrl = siteUrl + canonicalPath;

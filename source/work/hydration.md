@@ -8,12 +8,12 @@ layout: project
 category: DeFi
 year: 2024
 order: 1000
-cover: /images/work/hydration_pool.webp
-og_image: /images/work/hydration_pool.jpg # JPG: some link previews still skip WebP
-hero_image: /images/work/hydration_pool.webp
-mobile_first_slide: /images/work/hydration_pool.webp
+cover: /images/work/hydration_laptop.webp
+og_image: /images/work/hydration_laptop.jpg # JPG: some link previews still skip WebP
+hero_image: /images/work/hydration_laptop.webp
+mobile_first_slide: /images/work/hydration_laptop.webp
 preview_extra:
-  - /images/work/hydration_pool.webp
+  - /images/work/hydration_laptop.webp
 # Water ripples on the laptop slide: off, because they drew the picture softer than the still.
 # Remove the # to turn them back on (settings below).
 # shader_effect: soft-ripple
@@ -53,7 +53,7 @@ mobile_drag: true
 # the others show the intro below the front matter. `home_caption: { title, text }` overrides one slide on home only.
 carousel:
   # Laptop in the pool, a plain still. Opens the main slider with "Hydration" and the intro under it. shader: the slide that gets the water ripples when shader_effect (above) is on.
-  - light: /images/work/hydration_pool.webp
+  - light: /images/work/hydration_laptop.webp
     shader: true
     image_scale: 1 # no 5% zoom, so the top edge of the laptop stays in the picture
     home_only: true
