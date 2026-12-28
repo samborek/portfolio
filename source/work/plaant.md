@@ -6,11 +6,11 @@ layout: project
 category: Lifestyle
 year: 2022
 order: 2
-cover: /images/work/plaant_1.webp
-og_image: /images/work/plaant_1.jpg # JPG: some link previews still skip WebP
-hero_image: /images/work/plaant_1.webp
+cover: /images/work/plaant_main.webp
+og_image: /images/work/plaant_main.jpg # JPG: some link previews still skip WebP
+hero_image: /images/work/plaant_main.webp
 carousel:
-  - /images/work/plaant_1.webp
+  - /images/work/plaant_main.webp
   - /images/work/plaant_2.webp
   # App screens in 3D phones, rendered in Blender (HydrationProjects/portfolio-plaant/phones3d). Each of the eight app screens shows once:
   # 17 menu, home, shop. 18 light, guide. 20 timelapse, search, environment

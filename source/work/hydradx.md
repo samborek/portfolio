@@ -6,14 +6,14 @@ layout: project
 category: Blockchain
 year: 2023
 order: 999
-cover: /images/work/hydra_1_1.webp
-og_image: /images/work/hydra_1_1.jpg # JPG: some link previews still skip WebP
-hero_image: /images/work/hydra_1_1.webp
-mobile_first_slide: /images/work/hydra_1_1.webp
+cover: /images/work/hydra_monitor.webp
+og_image: /images/work/hydra_monitor.jpg # JPG: some link previews still skip WebP
+hero_image: /images/work/hydra_monitor.webp
+mobile_first_slide: /images/work/hydra_monitor.webp
 preview_extra:
-  - /images/work/hydra_1_1.webp
+  - /images/work/hydra_monitor.webp
 carousel:
-  - light: /images/work/hydra_1_1.webp
+  - light: /images/work/hydra_monitor.webp
     # Large text above the first picture, project page only. The empty home_caption keeps it off the main page.
     note:
       title: "Retro direction"

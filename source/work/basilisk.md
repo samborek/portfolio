@@ -6,14 +6,14 @@ layout: project
 category: Blockchain
 year: 2022
 order: 998
-cover: /images/work/basilisk_1.webp
-og_image: /images/work/basilisk_1.jpg # JPG: some link previews still skip WebP
-hero_image: /images/work/basilisk_1.webp
-mobile_first_slide: /images/work/basilisk_1.webp
+cover: /images/work/basilisk_main.webp
+og_image: /images/work/basilisk_main.jpg # JPG: some link previews still skip WebP
+hero_image: /images/work/basilisk_main.webp
+mobile_first_slide: /images/work/basilisk_main.webp
 preview_extra:
-  - /images/work/basilisk_1.webp
+  - /images/work/basilisk_main.webp
 carousel:
-  - light: /images/work/basilisk_1.webp
+  - light: /images/work/basilisk_main.webp
     # Text above the first screen, project page only. The empty home_caption keeps it off the main page.
     note:
       title: "Built from the ground up"
