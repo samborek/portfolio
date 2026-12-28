@@ -5384,6 +5384,9 @@ html.entrance-running .tile-image-wrapper,
   .project-image-stack .image-container--mobile-square {
     aspect-ratio: 1;
   }
+  .project-image-stack .image-container--phone {
+    aspect-ratio: var(--phone-ratio, 1) !important; /* over the picture's own ratio for wide screens */
+  }
 }
 
 /* Two images side by side inside the project stack */
@@ -8850,9 +8853,6 @@ a:hover {
 @media (max-width: 768px) {
   .project-image-stack > .image-container--northfound {
     aspect-ratio: 1 !important;
-  }
-  .project-image-stack > .image-container--northfound[data-northfound='laptop'] {
-    aspect-ratio: 4 / 3 !important; /* square would cut the laptop */
   }
   .project-image-stack > .image-container--northfound[data-northfound='pair'] {
     aspect-ratio: 4 / 5 !important;

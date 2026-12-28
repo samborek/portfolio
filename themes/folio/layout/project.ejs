@@ -142,8 +142,10 @@
                             <% } else { %>
                                 <%# mobile: optional square versions for phones %>
                                 <% const mobileItem = (isObject && item.mobile) || null; %>
+                                <%# square, phone: the slide arranged for phones. phone is for this page only, phone_ratio its shape %>
+                                <% const phonePic = (isObject && (item.phone || item.square)) || null; %>
                                 <%# ratio: a picture longer than 16:9, shown whole. home_light: what the main page slider shows instead %>
-                                <div class="image-container<%= mobileItem ? ' image-container--mobile-square' : '' %>"<% if (isObject && item.ui && item.image_scale) { %> style="--carousel-image-scale:<%= item.image_scale %>"<% } else if (isObject && item.ratio) { %> style="aspect-ratio:<%= item.ratio %>"<% } %>>
+                                <div class="image-container<%= mobileItem ? ' image-container--mobile-square' : phonePic ? ' image-container--phone' : '' %>"<% if (isObject && item.ui && item.image_scale) { %> style="--carousel-image-scale:<%= item.image_scale %>"<% } else if (isObject && item.ratio) { %> style="aspect-ratio:<%= item.ratio %><%= item.phone_ratio ? ';--phone-ratio:' + item.phone_ratio : '' %>"<% } %>>
                                     <div class="image-skeleton"></div>
                                     <% if (page.blur) { %>
                                         <div class="image-placeholder"
@@ -203,10 +205,12 @@
                                                             loading="lazy"
                                                         onload="this.parentElement.classList.add('loaded')">
                                                         <% } else { %>
-                                                            <img src="<%- url_for(lightItem) %>" alt="<%= page.title %>"
+                                                            <% if (phonePic) { %><picture><source media="(max-width: 768px)" srcset="<%- url_for(phonePic) %>"><% } %>
+<img src="<%- url_for(lightItem) %>" alt="<%= page.title %>"
                                                                 loading="<%= index === 0 ? 'eager' : 'lazy' %>"
                                                                 <%-index===0 ? 'fetchpriority="high"' : '' %>
-                                                            onload="this.parentElement.classList.add('loaded')">
+                                                            onload="this.closest('.image-container').classList.add('loaded')">
+<% if (phonePic) { %></picture><% } %>
                                                             <% } %>
                                                                 <% } %>
                                     <%# ui: moving app screens on top of a phone picture (js/phone-ui.js) %>

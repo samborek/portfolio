@@ -346,13 +346,16 @@ src="<%- previewSrcs[0] || '' %>"
                                                                                                             onload="this.parentElement.classList.add('loaded')">
                                                                                                             <% } else {
                                                                                                                 %>
-                                                                                                                <img src="<%- url_for(lightItem) %>"
+                                                                                                                <%# square: the same slide arranged for phones %>
+<% if (imgUrl.square) { %><picture><source media="(max-width: 768px)" srcset="<%- url_for(imgUrl.square) %>"><% } %>
+<img src="<%- url_for(lightItem) %>"
                                 alt="<%= project.title %>"
                                                                                                                     loading="<%= pindex === 0 && slideIndex === 0 ? 'eager' : 'lazy' %>"
                                                                                                                     decoding="async"
                                                                                                                     <%- pindex === 0 && slideIndex === 0 ? 'fetchpriority="high"' : '' %>
                                                                                                                 draggable="false"
-                                                                                                                onload="this.parentElement.classList.add('loaded')">
+                                                                                                                onload="this.closest('.image-container').classList.add('loaded')">
+<% if (imgUrl.square) { %></picture><% } %>
                                                                                                                 <% } %>
                                                                                             </div>
                                                                                             <% } %>

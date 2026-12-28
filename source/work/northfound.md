@@ -17,7 +17,7 @@ carousel:
   - live: northfound
     scene: laptop
     light: /images/work/northfound/landing_laptop_close.webp
-    still_square: /images/work/northfound/landing_laptop_square.webp
+    still_square: /images/work/northfound/landing_laptop_phone.webp
     alt: "Laptop frozen in pale blue ice, with the Northfound landing page on its screen"
     note:
       title: "Landing page"
@@ -53,7 +53,9 @@ carousel:
     light: /images/work/northfound/wireframe-exact.webp
     alt: "Northfound mark in sky blue on navy"
     home_caption: *logo
+  # square: the same slide arranged for phones, nothing cut off. Figma "Northfound", section Phone slides
   - light: /images/work/northfound/in-use-ice-cap.webp
+    square: /images/work/northfound/in-use-ice-cap_square.webp
   - live: northfound
     scene: versions
     light: /images/work/northfound/versions-exact.webp
@@ -66,6 +68,9 @@ carousel:
   - light: /images/work/northfound/features-set.webp
     ratio: 2600 / 2337
     home_light: /images/work/northfound/features.webp
+    square: /images/work/northfound/features_square.webp # phones, main page slider
+    phone: /images/work/northfound/features_phone.webp # phones, project page: all five, one below the other
+    phone_ratio: 1400 / 2206
 role: Brand & Web Design
 tech: Figma, HTML, CSS, JavaScript, GSAP
 intro: "A calm face for business money"

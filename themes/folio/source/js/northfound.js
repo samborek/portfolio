@@ -206,7 +206,7 @@
   // The same page on a laptop frozen in ice. The still picture lies below, the page is turned to fit the screen, and the ice (screen edge, notch, frost, cracks) lies on top.
   // Picture and places come from HydrationProjects/portfolio-northfound-assets/laptop/layers.py. All places in pixels of that picture
   SCENES.laptop = { ...SCENES.landing, color: 'transparent', laptop: true, view: [1250, 809],
-    crop: [247, 147, 2303, 1295], whole: [0, 0, 2720, 1530], across: .54, // crop: the part on the wide slide, set in Figma. Phones show the whole picture. across: which part of it shows when the slide is narrower (as object-position in style.css)
+    crop: [247, 147, 2303, 1295], whole: [455, -230, 1760, 1760], across: .54, // crop: the part on the wide slide, set in Figma. whole: the square on phones with the whole laptop, its picture has more ice above. across: which part of it shows when the slide is narrower (as object-position in style.css)
     screen: [[637.6, 303.3], [2124.7, 120.5], [2142.2, 1159.2], [649.8, 1323.0]], ice: [626, 109, 1528, 1225],
     html() { return `<div class="nf-laptop"><div class="nf-screen"></div><div class="nf-page"><iframe src="${SRC}landing/index.html?v=4" title="Northfound landing page" tabindex="-1" aria-hidden="true" inert scrolling="no"></iframe></div><img src="${SRC}landing_laptop_ice.webp" alt="" draggable="false"></div>`; },
     find: el => ({ page: one(el, '.nf-page'), frame: one(el, 'iframe'), blank: one(el, '.nf-screen'), ice: one(el, 'img') }),
