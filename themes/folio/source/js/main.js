@@ -351,22 +351,21 @@ document.addEventListener('DOMContentLoaded', () => {
     const wrapper = sliderNode.closest('.project-carousel-wrapper');
     if (!track || !originalSlides.length || !wrapper) return;
 
-    if (originalSlides.length > 1) {
-      const firstClone = originalSlides[0].cloneNode(true);
-      const lastClone = originalSlides[originalSlides.length - 1].cloneNode(true);
-      firstClone.classList.add('is-clone-slide');
-      lastClone.classList.add('is-clone-slide');
-      firstClone.setAttribute('aria-hidden', 'true');
-      lastClone.setAttribute('aria-hidden', 'true');
-      track.insertBefore(lastClone, originalSlides[0]);
-      track.appendChild(firstClone);
+    // The slides stand in a circle: updatePosition() moves the ones out of view to the side they are needed on next,
+    // so there is always a neighbour, also from the last slide to the first. That takes at least 5 slides: a short slider repeats its own.
+    const slides = [...originalSlides];
+    while (originalSlides.length > 1 && slides.length < 5) {
+      originalSlides.forEach(slide => {
+        const copy = slide.cloneNode(true);
+        copy.classList.remove('is-active-slide');
+        copy.setAttribute('aria-hidden', 'true');
+        track.appendChild(copy);
+        slides.push(copy);
+      });
     }
 
-    const slides = Array.from(sliderNode.querySelectorAll('.custom-shader-slide'));
-    const firstRealIndex = originalSlides.length > 1 ? 1 : 0;
-    const lastRealIndex = originalSlides.length > 1 ? slides.length - 2 : slides.length - 1;
-
-    let activeIndex = firstRealIndex;
+    let activeIndex = 0; // keeps counting past the last slide, and below 0
+    const slideAt = (index) => ((index % slides.length) + slides.length) % slides.length;
     let resizeFrame = null;
     let settleTimer = null;
 
@@ -393,7 +392,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const updateSlideFocus = () => {
       slides.forEach((slide, index) => {
-        const isActive = index === activeIndex;
+        const isActive = index === slideAt(activeIndex);
         slide.classList.toggle('is-active-slide', isActive);
         slide.classList.toggle('is-dimmed-slide', !isActive);
       });
@@ -407,10 +406,19 @@ document.addEventListener('DOMContentLoaded', () => {
     let restingOffset = 0;
     let slideStep = 0;
 
+    // Puts every slide on the side nearest to `center`, which is counted in slides
+    const arrange = (center) => {
+      if (slides.length < 2) return;
+      slides.forEach((slide, index) => {
+        const rounds = Math.round((center - index) / slides.length);
+        slide.style.transform = rounds ? `translateX(${rounds * slides.length * slideStep}px)` : '';
+      });
+    };
+
     const updatePosition = (animate = true) => {
       setTrackTransition(animate);
       const sliderRect = sliderNode.getBoundingClientRect();
-      const activeSlide = slides[activeIndex];
+      const activeSlide = slides[slideAt(activeIndex)];
       const slideRect = activeSlide.getBoundingClientRect();
       const computedSlide = window.getComputedStyle(activeSlide);
       const slideSpacing = parseFloat(computedSlide.marginRight) || 0;
@@ -419,6 +427,10 @@ document.addEventListener('DOMContentLoaded', () => {
       const offset = centeredOffset - activeIndex * (slideWidth + slideSpacing);
       restingOffset = offset; // where a finger drag starts from
       slideStep = slideWidth + slideSpacing;
+
+      // Mid-way between what shows now and where it goes, so nothing in view moves away during the glide
+      const shownIndex = animate ? (centeredOffset - new DOMMatrixReadOnly(window.getComputedStyle(track).transform).m41) / slideStep : activeIndex;
+      arrange((shownIndex + activeIndex) / 2);
 
       track.style.setProperty('--custom-slider-offset', `${offset}px`);
       updateSlideFocus();
@@ -429,52 +441,22 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     };
 
-    const finishLoopIfNeeded = () => {
-      let didReset = false;
-      if (activeIndex === 0) {
-        sliderNode.classList.add('is-loop-resetting');
-        activeIndex = lastRealIndex;
-        updatePosition(false);
-        didReset = true;
-      } else if (activeIndex === slides.length - 1) {
-        sliderNode.classList.add('is-loop-resetting');
-        activeIndex = firstRealIndex;
-        updatePosition(false);
-        didReset = true;
-      }
-      if (didReset) window.dispatchEvent(new CustomEvent('folio:slide-loop')); // live3d.js moves its drawing along
-      return didReset;
-    };
-
-    const releaseLoopReset = () => {
-      requestAnimationFrame(() => {
-        requestAnimationFrame(() => {
-          sliderNode.classList.remove('is-loop-resetting');
-        });
-      });
-    };
-
     const goTo = (index, options = {}) => {
-      activeIndex = Math.min(Math.max(index, 0), slides.length - 1);
+      activeIndex = slides.length > 1 ? index : 0;
       sliderNode.classList.add('is-sliding');
       if (settleTimer) clearTimeout(settleTimer);
       updatePosition(options.animate !== false);
       window.dispatchEvent(new CustomEvent('folio:scroll'));
       settleTimer = setTimeout(() => {
-        const didLoopReset = finishLoopIfNeeded();
+        settleTimer = null;
+        arrange(activeIndex);
         sliderNode.classList.remove('is-sliding');
-        if (didLoopReset) releaseLoopReset();
         window.dispatchEvent(new CustomEvent('folio:scroll'));
       }, getSliderSettleMs());
     };
 
     const goBy = (direction) => {
       hideCarouselHint(sliderNode);
-      const didLoopReset = finishLoopIfNeeded();
-      if (didLoopReset) {
-        track.offsetHeight;
-        sliderNode.classList.remove('is-loop-resetting');
-      }
       goTo(activeIndex + direction);
     };
     wrapper.addEventListener('folio:step', (event) => goBy(event.detail)); // arrow keys, end of this file
@@ -505,8 +487,7 @@ document.addEventListener('DOMContentLoaded', () => {
       if (settleTimer) {
         clearTimeout(settleTimer);
         settleTimer = null;
-        if (!finishLoopIfNeeded()) updatePosition(false);
-        sliderNode.classList.remove('is-loop-resetting');
+        updatePosition(false);
       }
       hideCarouselHint(sliderNode);
       setTrackTransition(false);

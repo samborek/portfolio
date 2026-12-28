@@ -1705,7 +1705,7 @@ html.entrance-quick .index-page {
   display: flex;
   gap: 0;
   touch-action: pan-y pinch-zoom;
-  /* Match updatePosition() before JS adds loop clones and its measured offset. */
+  /* Match updatePosition() before JS adds its measured offset. */
   transform: translate3d(var(--custom-slider-offset, calc((100% - var(--slide-size)) / 2)), 0, 0);
   transition: transform var(--custom-slider-duration) var(--custom-slider-easing);
   will-change: transform;
@@ -1756,11 +1756,6 @@ html.entrance-quick .index-page {
     opacity var(--custom-slider-focus-duration) var(--carousel-focus-easing),
     filter var(--custom-slider-desaturate-duration) var(--custom-slider-desaturate-easing);
   will-change: opacity;
-}
-
-.custom-shader-carousel.is-loop-resetting .custom-shader-slide .project-slide-item,
-.custom-shader-carousel.is-loop-resetting .custom-shader-slide .project-slide-item::after {
-  transition: none;
 }
 
 .custom-shader-carousel.is-focus-ready .custom-shader-slide.is-dimmed-slide .project-slide-item {
