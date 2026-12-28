@@ -8022,12 +8022,12 @@ a:hover {
 }
 
 /* The icons close their section, so the product screens don't read as part of it */
-.project-image-stack > .image-container--mobile-square:has(+ .ui-slide) {
+.project-image-stack > .image-container--mobile-square:has(+ .ui-slide, + .project-lede--aside + .ui-slide) {
   margin-bottom: 5rem;
 }
 
 @media (max-width: 768px) {
-  .project-image-stack > .image-container--mobile-square:has(+ .ui-slide) {
+  .project-image-stack > .image-container--mobile-square:has(+ .ui-slide, + .project-lede--aside + .ui-slide) {
     margin-bottom: 3rem;
   }
 }
@@ -8887,5 +8887,135 @@ a:hover {
     overflow: hidden;
     border-radius: 7cqw;
     box-shadow: 0 0 0 1.6cqw #0d0d0e, 0 8cqw 16cqw rgba(0, 25, 44, 0.35);
+  }
+}
+
+/* Project pages on big screens (27" and up): texts in a narrow column on the left, slides on the right.
+   A text stays in view beside its slides (--slides, set in project.ejs) while they scroll past. */
+.project-lede--aside {
+  display: none;
+}
+
+@media (min-width: 1800px) {
+  body.project-page {
+    overflow-x: clip; /* hidden or auto would keep the texts from sticking */
+    overflow-y: visible;
+  }
+
+  article.project-page:has(> .project-image-stack) {
+    --text-column: clamp(22rem, 21vw, 32rem);
+    --column-gap: clamp(3rem, 4vw, 6rem);
+    display: grid;
+    grid-template-columns: var(--text-column) minmax(0, 1fr);
+    grid-template-rows: auto auto 1fr; /* Back row, title and text, the rest of the first slide */
+    column-gap: var(--column-gap);
+    row-gap: var(--space-xl);
+    max-width: 2480px;
+    padding-bottom: var(--space-xl);
+  }
+
+  .project-page .site-footer .footer-content {
+    max-width: 2400px !important; /* over the footer's own "none" */
+  }
+
+  article.project-page:has(> .project-image-stack) > .project-header,
+  article.project-page > .project-image-stack > .social-strip {
+    grid-column: 1 / -1;
+  }
+
+  article.project-page:has(> .project-image-stack) > .project-header {
+    width: 100%;
+    margin-bottom: 0;
+  }
+
+  article.project-page:has(> .project-image-stack) > .project-header .project-header-top {
+    margin-bottom: 0;
+  }
+
+  /* The slides become part of the page's own two columns */
+  article.project-page > .project-image-stack {
+    display: contents;
+  }
+
+  article.project-page > .project-image-stack > * {
+    grid-column: 2;
+  }
+
+  /* Title, text, scope and credits */
+  article.project-page:has(> .project-image-stack) > .project-content {
+    grid-area: 2 / 1 / span var(--rows, 1); /* --rows: no text on the first slide, so the title stays beside the slides */
+    width: 100%;
+    margin: 0;
+  }
+
+  article.project-page:has(> .project-image-stack) .project-hero {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.25rem;
+  }
+
+  article.project-page:has(> .project-image-stack) .hero-title {
+    font-size: clamp(4.5rem, 3.9vw, 6rem);
+    margin-top: -0.12em; /* top of the letters level with the first slide */
+  }
+
+  /* Texts */
+  article.project-page > .project-image-stack > .project-lede {
+    display: block;
+    grid-column: 1;
+    grid-row: span var(--slides, 1);
+    padding: 0;
+  }
+
+  /* Each column cell is as tall as its slides, and the text inside travels along as far as the cell goes */
+  article.project-page:has(> .project-image-stack) .project-body,
+  .project-lede-text {
+    position: sticky;
+    top: 3rem;
+  }
+
+  /* The first slide starts next to the title. Its text follows under the credits */
+  article.project-page > .project-image-stack > .image-container:first-child,
+  article.project-page > .project-image-stack > .project-lede:first-child + * {
+    grid-row: 2 / span 2;
+  }
+
+  article.project-page > .project-image-stack > .project-lede:first-child {
+    grid-row: 3 / span var(--slides, 1);
+    padding-top: 1.5rem;
+  }
+
+  /* A new text opens a new section, so it gets more air above */
+  article.project-page > .project-image-stack > .project-lede:not(:first-child),
+  article.project-page > .project-image-stack > .project-lede:not(:first-child) + *,
+  article.project-page > .project-image-stack > .social-strip {
+    margin-block: 4rem 0;
+  }
+
+  article.project-page > .project-image-stack > .image-container--mobile-square {
+    margin-bottom: 0 !important; /* the texts open the sections here */
+  }
+
+  /* Social posts: the same two columns, the row of posts as wide as the slides */
+  article.project-page > .project-image-stack > .social-strip {
+    display: grid;
+    grid-template-columns: var(--text-column) minmax(0, 1fr);
+    column-gap: var(--column-gap);
+    padding-bottom: 0;
+  }
+
+  .social-strip > .project-lede {
+    grid-row: 1 / span 2;
+    padding: 0;
+  }
+
+  .social-strip > :not(.project-lede) {
+    grid-column: 2;
+  }
+
+  .social-strip-track,
+  .social-strip-track.is-live {
+    --strip-gutter: 0px;
+    margin-inline: 0;
+    border-radius: var(--radius-l);
   }
 }

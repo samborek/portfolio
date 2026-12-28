@@ -92,6 +92,7 @@ carousel:
     home_caption: &ui
       title: "UI & design system"
       text: "Created the UI and design system for the whole platform: all its pages, on desktop and mobile, built on one shared set of components and design tokens."
+    aside: *ui # project page on big screens: the same text beside these screens
   # Staking dashboard: second product screen, after the wallet
   - light: /images/work/hydration_4.webp
     dark: /images/work/hydration_4_dark.webp

@@ -30,7 +30,17 @@
                 </header>
 
 
-                <div class="project-content">
+                <%# hide_first_slide: the first slide stays in the home carousel only.
+                    page_order: 1, 2, 3… moves a slide or the social strip to the top of this page; the rest keeps its order. home_only: main page slider only %>
+                <% const sections = (page.carousel || []).slice(page.hide_first_slide ? 1 : 0).filter(function(item) { return !(item && item.home_only); });
+                if (page.social_strip) sections.push({ strip: page.social_strip, page_order: page.social_strip.page_order });
+                const rank = function(section) { return (section && section.page_order) || Number.MAX_SAFE_INTEGER; };
+                sections.sort(function(a, b) { return rank(a) - rank(b); });
+                // Big screens: the texts stand in a column on the left, next to the slides they belong to (end of style.css).
+                // beside: how many slides a text stays next to, up to the next text. aside: a text for big screens only
+                const opens = function(section) { return section && (section.strip || section.note || section.aside); };
+                const beside = function(start) { let end = start + 1; while (end < sections.length && !opens(sections[end])) end++; return end - start; }; %>
+                <div class="project-content"<% if (sections.length && !opens(sections[0])) { %> style="--rows:<%= beside(0) + 1 %>"<% } %>>
                     <div class="project-body">
                         <%# Left: title and text. Right: scope, credits and anything extra, each with its icon (.project-hero in style.css).
                             Extra ones go in the front matter as facts: [{ title: Role, text: Lead Product Designer }]. Icons by title: _partial/hugeicon.ejs %>
@@ -90,14 +100,8 @@
 
                 <% if (page.carousel && page.carousel.length) { %>
                     <div class="project-image-stack">
-                        <%# hide_first_slide: the first slide stays in the home carousel only %>
-                        <%# page_order: 1, 2, 3… moves a slide or the social strip to the top of this page; the rest keeps its order %>
-                        <% const sections = page.carousel.slice(page.hide_first_slide ? 1 : 0).filter(function(item) { return !(item && item.home_only); }); // home_only: main page slider only
-                        if (page.social_strip) sections.push({ strip: page.social_strip, page_order: page.social_strip.page_order });
-                        const rank = function(section) { return (section && section.page_order) || Number.MAX_SAFE_INTEGER; };
-                        sections.sort(function(a, b) { return rank(a) - rank(b); });
-                        let phoneUi = false;
-                        sections.forEach(function(item, index) { %>
+                        <% let phoneUi = false; %>
+                        <% sections.forEach(function(item, index) { %>
                             <% if (item && item.strip) { %>
                                 <%- partial('_partial/social-strip', { strip: item.strip }) %>
                             <% return; } %>
@@ -116,10 +120,12 @@
                                     <% }); %>
                                 </div>
                             <% return; } %>
-                            <% if (item && item.note) { %>
-                                <div class="project-lede">
-                                    <h2><%= item.note.title %></h2>
-                                    <p><%- item.note.text %></p>
+                            <% const lede = item && (item.note || item.aside); if (lede) { %>
+                                <div class="project-lede<%= item.note ? '' : ' project-lede--aside' %>" style="--slides:<%= beside(index) %>">
+                                    <div class="project-lede-text">
+                                        <h2><%= lede.title %></h2>
+                                        <p><%- lede.text %></p>
+                                    </div>
                                 </div>
                             <% } %>
                             <% if (item && item.live) { %>
