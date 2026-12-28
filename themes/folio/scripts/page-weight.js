@@ -10,8 +10,8 @@ const path = require('path');
 
 hexo.extend.filter.register('after_render:html', function (html) {
   const roots = [hexo.source_dir, path.join(hexo.theme_dir, 'source')];
-  // The posts on the moving wall are tiny on phones
-  const sizes = [[/_wall\.webp$/, 360, 120], [/\.webp$/, 1600, 400]]; // which pictures, width of the copy, width on a phone
+  // The posts on the moving wall are small on phones: two columns
+  const sizes = [[/_wall\.webp$/, 360, 180], [/\.webp$/, 1600, 400]]; // which pictures, width of the copy, width on a phone
   const has = src => roots.some(root => fs.existsSync(path.join(root, decodeURIComponent(src))));
 
   // On the main page the 3D slides are far down, so main.js fetches their scripts with the visitor's first move

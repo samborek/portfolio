@@ -92,7 +92,7 @@ carousel:
     home_caption: &ui
       title: "UI & design system"
       text: "Created the UI and design system for the whole platform: all its pages, on desktop and mobile, built on one shared set of components and design tokens."
-    aside: *ui # project page on big screens: the same text beside these screens
+    aside: *ui # project page from laptops up: the same text beside these screens
   # Staking dashboard: second product screen, after the wallet
   - light: /images/work/hydration_4.webp
     dark: /images/work/hydration_4_dark.webp
@@ -148,23 +148,23 @@ carousel:
   # - light: /images/work/hydration_6.jpg
   #   dark: /images/work/hydration_6_dark.jpg
   # Last in the main slider
-  # The ten social posts as one picture (made by HydrationProjects/portfolio-social-slide/make.py).
+  # The social posts as one picture (made by HydrationProjects/portfolio-social-slide/make-non-ai.py). No AI-made posts here.
   # home_only: the project page has the swipeable row of posts instead (social_strip below), with the same title and text.
-  - light: /images/work/hydration_9_social.webp
-    dark: /images/work/hydration_9_social_dark.webp
+  - light: /images/work/hydration_9_social-b.webp
+    dark: /images/work/hydration_9_social-b_dark.webp
     mobile:
-      light: /images/work/hydration_9_social_mobile.webp
-      dark: /images/work/hydration_9_social_mobile_dark.webp
+      light: /images/work/hydration_9_social-b_mobile.webp
+      dark: /images/work/hydration_9_social-b_mobile_dark.webp
     home_only: true
     # Main page: the posts drift slowly up and down in columns, instead of the still picture above (index.ejs, .social-wall in style.css).
     # Each name is hydration_social_<name>_wall.webp (560 px copies). wide: desktop, square: phones. With reduced motion the columns stand still.
     social_wall:
-      wide: [["01_spy", "08_gigahdx"], ["05_zec", "02_giga", "07_bil"], ["04_btc-juicer", "03_hype"], ["10_apyusd", "09_stablecoins", "06_eurc"]]
-      square: [["05_zec", "08_gigahdx", "01_spy"], ["06_eurc", "02_giga", "07_bil", "10_apyusd"], ["03_hype", "04_btc-juicer", "09_stablecoins"]]
+      wide: [["14_bil-ola", "05_zec"], ["03_hype", "13_apyusd-strch"], ["01_spy", "12_eurc-dark"], ["11_near", "07_bil"]]
+      square: [["01_spy", "13_apyusd-strch", "11_near", "05_zec"], ["03_hype", "07_bil", "12_eurc-dark"]]
     home_caption:
       title: &wild_title "Cans for social media"
       # Who did what first (cans: me, posts: the social team), then where the cans ended up; <strong> marks the key words.
-      text: &wild_text "I <strong>produced the cans</strong>, the social team gave them a life of their own: <strong>launch posts</strong>, <strong>group shots</strong>, <strong>videos</strong> and even <strong>AI&nbsp;scenes</strong> built from my renders."
+      text: &wild_text "I <strong>produced the cans</strong>, the social team gave them a life of their own: <strong>launch posts</strong>, <strong>group shots</strong> and <strong>videos</strong>."
 # Social posts with the cans, from the Social Media file in Figma. Project page only.
 social_strip:
   page_order: 2
@@ -176,24 +176,18 @@ social_strip:
   items:
     - src: /images/work/hydration_social_01_spy.webp
       alt: "SPY post: lime can under the words Swap SPY"
-    - src: /images/work/hydration_social_02_giga.webp
-      alt: "Pink GIGA Hydration can under falling water at sunset"
-    - src: /images/work/hydration_social_03_hype.webp
-      alt: "HYPE post: black can on a mint background"
-    - src: /images/work/hydration_social_04_btc-juicer.webp
-      alt: "BTC Juicer post: Bitcoin can by the pool with blood oranges"
-    - src: /images/work/hydration_social_05_zec.webp
-      alt: "ZEC post: black and gold can on a mustard background"
-    - src: /images/work/hydration_social_06_eurc.webp
-      alt: "EURC post: blue can with splashing water"
+    - src: /images/work/hydration_social_13_apyusd-strch.webp
+      alt: "apyUSD post: black can on a black and dark red background"
+    - src: /images/work/hydration_social_11_near.webp
+      alt: "NEAR post: black and green can on a bright green background"
     - src: /images/work/hydration_social_07_bil.webp
       alt: "BIL post: illustrated can on a pink background"
-    - src: /images/work/hydration_social_08_gigahdx.webp
-      alt: "Staking 2.0 post: black GIGAHDX can in a splash at sunset"
-    - src: /images/work/hydration_social_09_stablecoins.webp
-      alt: "Stablecoin post: cans on ice in a white cooler on sand"
-    - src: /images/work/hydration_social_10_apyusd.webp
-      alt: "apyUSD post: dark can on a red gradient"
+    - src: /images/work/hydration_social_03_hype.webp
+      alt: "HYPE post: black can on a mint background"
+    - src: /images/work/hydration_social_12_eurc-dark.webp
+      alt: "EURC post: blue can on a dark background with glass shapes"
+    - src: /images/work/hydration_social_05_zec.webp
+      alt: "ZEC post: black and gold can on a mustard background"
 carousel_object_fit: cover
 disable_parallax: true
 topbar_light: true
