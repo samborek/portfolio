@@ -8890,7 +8890,8 @@ a:hover {
   }
 }
 
-/* Project pages on laptops and up: texts in a narrow column on the left, slides on the right.
+/* Project pages on laptops and up. Top: name, description, then scope and credits, all in one row.
+   Below it: texts in a narrow column on the left, slides on the right.
    A text stays in view beside its slides (--slides, set in project.ejs) while they scroll past. */
 .project-lede--aside {
   display: none;
@@ -8906,8 +8907,7 @@ a:hover {
     --text-column: clamp(15.5rem, 21vw, 32rem);
     --column-gap: clamp(2.5rem, 4vw, 6rem);
     display: grid;
-    grid-template-columns: var(--text-column) minmax(0, 1fr);
-    grid-template-rows: auto auto 1fr; /* Back row, title and text, the rest of the first slide */
+    grid-template-columns: var(--text-column) minmax(0, 50rem) minmax(clamp(18.5rem, 22vw, 21rem), 1fr); /* name | description | scope; the slides take the last two */
     column-gap: var(--column-gap);
     row-gap: var(--space-xl);
     max-width: 2480px;
@@ -8938,24 +8938,46 @@ a:hover {
   }
 
   article.project-page > .project-image-stack > * {
+    grid-column: 2 / -1;
+  }
+
+  /* Name, description and scope stand straight on the page's columns */
+  article.project-page:has(> .project-image-stack) :is(.project-content, .project-body, .project-hero) {
+    display: contents;
+  }
+
+  article.project-page:has(> .project-image-stack) :is(.hero-title, .hero-main, .hero-facts) {
+    grid-row: 2;
+    padding: clamp(1.5rem, 2.5vw, 3rem) 0 clamp(2.5rem, 4vw, 5rem);
+  }
+
+  /* No text on the first slides: the name stays in view beside them (--rows, set in project.ejs) */
+  article.project-page:has(> .project-image-stack) .hero-title {
+    grid-column: 1;
+    grid-row: 2 / span var(--rows, 1);
+    margin-top: -0.12em; /* top of the letters level with the description */
+    font-size: clamp(4.5rem, 3.9vw, 6rem);
+  }
+
+  article.project-page:has(> .project-image-stack) .hero-main {
     grid-column: 2;
   }
 
-  /* Title, text, scope and credits */
-  article.project-page:has(> .project-image-stack) > .project-content {
-    grid-area: 2 / 1 / span var(--rows, 1); /* --rows: no text on the first slide, so the title stays beside the slides */
-    width: 100%;
-    margin: 0;
+  /* The opening text stands out: larger than the texts beside the slides, its first line larger still */
+  article.project-page:has(> .project-image-stack) .hero-main > p {
+    font-size: clamp(1.125rem, 1.35vw, 1.5rem);
   }
 
-  article.project-page:has(> .project-image-stack) .project-hero {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 2.25rem;
+  article.project-page:has(> .project-image-stack) .hero-main > .hero-intro {
+    margin-bottom: 0.6em;
+    font-size: clamp(1.625rem, 1.9vw, 2.5rem);
+    line-height: 1.2;
+    letter-spacing: -0.015em;
   }
 
-  article.project-page:has(> .project-image-stack) .hero-title {
-    font-size: clamp(4.5rem, 3.9vw, 6rem);
-    margin-top: -0.12em; /* top of the letters level with the first slide */
+  article.project-page:has(> .project-image-stack) .hero-facts {
+    grid-column: 3;
+    align-items: start;
   }
 
   /* Texts */
@@ -8967,21 +8989,17 @@ a:hover {
   }
 
   /* Each column cell is as tall as its slides, and the text inside travels along as far as the cell goes */
-  article.project-page:has(> .project-image-stack) .project-body,
+  .hero-title span,
   .project-lede-text {
+    display: block;
     position: sticky;
     top: 3rem;
   }
 
-  /* The first slide starts next to the title. Its text follows under the credits */
-  article.project-page > .project-image-stack > .image-container:first-child,
+  /* The first section starts right under the top row */
+  article.project-page > .project-image-stack > :first-child,
   article.project-page > .project-image-stack > .project-lede:first-child + * {
-    grid-row: 2 / span 2;
-  }
-
-  article.project-page > .project-image-stack > .project-lede:first-child {
-    grid-row: 3 / span var(--slides, 1);
-    padding-top: 1.5rem;
+    grid-row-start: 3;
   }
 
   /* A new text opens a new section, so it gets more air above */
@@ -9027,12 +9045,8 @@ a:hover {
     row-gap: 2rem;
   }
 
-  article.project-page:has(> .project-image-stack) .project-hero {
-    gap: 1.75rem;
-  }
-
   article.project-page:has(> .project-image-stack) .hero-title {
-    font-size: 3.9vw; /* Northfound, the widest word, still fits the column */
+    font-size: 3.9vw; /* Northfound, the widest name, still fits the column */
   }
 
   article.project-page:has(> .project-image-stack) .hero-facts {
@@ -9043,56 +9057,8 @@ a:hover {
     gap: 0.25rem 0.75rem;
   }
 
-  article.project-page:has(> .project-image-stack) .project-body .hero-fact h2 {
-    font-size: 0.9375rem;
-  }
-
   article.project-page:has(> .project-image-stack) .project-body .hero-fact p {
-    font-size: 0.875rem;
-  }
-
-  .hero-fact .hugeicon {
-    width: 1.25rem;
-    height: 1.25rem;
-  }
-
-  /* One slide in the first section: too short for the title and its text together, so the text goes under the slide */
-  article.project-page > .project-image-stack > .project-lede:first-child[style="--slides:1"] {
-    grid-area: 3 / 2;
-    padding-top: 0;
-  }
-
-  article.project-page > .project-image-stack > .project-lede:first-child[style="--slides:1"] + * {
-    grid-row: 2;
-  }
-
-  article.project-page:has(> .project-image-stack > .project-lede:first-child[style="--slides:1"]) > .project-content {
-    grid-row: 2 / span 2;
-  }
-
-  /* More slides in the first section: title and text share one cell beside all of them */
-  article.project-page > .project-content:has(> .project-lede--opener) {
-    display: flex;
-    flex-direction: column;
-    grid-row: 2 / span var(--first-slides);
-  }
-
-  article.project-page > .project-content:has(> .project-lede--opener) > .project-body {
-    position: static;
-  }
-
-  .project-lede--opener {
-    display: block;
-    flex: 1;
-    padding: 2.5rem 0 0;
-  }
-
-  .project-content:has(> .project-lede--opener) + .project-image-stack > .project-lede:first-child {
-    display: none !important;
-  }
-
-  .project-content:has(> .project-lede--opener) + .project-image-stack > .project-lede:first-child + * {
-    grid-row: 2 !important;
+    font-size: 0.9375rem;
   }
 
   .project-lede-text p {
@@ -9106,9 +9072,10 @@ a:hover {
   }
 }
 
-/* A very low window: a title taller than the screen would hide its own end, so it scrolls away normally */
-@media (min-width: 1180px) and (max-height: 640px) {
-  article.project-page:has(> .project-image-stack) .project-body {
-    position: static;
+/* Big screens: scope and credits side by side too */
+@media (min-width: 1800px) {
+  article.project-page:has(> .project-image-stack) .hero-facts {
+    grid-template-columns: repeat(auto-fit, minmax(0, 20rem));
+    column-gap: 3rem;
   }
 }
