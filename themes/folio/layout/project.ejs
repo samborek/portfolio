@@ -37,10 +37,12 @@
                 const rank = function(section) { return (section && section.page_order) || Number.MAX_SAFE_INTEGER; };
                 sections.sort(function(a, b) { return rank(a) - rank(b); });
                 // Big screens: the texts stand in a column on the left, next to the slides they belong to (end of style.css).
-                // beside: how many slides a text stays next to, up to the next text. aside: a text for big screens only
+                // beside: how many slides a text stays next to, up to the next text. aside: a text for the two-column layout only
                 const opens = function(section) { return section && (section.strip || section.note || section.aside); };
                 const beside = function(start) { let end = start + 1; while (end < sections.length && !opens(sections[end])) end++; return end - start; }; %>
-                <div class="project-content"<% if (sections.length && !opens(sections[0])) { %> style="--rows:<%= beside(0) + 1 %>"<% } %>>
+                <%# opener: the first text, when it stays beside more than one slide. Laptops show this copy right under the title, so the slides keep even gaps %>
+                <% const opener = sections.length && sections[0] && sections[0].note && beside(0) > 1 ? sections[0].note : null; %>
+                <div class="project-content"<% if (opener) { %> style="--first-slides:<%= beside(0) %>"<% } else if (sections.length && !opens(sections[0])) { %> style="--rows:<%= beside(0) + 1 %>"<% } %>>
                     <div class="project-body">
                         <%# Left: title and text. Right: scope, credits and anything extra, each with its icon (.project-hero in style.css).
                             Extra ones go in the front matter as facts: [{ title: Role, text: Lead Product Designer }]. Icons by title: _partial/hugeicon.ejs %>
@@ -96,6 +98,14 @@
                                         </div>
                                         <% } %>
                     </div>
+                    <% if (opener) { %>
+                        <div class="project-lede project-lede--aside project-lede--opener">
+                            <div class="project-lede-text">
+                                <h2><%= opener.title %></h2>
+                                <p><%- opener.text %></p>
+                            </div>
+                        </div>
+                    <% } %>
                 </div>
 
                 <% if (page.carousel && page.carousel.length) { %>
