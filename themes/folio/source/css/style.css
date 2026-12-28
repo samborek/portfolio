@@ -5106,7 +5106,7 @@ body.project-page {
   opacity: 0;
   pointer-events: none;
   animation: none !important;
-  /* Stop shimmer when loaded */
+  /* Stop pulsing when loaded */
 }
 
 /* Image container & placeholder for carousel and related projects */
@@ -5114,9 +5114,7 @@ body.project-page {
   position: relative;
   width: 100%;
   aspect-ratio: 16 / 9;
-  background:
-    linear-gradient(135deg, color-mix(in srgb, var(--color-text) 7%, transparent), transparent 42%),
-    color-mix(in srgb, var(--color-bg-secondary) 88%, var(--color-text) 12%);
+  background: color-mix(in srgb, var(--color-bg-secondary) 88%, var(--color-text) 12%);
   overflow: hidden;
   border-radius: var(--radius-s);
   isolation: isolate;
@@ -5264,55 +5262,40 @@ body.project-page {
   z-index: 2;
 }
 
+/* While pictures load: plain, softly pulsing surfaces, no moving shine and no blur. Chromium builds graphics code for every new
+   kind of gradient and blur the first time it draws one. That landed in the middle of the first scroll down the main page and
+   right as a project page opened, and stopped the page for up to 0.13 s each time. A second visit was smooth. */
 .image-skeleton {
   position: absolute;
   inset: 0;
-  background:
-    linear-gradient(110deg, transparent 20%, color-mix(in srgb, var(--color-text) 8%, transparent) 36%, transparent 52%),
-    linear-gradient(135deg, color-mix(in srgb, var(--color-text) 6%, transparent), transparent 46%),
-    color-mix(in srgb, var(--color-bg-secondary) 86%, var(--color-text) 14%);
-  background-size: 200% 100%;
-  filter: blur(10px);
-  transform: scale(1.04);
+  background: color-mix(in srgb, var(--color-text) 6%, transparent);
   opacity: 1;
   transition: opacity 0.35s ease;
-  animation: shimmer 1.4s ease-in-out infinite;
+  animation: folioSoftPulse 1.4s ease-in-out infinite;
   z-index: 0;
 }
 
 .tile-image-wrapper {
   position: relative;
   overflow: hidden;
-  background:
-    linear-gradient(110deg, transparent 20%, color-mix(in srgb, var(--color-text) 8%, transparent) 36%, transparent 52%),
-    color-mix(in srgb, var(--color-bg-secondary) 88%, var(--color-text) 12%);
-  background-size: 200% 100%;
-  animation: shimmer 1.4s ease-in-out infinite;
+  background: color-mix(in srgb, var(--color-bg-secondary) 88%, var(--color-text) 12%);
 }
 
 .tile-image-wrapper img,
 .tile-image-wrapper video {
   opacity: 0;
-  filter: blur(12px);
   transition:
     opacity 0.45s ease,
-    filter 0.55s ease,
     transform 0.5s ease;
-}
-
-.tile-image-wrapper.loaded {
-  animation: none;
 }
 
 .tile-image-wrapper.loaded img,
 .tile-image-wrapper.loaded video {
   opacity: 1;
-  filter: blur(0);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .image-skeleton,
-  .tile-image-wrapper {
+  .image-skeleton {
     animation: none;
   }
 
@@ -5326,37 +5309,60 @@ body.project-page {
   }
 }
 
-/* Project pages: a plain, softly pulsing surface instead of the blurred shine. Chromium builds graphics code for every new
-   kind of gradient and blur the first time it draws one. Here that landed right as the page opened, only while the pictures
-   weren't in yet: on a first visit it stopped the page for up to 0.13 s, and a refresh was smooth. */
-.project-page .image-container {
-  background: color-mix(in srgb, var(--color-bg-secondary) 88%, var(--color-text) 12%);
-}
-
-.project-page .image-skeleton {
-  background: color-mix(in srgb, var(--color-text) 6%, transparent);
-  filter: none;
-  transform: none;
-  animation-name: folioSoftPulse;
-}
-
 @keyframes folioSoftPulse {
   50% {
     opacity: 0.35;
   }
 }
 
-/* A picture whose download broke off and is being asked for again (main.js): a soft shine in its place */
+/* Tiny samples that main.js draws once, so the first scroll down the main page doesn't stop for them */
+.draw-samples i,
+.draw-samples b {
+  position: fixed;
+  bottom: 4px;
+  left: 4px;
+  z-index: 9999; /* on top: whatever lies behind the page isn't drawn at all */
+  width: 6px;
+  height: 6px;
+  overflow: hidden;
+  border-radius: 2px;
+  pointer-events: none;
+}
+.draw-samples i:first-child,
+.draw-samples b {
+  background: linear-gradient(180deg, var(--color-bg), transparent 60%, var(--color-bg)); /* no color-mix here, that is another kind */
+}
+.draw-samples i:nth-child(2) {
+  left: 12px;
+  height: 4px;
+  opacity: 0.02;
+}
+.draw-samples img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.draw-samples i:last-child {
+  left: 20px;
+  opacity: 0.5;
+  will-change: opacity;
+}
+.draw-samples b {
+  position: absolute;
+  inset: 0;
+  border-radius: 0;
+  will-change: transform;
+}
+
+/* A picture whose download broke off and is being asked for again (main.js): a soft pulse in its place */
 img.is-retrying {
   opacity: 0 !important;
 }
 
 .image-container:has(img.is-retrying) {
-  background:
-    linear-gradient(110deg, transparent 20%, color-mix(in srgb, var(--color-text) 8%, transparent) 36%, transparent 52%),
-    color-mix(in srgb, var(--color-bg-secondary) 88%, var(--color-text) 12%) !important;
-  background-size: 200% 100% !important;
-  animation: shimmer 1.4s ease-in-out infinite;
+  background: color-mix(in srgb, var(--color-bg-secondary) 88%, var(--color-text) 12%) !important;
+  animation: folioSoftPulse 1.4s ease-in-out infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -5365,23 +5371,11 @@ img.is-retrying {
   }
 }
 
-/* The shine rests while its picture isn't loading yet (held back until its slider comes near, index.ejs) and in the views
+/* The pulse rests while its picture isn't loading yet (held back until its slider comes near, index.ejs) and in the views
    that aren't open. Otherwise about a hundred of them, all out of sight, redraw the page on every frame */
 .image-container:has([data-wait-src]) .image-skeleton,
-.tile-image-wrapper:has([data-wait-src]),
-html.entrance-running .tile-image-wrapper,
-.app-view:not(.is-active, .is-entering, .is-exiting) :is(.image-skeleton, .tile-image-wrapper) {
+.app-view:not(.is-active, .is-entering, .is-exiting) .image-skeleton {
   animation-play-state: paused;
-}
-
-@keyframes shimmer {
-  0% {
-    background-position: 100% 0;
-  }
-
-  100% {
-    background-position: -100% 0;
-  }
 }
 
 /* Project Subpage Stacked Images & Gallery */
@@ -7745,6 +7739,11 @@ a.home-client-name:active {
   width: 100%;
 }
 
+/* Out of sight, so its little drawings stand still. Moving, they made the browser redraw on every frame */
+.seo-hidden * {
+  animation: none !important;
+}
+
 .scope-wrapper {
   max-width: 100%;
 }
@@ -8105,20 +8104,17 @@ a:hover {
 }
 
 /* Gradients: the live drawing fades in over its still. Square on phones */
-/* Until its still arrives, a tile shows a soft skeleton with a slow shine, not a black box (main.js adds .has-still) */
+/* Until its still arrives, a tile shows a softly pulsing surface, not a black box (main.js adds .has-still) */
 .image-container--piece {
-  background:
-    linear-gradient(135deg, color-mix(in srgb, var(--color-text) 6%, transparent), transparent 45%),
-    color-mix(in srgb, var(--color-bg-secondary) 90%, var(--color-text) 10%);
+  background: color-mix(in srgb, var(--color-bg-secondary) 90%, var(--color-text) 10%);
 }
 .image-container--piece::before {
   content: '';
   position: absolute;
   inset: 0;
   z-index: 0;
-  background: linear-gradient(100deg, transparent 30%, color-mix(in srgb, var(--color-text) 10%, transparent) 50%, transparent 70%);
-  transform: translateX(-100%);
-  animation: pieceSkeleton 1.6s ease-in-out infinite;
+  background: color-mix(in srgb, var(--color-text) 6%, transparent);
+  animation: folioSoftPulse 1.6s ease-in-out infinite;
   pointer-events: none;
 }
 .image-container--piece.has-still::before,
@@ -8130,9 +8126,6 @@ a:hover {
   animation-play-state: paused;
 }
 
-@keyframes pieceSkeleton {
-  to { transform: translateX(100%); }
-}
 @media (prefers-reduced-motion: reduce) {
   .image-container--piece::before { animation: none; }
 }

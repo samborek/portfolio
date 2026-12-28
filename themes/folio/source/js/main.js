@@ -2381,6 +2381,27 @@ document.addEventListener('DOMContentLoaded', () => {
     document.head.append(script);
   }));
 
+  // Chromium builds graphics code for every new kind of drawing the first time it shows, and the page stops meanwhile. On the
+  // main page that landed in the first scroll. Here it draws a tiny sample of three kinds used further down, while the page
+  // stands still: a gradient in a rounded box, a picture with Display P3 colours (Gradients, Mechanical Flora) and a see-through
+  // layer in a rounded box. Nobody sees them: a few pixels in the colour of the page, or almost clear (.draw-samples in style.css)
+  if (homeView && navigator.userAgentData && window.matchMedia('(hover: hover)').matches) pageLoaded.then(() => {
+    let moved = 0;
+    const onScroll = () => { moved = performance.now(); };
+    homeView.addEventListener('scroll', onScroll, { passive: true });
+    const draw = () => {
+      if (document.hidden || document.documentElement.classList.contains('entrance-running') || performance.now() - moved < 300) return setTimeout(draw, 200);
+      homeView.removeEventListener('scroll', onScroll);
+      const samples = document.createElement('div');
+      samples.className = 'draw-samples';
+      samples.setAttribute('aria-hidden', 'true');
+      samples.innerHTML = '<i></i><i><img src="/images/sample-p3.webp" alt=""></i><i><b></b></i>';
+      document.body.append(samples);
+      setTimeout(() => samples.remove(), 2000);
+    };
+    setTimeout(draw, 700);
+  });
+
   // Slides that show, or almost do, get their pictures right away (index.ejs holds them back)
   if (window.folioShowPictures) {
     const slideObserver = new IntersectionObserver((entries) => entries.forEach(entry => {

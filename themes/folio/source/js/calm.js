@@ -35,8 +35,10 @@
   // Runs job() in a calm moment, gives its result. urgent(): true when the piece is on screen, it then goes before the others
   const calm = window.folioCalm = (job, urgent) => new Promise((done, fail) => { queue.push({ job, urgent, done, fail }); if (!busy) { busy = true; wait(); } });
 
-  // Someone is racing past (more than about two and a half screens a second): the pieces hold still until it slows down
-  calm.fast = () => performance.now() - at < 100 && speed > innerHeight / 400;
+  // The pieces hold still while someone scrolls past, so the scrolling gets the whole graphics card, and go on as it slows down. On computers at any
+  // normal pace: several pieces drawing along took it from 60 to about 45 pictures a second. Phones lean the pieces with the scroll, so only when racing (about two and a half screens a second)
+  const touchOnly = matchMedia('(hover: none)');
+  calm.fast = () => performance.now() - at < 100 && speed > (touchOnly.matches ? innerHeight / 400 : .3);
 
   // Builds a program in the background and asks for the answer only when it is there. Asking earlier stops the page
   calm.program = async (gl, vs, fs, names, urgent) => {

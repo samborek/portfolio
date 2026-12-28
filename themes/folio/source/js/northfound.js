@@ -225,6 +225,10 @@
   const mouse = { x: 0, y: 0 };
   addEventListener('pointermove', e => { if (e.pointerType === 'mouse') { mouse.x = e.clientX; mouse.y = e.clientY; } }, { passive: true });
 
+  // Starting the landing page costs a few short stops the first time a browser draws it. So it starts, opens and scrolls only while the page itself stands still
+  let moved = -1e4; addEventListener('scroll', () => { moved = performance.now(); }, { capture: true, passive: true });
+  const rested = ms => performance.now() - moved > ms, rest = (ms, then) => { if (rested(ms)) then(); else setTimeout(rest, 60, ms, then); };
+
   const start = () => document.querySelectorAll('[data-northfound]').forEach(box => {
     const name = box.dataset.northfound, scene = SCENES[name], slide = box.closest('.project-slide-item'); // slide: in the main page slider, only the one in front moves
     if (!scene || box.querySelector('.nf-stage') || (still && (scene.page || scene.depth))) return; // the landing page and the iPhones keep their picture with reduced motion
@@ -244,14 +248,15 @@
     };
     const tick = now => {
       frame = requestAnimationFrame(tick); const dt = Math.min(.05, (now - last) / 1000); last = now;
+      if (scene.page && !rested(200)) return;
       if (scene.depth && !parts.ready) return; if (scene.page && !parts.ready) scene.begin(parts); else clock = (clock + dt) % scene.round;
       if (scene.pointer) { const r = box.getBoundingClientRect(), x = (mouse.x - r.left) / r.width * 2 - 1, y = (mouse.y - r.top) / r.height * 2 - 1, over = Math.abs(x) < 1 && Math.abs(y) < 1, k = 1 - Math.exp(-dt * 4); lean.x += ((over ? x : 0) - lean.x) * k; lean.y += ((over ? y : 0) - lean.y) * k; }
       scene.draw(parts, clock, lean, box, dt);
     };
     const run = () => { cancelAnimationFrame(frame); frame = 0; if (!on || still || document.hidden) return; last = performance.now(); frame = requestAnimationFrame(tick); };
     // Drawings are light and get ready early, so nobody sees the still picture change into the first moment. The landing page and the iPhones load when they are close
-    if (scene.page || scene.depth) new IntersectionObserver(([e], me) => { if (e.isIntersecting) { me.disconnect(); build(); } }, { rootMargin: slide ? '0px' : '60% 0px', threshold: slide ? .5 : 0 }).observe(box); else build();
-    new IntersectionObserver(([e]) => { on = scene.depth && !slide ? e.isIntersecting : e.intersectionRatio >= (slide ? .5 : .3); if (on && !parts) build(); run(); }, { threshold: [0, .3, .5, .7] }).observe(box);
+    if (scene.page || scene.depth) new IntersectionObserver(([e], me) => { if (e.isIntersecting && !(slide && scene.page)) { me.disconnect(); if (scene.page) rest(200, () => { if (!parts) build(); }); else build(); } }, { rootMargin: slide ? '0px' : '60% 0px', threshold: slide ? .5 : 0 }).observe(box); else build();
+    new IntersectionObserver(([e]) => { on = scene.depth && !slide ? e.isIntersecting : e.intersectionRatio >= (slide ? .5 : .3); if (on && !parts) { if (scene.page) rest(450, () => { if (on && !parts) { build(); run(); } }); else build(); } if (parts) run(); }, { threshold: [0, .3, .5, .7] }).observe(box);
     phone.addEventListener('change', () => { if (parts) build(); });
     document.addEventListener('visibilitychange', run);
     if (scene.page) new ResizeObserver(() => { if (parts) scene.fit(parts, box); }).observe(box);
