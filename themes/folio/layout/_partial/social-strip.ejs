@@ -18,7 +18,7 @@
     </div>
     <div class="social-strip-foot">
         <% if (strip.credit) { %>
-            <p class="social-strip-credit"><%= strip.credit.role %>: <strong><%= strip.credit.name %></strong></p>
+            <p class="social-strip-credit"><%= strip.credit.role %>: <strong><% if (strip.credit.url) { %><a class="credit-link" href="<%= strip.credit.url %>" target="_blank" rel="noopener noreferrer"><%= strip.credit.name %></a><% } else { %><%= strip.credit.name %><% } %></strong></p>
         <% } %>
         <div class="social-strip-nav" hidden>
             <button type="button" data-strip-step="-1" aria-label="Previous posts"><span aria-hidden="true">&larr;</span></button>

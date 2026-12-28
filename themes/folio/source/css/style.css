@@ -8261,6 +8261,15 @@ a:hover {
   font-weight: 600;
 }
 
+/* A credited person with a site of their own (url in the front matter) */
+.credit-link {
+  text-decoration: underline;
+  text-decoration-color: var(--color-text-muted);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  white-space: nowrap;
+}
+
 .social-strip-nav {
   display: flex;
   gap: 0.5rem;

@@ -172,7 +172,8 @@ social_strip:
   text: *wild_text
   credit:
     role: Co-author
-    name: Catarina
+    name: Catarina Horn
+    url: "https://www.krop.com/catarinahorn/#/524358/"
   items:
     - src: /images/work/hydration_social_01_spy.webp
       alt: "SPY post: lime can under the words Swap SPY"
@@ -209,7 +210,8 @@ credits:
   - role: Brand
     name: Properly Studio
   - role: Social graphics, co-author
-    name: Catarina
+    name: Catarina Horn
+    url: "https://www.krop.com/catarinahorn/#/524358/"
 when: 2024/25
 website: https://app.hydration.net/
 ---

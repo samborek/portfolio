@@ -65,7 +65,7 @@
                                             <h2><%= fact.title %></h2>
                                             <% if (!fact.quiet) { %><div class="hero-fact-text">
                                                 <% if (fact.people) { fact.people.forEach(function(person) { %>
-                                                    <p><% if (person.role) { %><%= person.role.replace(/-/g, '\u2011') %>: <% } %><strong><%= person.name %></strong></p>
+                                                    <p><% if (person.role) { %><%= person.role.replace(/-/g, '\u2011') %>: <% } %><strong><% if (person.url) { %><a class="credit-link" href="<%= person.url %>" target="_blank" rel="noopener noreferrer"><%= person.name %></a><% } else { %><%= person.name %><% } %></strong></p>
                                                 <% }); } else { %>
                                                     <p><%= fact.text %></p>
                                                 <% } %>
