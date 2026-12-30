@@ -65,11 +65,11 @@ carousel:
     light: /images/work/northfound/colours.webp
     alt: "Northfound palette: Night, Deep, Teal, Sky, Mist and White"
   # The whole set of ice pieces: a longer picture on the project page, the first three cards in the wide main page slider
-  - light: /images/work/northfound/features-set.webp
+  - light: /images/work/sharp/northfound/features-set.jpg
     ratio: 2600 / 2337
-    home_light: /images/work/northfound/features.webp
-    square: /images/work/northfound/features_square.webp # phones, main page slider
-    phone: /images/work/northfound/features_phone.webp # phones, project page: all five, one below the other
+    home_light: /images/work/sharp/northfound/features.jpg
+    square: /images/work/sharp/northfound/features_square.jpg # phones, main page slider
+    phone: /images/work/sharp/northfound/features_phone.jpg # phones, project page: all five, one below the other
     phone_ratio: 1400 / 2206
 role: Brand & Web Design
 tech: Figma, HTML, CSS, JavaScript, GSAP

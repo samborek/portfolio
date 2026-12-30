@@ -8,12 +8,12 @@ layout: project
 category: DeFi
 year: 2024
 order: 1000
-cover: /images/work/hydration_laptop.webp
+cover: /images/work/sharp/hydration_laptop.jpg
 og_image: /images/work/hydration_laptop.jpg # JPG: some link previews still skip WebP
-hero_image: /images/work/hydration_laptop.webp
-mobile_first_slide: /images/work/hydration_laptop.webp
+hero_image: /images/work/sharp/hydration_laptop.jpg
+mobile_first_slide: /images/work/sharp/hydration_laptop.jpg
 preview_extra:
-  - /images/work/hydration_laptop.webp
+  - /images/work/sharp/hydration_laptop.jpg
 # Water ripples on the laptop slide: off, because they drew the picture softer than the still.
 # Remove the # to turn them back on (settings below).
 # shader_effect: soft-ripple
@@ -53,7 +53,7 @@ mobile_drag: true
 # the others show the intro below the front matter. `home_caption: { title, text }` overrides one slide on home only.
 carousel:
   # Laptop in the pool, a plain still. Opens the main slider with "Hydration" and the intro under it. shader: the slide that gets the water ripples when shader_effect (above) is on.
-  - light: /images/work/hydration_laptop.webp
+  - light: /images/work/sharp/hydration_laptop.jpg
     shader: true
     image_scale: 1 # no 5% zoom, so the top edge of the laptop stays in the picture
     home_only: true
@@ -85,8 +85,8 @@ carousel:
       title: "Custom 3D icons"
       text: "I first made the icons by hand in <strong>Figma and Blender</strong>. Later I built my own <strong>Blender skill</strong>: AI models each new icon in 3D and renders it there, instead of generating a flat image."
   # Wallet: right after the icons, in the main slider and on the project page
-  - light: /images/work/hydration_5.webp
-    dark: /images/work/hydration_5_dark.webp
+  - light: /images/work/sharp/hydration_5.webp
+    dark: /images/work/sharp/hydration_5_dark.webp
     page_order: 4
     # Main page: headline and text under all the product screens. The first slide keeps "Hydration" and the intro.
     home_caption: &ui
@@ -94,43 +94,43 @@ carousel:
       text: "Created the UI and design system for the whole platform: all its pages, on desktop and mobile, built on one shared set of components and design tokens."
     aside: *ui # project page from laptops up: the same text beside these screens
   # Staking dashboard: second product screen, after the wallet
-  - light: /images/work/hydration_4.webp
-    dark: /images/work/hydration_4_dark.webp
+  - light: /images/work/sharp/hydration_4.webp
+    dark: /images/work/sharp/hydration_4_dark.webp
     home_caption: *ui
   # Mobile screens in Safari on black iPhones, light blue: pool and trade. Figma "Portfolio thing", section "Hydration iPhone". Sources: HydrationProjects/portfolio-hydration-phones
-  - light: /images/work/hydration_11.webp
-    dark: /images/work/hydration_11_dark.webp
-    mobile: { light: /images/work/hydration_11_mobile.webp, dark: /images/work/hydration_11_mobile_dark.webp }
+  - light: /images/work/sharp/hydration_11.jpg
+    dark: /images/work/sharp/hydration_11_dark.jpg
+    mobile: { light: /images/work/sharp/hydration_11_mobile.jpg, dark: /images/work/sharp/hydration_11_mobile_dark.jpg }
     home_caption: *ui
   # The other mobile screens, right after: strategies, open position, loops (only the first two in the square). They replace the flat hydration_looper_mobile pictures, which are still in source/images/work
-  - light: /images/work/hydration_10.webp
-    dark: /images/work/hydration_10_dark.webp
-    mobile: { light: /images/work/hydration_10_mobile.webp, dark: /images/work/hydration_10_mobile_dark.webp }
+  - light: /images/work/sharp/hydration_10.jpg
+    dark: /images/work/sharp/hydration_10_dark.jpg
+    mobile: { light: /images/work/sharp/hydration_10_mobile.jpg, dark: /images/work/sharp/hydration_10_mobile_dark.jpg }
     home_caption: *ui
-  - light: /images/work/hydration_looper_strategies.webp
-    dark: /images/work/hydration_looper_strategies_dark.webp
+  - light: /images/work/sharp/hydration_looper_strategies.webp
+    dark: /images/work/sharp/hydration_looper_strategies_dark.webp
     home_caption: *ui
-  - light: /images/work/hydration_looper_main.webp
-    dark: /images/work/hydration_looper_main_dark.webp
+  - light: /images/work/sharp/hydration_looper_main.jpg
+    dark: /images/work/sharp/hydration_looper_main_dark.jpg
     home_caption: *ui
   # Hidden: long and short position forms. Uncomment to bring the slide back.
   # - light: /images/work/hydration_looper_leverage.webp
   #   dark: /images/work/hydration_looper_leverage_dark.webp
   #   home_caption: *ui
   # Looper loop details (split across two cards) + open position detail with PnL chart.
-  - light: /images/work/hydration_looper_details.webp
-    dark: /images/work/hydration_looper_details_dark.webp
+  - light: /images/work/sharp/hydration_looper_details.webp
+    dark: /images/work/sharp/hydration_looper_details_dark.jpg
     home_caption: *ui
-  - light: /images/work/hydration_2.webp
-    dark: /images/work/hydration_2_dark.webp
+  - light: /images/work/sharp/hydration_2.webp
+    dark: /images/work/sharp/hydration_2_dark.webp
     home_caption: *ui
-  - light: /images/work/hydration_3.webp
-    dark: /images/work/hydration_3_dark.webp
+  - light: /images/work/sharp/hydration_3.webp
+    dark: /images/work/sharp/hydration_3_dark.jpg
     home_caption: *ui
   # Landing page in a plain rounded frame: starts on the loading page (also the still picture), enters as on hydration.net, then scrolls (js/phone-ui.js, scene page). Sources: HydrationProjects/portfolio-hydration-landing
-  - light: /images/work/hydration_12.webp
-    dark: /images/work/hydration_12.webp
-    mobile: { light: /images/work/hydration_12_mobile.webp, dark: /images/work/hydration_12_mobile.webp }
+  - light: /images/work/sharp/hydration_12.jpg
+    dark: /images/work/sharp/hydration_12.jpg
+    mobile: { light: /images/work/sharp/hydration_12_mobile.jpg, dark: /images/work/sharp/hydration_12_mobile.jpg }
     ui: page
     image_scale: 1
     # Shown above the slide on the project page, and under both landing slides on the main page
@@ -138,9 +138,9 @@ carousel:
       title: "Landing page"
       text: "Designed the new hydration.net, from the first load to the footer."
   # Its other sections in two columns that drift past each other
-  - light: /images/work/hydration_13.webp
-    dark: /images/work/hydration_13.webp
-    mobile: { light: /images/work/hydration_13_mobile.webp, dark: /images/work/hydration_13_mobile.webp }
+  - light: /images/work/sharp/hydration_13.jpg
+    dark: /images/work/sharp/hydration_13.jpg
+    mobile: { light: /images/work/sharp/hydration_13_mobile.jpg, dark: /images/work/sharp/hydration_13_mobile.jpg }
     ui: columns
     image_scale: 1
     home_caption: *landing

@@ -32,6 +32,7 @@ hexo.extend.filter.register('after_render:html', function (str) {
     let path = src.split(/[?#]/)[0].replace(/^https?:\/\/[^/]+/, '');
     if (root !== '/' && path.startsWith(root)) path = '/' + path.slice(root.length);
     try { path = decodeURI(path); } catch (e) { /* keep as is */ }
+    path = path.replace(/^\/images\/work\/sharp\/(.+)\.\w+$/, '/images/work/$1.webp'); // the sharp slides are listed under their plain name
     return alts[path] || alts[path.replace(/_dark(\.\w+)$/, '$1')] || null;
   };
 

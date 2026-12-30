@@ -6,24 +6,24 @@ layout: project
 category: Blockchain
 year: 2023
 order: 999
-cover: /images/work/hydra_monitor.webp
+cover: /images/work/sharp/hydra_monitor.jpg
 og_image: /images/work/hydra_monitor.jpg # JPG: some link previews still skip WebP
-hero_image: /images/work/hydra_monitor.webp
-mobile_first_slide: /images/work/hydra_monitor.webp
+hero_image: /images/work/sharp/hydra_monitor.jpg
+mobile_first_slide: /images/work/sharp/hydra_monitor.jpg
 preview_extra:
-  - /images/work/hydra_monitor.webp
+  - /images/work/sharp/hydra_monitor.jpg
 carousel:
-  - light: /images/work/hydra_monitor.webp
+  - light: /images/work/sharp/hydra_monitor.jpg
     # Large text above the first picture, project page only. The empty home_caption keeps it off the main page.
     note:
       title: "Retro direction"
       text: "The interface had to speak to its founders and community, and the team loved the <strong>retro direction</strong>: pixel type, neon pink and classical statues. It grew into a full <strong>design system</strong> with tokens in Tokens Studio, carried across web and mobile apps, the landing page and social posts."
     home_caption: {}
-  - /images/work/hydra_2.webp
-  - /images/work/hydra_3.webp
-  - /images/work/hydra_4.webp
-  - /images/work/hydra_5.webp
-  - /images/work/hydra_7.webp
+  - /images/work/sharp/hydra_2.jpg
+  - /images/work/sharp/hydra_3.jpg
+  - /images/work/sharp/hydra_4.jpg
+  - /images/work/sharp/hydra_5.jpg
+  - /images/work/sharp/hydra_7.jpg
   # 3D bottle caps, drawn live by js/caps.js (no video). They start on the same layout as the old still,
   # /images/work/hydra_6.jpg. Source and bake scripts: HydrationProjects/portfolio-caps/live.
   - light: /images/work/hydration_9_caps_still.webp

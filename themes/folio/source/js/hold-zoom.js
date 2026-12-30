@@ -31,6 +31,13 @@
       const img = new Image();
       img.src = isVideo ? media.poster : media.dataset.zoomSrc || media.currentSrc || media.src; // zoomSrc: the full file when a smaller one is on screen
       img.alt = '';
+      // A sharp slide shown from a smaller copy: the magnifier starts with that one and changes to the full picture as soon as it's here
+      const plain = url => url.replace(/(-\d+)?\.\w+$/, '');
+      if (!isVideo && /\/sharp\//.test(media.currentSrc) && media.currentSrc !== media.src && plain(media.currentSrc) === plain(media.src)) {
+        const full = new Image();
+        full.src = media.src;
+        full.decode().then(() => { img.src = full.src; }, () => {});
+      }
       return { el: img, stop() {} };
     }
 

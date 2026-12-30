@@ -6,33 +6,33 @@ layout: project
 category: Blockchain
 year: 2022
 order: 998
-cover: /images/work/basilisk_main.webp
+cover: /images/work/sharp/basilisk_main.jpg
 og_image: /images/work/basilisk_main.jpg # JPG: some link previews still skip WebP
-hero_image: /images/work/basilisk_main.webp
-mobile_first_slide: /images/work/basilisk_main.webp
+hero_image: /images/work/sharp/basilisk_main.jpg
+mobile_first_slide: /images/work/sharp/basilisk_main.jpg
 preview_extra:
-  - /images/work/basilisk_main.webp
+  - /images/work/sharp/basilisk_main.jpg
 carousel:
-  - light: /images/work/basilisk_main.webp
+  - light: /images/work/sharp/basilisk_main.jpg
     # Text above the first screen, project page only. The empty home_caption keeps it off the main page.
     note:
       title: "Built from the ground up"
       text: "I designed the <strong>exchange UI</strong> that let the team launch its first product after bootstrapping the project. I also built the <strong>design system</strong> and kept improving the interface, adding new subproducts and pages with our internal team and community feedback."
     home_caption: {}
   # Mobile site in Safari on 3D iPhones, this one and basilisk_11 (HydrationProjects/portfolio-basilisk/phones). They replace the flat basilisk_mobile pictures, which are still in source/images/work
-  - light: /images/work/basilisk_10.webp
-    dark: /images/work/basilisk_10.webp
-    mobile: { light: /images/work/basilisk_10_mobile.webp, dark: /images/work/basilisk_10_mobile.webp }
-  - /images/work/basilisk_3.webp
-  - /images/work/basilisk_7.webp
-  - /images/work/basilisk_8.webp
-  - /images/work/basilisk_4.webp
-  - /images/work/basilisk_9.webp
-  - /images/work/basilisk_2.webp
-  - light: /images/work/basilisk_11.webp
-    dark: /images/work/basilisk_11.webp
-    mobile: { light: /images/work/basilisk_11_mobile.webp, dark: /images/work/basilisk_11_mobile.webp }
-  - /images/work/basilisk_5.webp
+  - light: /images/work/sharp/basilisk_10.jpg
+    dark: /images/work/sharp/basilisk_10.jpg
+    mobile: { light: /images/work/sharp/basilisk_10_mobile.jpg, dark: /images/work/sharp/basilisk_10_mobile.jpg }
+  - /images/work/sharp/basilisk_3.jpg
+  - /images/work/sharp/basilisk_7.jpg
+  - /images/work/sharp/basilisk_8.jpg
+  - /images/work/sharp/basilisk_4.jpg
+  - /images/work/sharp/basilisk_9.jpg
+  - /images/work/sharp/basilisk_2.jpg
+  - light: /images/work/sharp/basilisk_11.jpg
+    dark: /images/work/sharp/basilisk_11.jpg
+    mobile: { light: /images/work/sharp/basilisk_11_mobile.jpg, dark: /images/work/sharp/basilisk_11_mobile.jpg }
+  - /images/work/sharp/basilisk_5.jpg
 intro: "Decentralized Exchange built on Kusama"
 client: GalacticCouncil
 role: "Visual Design, UI & UX Design"
