@@ -813,10 +813,27 @@ body.index-page {
   padding: 0;
 }
 
-/* Small screens: the views are in the bottom menu, so the top bar is just the channel icons, centred */
-@media (max-width: 900px) {
+/* Which menu a screen gets. Desktop bar (views, Contact and icons, stays at the top): wide screens, tablets and
+   unfolded phones (iPhone Duo: 669 or 951 wide, 867 in a browser with buttons down the side).
+   Phone menu (at the bottom, ducks away on scroll): phones, also turned on their side, where there's no height to spare.
+   The same two conditions are used for every menu rule below, and in main.js (contactNavMq). */
+@media (max-width: 639.98px), (max-width: 900px) and (max-height: 479.98px) {
+  /* The views are in the bottom menu, so the top bar is just the channel icons, centred */
   .sidebar-topbar .sidebar-nav.sidebar-accordion {
     display: none;
+  }
+
+  .sidebar-topbar .sidebar-social-icons {
+    width: 100%;
+    justify-content: center;
+    margin-top: 0.1rem;
+  }
+}
+
+/* The narrowest screens with the desktop bar: smaller icon pills, so Contact fits next to the menu */
+@media (min-width: 640px) and (max-width: 719.98px) and (min-height: 480px) {
+  .sidebar-topbar .sidebar-social-icons a {
+    padding: 0 0.7rem;
   }
 }
 
@@ -1176,7 +1193,7 @@ html.entrance-quick .index-page {
 .index-page .sidebar-cta-wrapper > .hero-about-btn { --i: 8.2; }
 .index-page .floating-controls--bottom-left .theme-toggle { --i: 11; }
 
-@media (max-width: 768px) {
+@media (max-width: 639.98px), (max-width: 900px) and (max-height: 479.98px) {
   /* Phones: the menu sits at the bottom, over the slider, so it comes after it. The icons are the first thing at the top */
   .index-page .content-tabs { --i: 11; }
   .index-page .floating-controls--bottom-left .theme-toggle { --i: 11.8; }
@@ -2571,7 +2588,7 @@ html.entrance-quick .index-page {
   display: contents;
 }
 
-/* Hero buttons on every screen: the email address (copies it) and About.
+/* Hero buttons on every screen: Email (copies the address) and About.
    The booking link stays in the Schedule a call button near the end of the page. */
 .sidebar-cta-wrapper .copy-email-btn,
 .unicorn-btn .btn-text--desktop {
@@ -2581,7 +2598,7 @@ html.entrance-quick .index-page {
 /* The canvas is wider than the pill drawn in it (8% left, 11.75% right). Pull that empty
    space out, so the pair is centred and the gap to About is 14px. */
 .hero-section .sidebar-cta-wrapper {
-  --phone-email-width: clamp(12.2rem, 63.6vw, 15.5rem);
+  --phone-email-width: 11rem;
   gap: 14px;
 }
 
@@ -2608,11 +2625,17 @@ html.entrance-quick .index-page {
 .hero-section .unicorn-btn .btn-text--phone,
 .hero-section .unicorn-btn .btn-text--copied {
   display: flex;
+  gap: 0.35rem;
   inset: 0 11.75% 0 8%;
   width: auto;
   font-size: min(0.8125rem, 3.6vw);
   white-space: nowrap;
   transition: opacity 0.2s ease;
+}
+
+.hero-section .btn-text--phone .copy-email-icon {
+  width: 1.1rem;
+  height: 1.1rem;
 }
 
 .hero-section .unicorn-btn .btn-text--copied,
@@ -2625,14 +2648,14 @@ html.entrance-quick .index-page {
 }
 
 /* Desktop: About is already in the top menu, so the email button stands alone */
-@media (min-width: 901px) {
+@media (min-width: 901px), (min-width: 640px) and (min-height: 480px) {
   .sidebar-cta-wrapper .hero-about-btn {
     display: none;
   }
 }
 
-/* Small screens: the view menu sits at the bottom, with the theme switch next to it. */
-@media (max-width: 900px) {
+/* Phones: the view menu sits at the bottom, with the theme switch next to it. */
+@media (max-width: 639.98px), (max-width: 900px) and (max-height: 479.98px) {
   .floating-controls--top-left {
     top: auto;
     bottom: calc(1.5rem + env(safe-area-inset-bottom));
@@ -3558,6 +3581,20 @@ html.entrance-quick .index-page {
   }
 }
 
+/* Contact in the desktop bar scrolls here: stop below the bar, so it doesn't cover the label */
+@media (min-width: 901px), (min-width: 640px) and (min-height: 480px) {
+  #connect {
+    scroll-margin-top: calc(var(--site-topnav-height) - 2.5rem);
+  }
+}
+
+/* Tablets and unfolded phones: this section reaches the screen's edge, so keep the email above the theme switch in the corner */
+@media (min-width: 769px) and (max-width: 900px) and (min-height: 480px) {
+  #connect {
+    padding-bottom: 5.5rem;
+  }
+}
+
 @media (max-width: 768px) {
   :root {
     /* Prevent fixed bottom controls overlapping last content */
@@ -4110,7 +4147,7 @@ html.entrance-quick .index-page {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: var(--space-md);
+    gap: var(--topbar-pill-gap);
     width: 100%;
     max-width: var(--max-project-width);
     margin: 0 auto;
@@ -4120,27 +4157,10 @@ html.entrance-quick .index-page {
     pointer-events: auto;
   }
 
-  .sidebar-nav {
-    order: 1;
-  }
-
   .sidebar-intro {
     order: 2;
     margin-block: 0;
     padding-top: 28px;
-  }
-
-  .sidebar-social-icons {
-    order: 3;
-    width: 100%;
-    justify-content: center;
-    align-self: stretch;
-    margin-top: 0.1rem;
-  }
-
-  .sidebar-topbar .sidebar-social-icons {
-    justify-content: center;
-    align-self: center;
   }
 
   .sidebar-hero,
@@ -4183,7 +4203,6 @@ html.entrance-quick .index-page {
   .sidebar-accordion,
   .sidebar-nav.sidebar-accordion {
     margin-top: 0;
-    width: 100%;
     flex-direction: row;
     flex-wrap: nowrap;
     align-items: center;
@@ -6569,12 +6588,12 @@ img.is-retrying {
   color: var(--color-text);
 }
 
-/* Contact nav hidden in hero — desktop only, revealed after scrolling past intro */
+/* Contact nav hidden in hero — desktop bar only, revealed after scrolling past intro */
 .sidebar-contact-link {
   display: none !important;
 }
 
-@media (min-width: 901px) {
+@media (min-width: 901px), (min-width: 640px) and (min-height: 480px) {
   .index-page.past-hero:not(.about-mode) .sidebar-topbar .sidebar-contact-link {
     display: flex !important;
     align-items: center;
@@ -7491,13 +7510,6 @@ a.home-client-name:active {
 }
 
 @media (max-width: 768px) {
-  .sidebar-social-icons {
-    order: 3;
-    justify-content: center;
-    width: 100%;
-    margin-top: 0.1rem;
-  }
-
   .sidebar-topbar .sidebar-works-item {
     order: 1;
   }

@@ -90,14 +90,21 @@
                         </div>
 
                         <div class="sidebar-cta-wrapper">
-                            <%# Every screen: this button shows the email address and copies it, and the one next to it opens About. Booking stays in the connect section. %>
+                            <%# Every screen: this button copies the email address, and the one next to it opens About (phones only). Booking stays in the connect section. %>
                             <a href="mailto:<%= theme.connect?.email || 'contact@msambora.com' %>"
                                 class="unicorn-btn sidebar-btn"
                                 data-phone-email="<%= theme.connect?.email || 'contact@msambora.com' %>"
+                                aria-label="Email: copy <%= theme.connect?.email || 'contact@msambora.com' %>"
                                 data-us-project-src="/button-sidebar.json" data-us-scale="0.6" data-us-dpi="4.0"
                                 data-us-production="true">
                                 <span class="btn-text btn-text--desktop">Schedule a call</span>
-                                <span class="btn-text btn-text--phone"><%= theme.connect?.email || 'contact@msambora.com' %></span>
+                                <span class="btn-text btn-text--phone">
+                                    <svg class="copy-email-icon" viewBox="0 0 24 24" aria-hidden="true">
+                                        <rect x="9" y="9" width="10" height="10" rx="2" ry="2"></rect>
+                                        <path d="M5 15V7a2 2 0 0 1 2-2h8"></path>
+                                    </svg>
+                                    Email
+                                </span>
                                 <span class="btn-text btn-text--copied" aria-hidden="true">Copied!</span>
                             </a>
                             <a href="mailto:<%= theme.connect?.email || 'contact@msambora.com' %>"

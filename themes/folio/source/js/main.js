@@ -284,7 +284,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
       if (targetLenis) {
         targetLenis.scrollTo(targetElement, {
-          offset: -20,
+          offset: -20 - (parseFloat(getComputedStyle(targetElement).scrollMarginTop) || 0),
           duration: 1.1,
           easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
         });
@@ -1860,9 +1860,9 @@ document.addEventListener('DOMContentLoaded', () => {
     sections.forEach(section => observer.observe(section));
   }
 
-  // --- Topbar Contact: reveal after hero scroll (desktop only) ---
+  // --- Topbar Contact: reveal after hero scroll (desktop bar only) ---
   const heroSection = document.querySelector('.sidebar-intro');
-  const contactNavMq = window.matchMedia('(min-width: 901px)');
+  const contactNavMq = window.matchMedia('(min-width: 901px), (min-width: 640px) and (min-height: 480px)'); // the desktop bar, see style.css
   if (homeView && heroSection && document.body.classList.contains('index-page')) {
     const updateContactNavVisibility = (heroVisible) => {
       if (!contactNavMq.matches) {
@@ -2511,7 +2511,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (touch && e.target.closest?.('img, picture, video, canvas, a:has(img, video, canvas)')) e.preventDefault();
   });
 
-  // Hero button: shows the email address on every screen (its href is mailto: in index.ejs).
+  // Hero button: copies the email address on every screen (its href is mailto: in index.ejs).
 
   // --- Copy Email Functionality ---
   const copyEmailLinks = document.querySelectorAll('.copy-email-btn, [data-phone-email]');
