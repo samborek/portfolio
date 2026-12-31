@@ -813,6 +813,11 @@ body.index-page {
   padding: 0;
 }
 
+/* The icons inside each view, for phones only (below) */
+.sidebar-topbar.page-icons {
+  display: none;
+}
+
 /* Which menu a screen gets. Desktop bar (views, Contact and icons, stays at the top): wide screens, tablets and
    unfolded phones (iPhone Duo: 669 or 951 wide, 867 in a browser with buttons down the side).
    Phone menu (at the bottom, ducks away on scroll): phones, also turned on their side, where there's no height to spare.
@@ -827,6 +832,21 @@ body.index-page {
     width: 100%;
     justify-content: center;
     margin-top: 0.1rem;
+  }
+
+  /* Nothing stays at the top here (2026-12-31, "for now"): each view has its own icons, which scroll away with the page.
+     To make them stay again, remove this rule and the .page-icons one below */
+  .sidebar-topbar-wrapper {
+    visibility: hidden;
+  }
+
+  .sidebar-topbar.page-icons {
+    display: flex;
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 5;
   }
 }
 

@@ -86,9 +86,10 @@
       draw(p, t) { p.pods.style.transform = `translateX(${at([[1.4, 0], [3.4, -648], [5.8, -648], [7.8, 0]], t).toFixed(2)}px)`; }
     },
     // Page: starts while it is still loading, everything enters as on the site, then it scrolls until the picture fills the frame and the numbers count up. At the end the page empties and loads again.
+    // first: it starts here, right before the first letter, so it moves the moment the slide is in front (the empty moment before is only for the next rounds)
     // rest: with reduced motion the slide stands still at this second, with the page loaded
     page: {
-      round: 15.6, fresh: true, rest: 4, html: src => `<div class="landing" style="${box(-1, -1, 1514, 984, 'overflow:hidden;border-radius:26px;background:#f6f6ec')}"><div style="${box(1, 1, 1512, 982)}">
+      round: 15.6, fresh: true, first: .7, rest: 4, html: src => `<div class="landing" style="${box(-1, -1, 1514, 984, 'overflow:hidden;border-radius:26px;background:#f6f6ec')}"><div style="${box(1, 1, 1512, 982)}">
         <div class="view" style="${box(0, 0, 1512, 982)}"><div class="scene" style="${box(0, 0, 1512, 982)}"><img src="${src}water-a.${ext}" alt="" style="${box(0, 0, 1512, 982)}"><img class="ripple" src="${src}water-b.${ext}" alt="" style="${box(0, 690, 1512, 292)}"></div></div>
         <div class="intro" style="${box(0, 0, 1512, 982)}">${TITLE.map(([text, look, y, h, xs]) => { let i = 0; return [...text].map((c, n) => c === ' ' ? '' : line(xs[i++], y, 100, h, look, c).replace('<span', `<span data-n="${n}"`)).join(''); }).join('')}
           <div class="copy" style="${box(0, 0, 1512, 982)}">${line(423.4, 433.1, 680, 27, 'sans big', 'Earn sustainable yield through strategies built on productive')}${line(391.8, 461, 740, 27, 'sans big', 'assets, enhanced by DeFi, and protected by cutting-edge security.')}</div>
@@ -148,7 +149,7 @@
   const still = matchMedia('(prefers-reduced-motion: reduce)'), square = matchMedia('(max-width: 768px)');
   document.querySelectorAll('[data-phone-ui]').forEach(layer => {
     const card = layer.parentElement, src = layer.dataset.src.replace(/plaant-ui\/$/, /^(page|columns)$/.test(layer.dataset.phoneUi) ? 'hydration-ui/' : 'plaant-ui/'), slide = card.closest('.project-slide-item'); // slide: in the main page slider, only the one in front moves
-    const rest = SCREENS[(PLACES[layer.dataset.phoneUi] || [['']])[0][0]]?.rest; let screens = [], now = '', on = false, frame = 0, clock = 0, last = 0;
+    const { rest, fresh, first = 0 } = SCREENS[(PLACES[layer.dataset.phoneUi] || [['']])[0][0]] || {}; let screens = [], now = '', made, on = false, frame = 0, clock = first, last = 0;
     const picture = () => [...card.querySelectorAll('img')].find(img => !layer.contains(img) && img.offsetParent && img.naturalWidth);
     // Lays the layer exactly over the picture, which fills the card and may be cropped or zoomed a little
     const fit = () => {
@@ -156,12 +157,13 @@
       const a = card.getBoundingClientRect(), b = img.getBoundingClientRect(), wide = square.matches ? [1400, 1400] : [2600, 1462], k = Math.max(b.width / wide[0], b.height / wide[1]);
       layer.style.transform = `translate(${b.left - a.left - card.clientLeft + (b.width - wide[0] * k) / 2}px,${b.top - a.top - card.clientTop + (b.height - wide[1] * k) / 2}px) scale(${k})`;
     };
-    const build = async () => {
-      const name = layer.dataset.phoneUi + (square.matches ? '_mobile' : ''); if (name === now) return; now = name; layer.classList.remove('is-ready');
+    const build = () => { const name = layer.dataset.phoneUi + (square.matches ? '_mobile' : ''); return name === now ? made : (made = make(now = name)); }; // everyone who asks waits for the same one
+    const make = async name => {
+      layer.classList.remove('is-ready');
       await known; if (now !== name) return;
       layer.innerHTML = PLACES[name].map(([screen]) => `<div class="phone-ui-screen">${SCREENS[screen].html(src)}</div>`).join('');
       PLACES[name].forEach(([, m], i) => [...layer.children[i].children].forEach(part => tilt(part, m)));
-      screens = PLACES[name].map(([screen], i) => ({ ...SCREENS[screen], parts: SCREENS[screen].find(layer.children[i]), late: i * 1.3 })); clock = 0; draw(); fit();
+      screens = PLACES[name].map(([screen], i) => ({ ...SCREENS[screen], parts: SCREENS[screen].find(layer.children[i]), late: i * 1.3 })); clock = first; draw(); fit();
       // Shows only when its pictures and letters are there, so nothing flickers
       await Promise.all([...layer.querySelectorAll('img')].map(img => img.decode().catch(() => {})).concat((name.startsWith('page') ? ['500 20px LandingSerif', 'italic 400 20px LandingSerif', '400 20px LandingSans'] : /^columns/.test(name) ? [] : ['600 20px PhoneUI', '500 20px PhoneUI']).map(f => document.fonts.load(f).catch(() => {}))));
       if (now === name) { layer.classList.add('is-ready'); fit(); }
@@ -169,10 +171,19 @@
     const draw = () => screens.forEach(s => s.draw(s.parts, Math.max(0, clock - s.late) % s.round));
     const tick = time => { clock += Math.min(.05, (time - last) / 1000); last = time; draw(); frame = requestAnimationFrame(tick); };
     const run = () => { cancelAnimationFrame(frame); layer.hidden = still.matches && !rest; if (still.matches && rest && screens.length) { clock = rest; draw(); } if (!on || still.matches || !layer.classList.contains('is-ready')) return; last = performance.now(); frame = requestAnimationFrame(tick); };
-    const start = async again => { if ((still.matches && !rest) || !picture()) return; await build(); if (again && screens.some(s => s.fresh)) { clock = 0; draw(); } run(); };
-    new IntersectionObserver(([e]) => { const before = on; on = e.isIntersecting && (!slide || e.intersectionRatio >= .5); on ? start(!before) : run(); }, { threshold: slide ? .5 : .15 }).observe(card);
-    card.querySelectorAll('picture img, :scope > img').forEach(img => img.addEventListener('load', () => { fit(); if (on) start(); }));
+    const start = async again => { if ((still.matches && !rest) || !picture()) return; await build(); if (again && fresh) reset(); run(); };
+    const reset = () => { clock = first; draw(); };
+    // The landing page (fresh) starts when half of it shows. Once it is out of view it goes back to its first moment, so it never jumps when it returns
+    const enough = slide || fresh ? .5 : .15;
+    new IntersectionObserver(entries => { const e = entries.at(-1), before = on; on = e.isIntersecting && e.intersectionRatio >= enough; on ? before || start(true) : run(); if (fresh && !still.matches && e.intersectionRatio < .15) reset(); }, { threshold: fresh ? [.15, enough] : enough }).observe(card);
+    // Its letters and pictures (about 100 KB) are there before the slide is: in the slider once someone uses the page, on the project page when it is a screen away
+    let wanted = false; const ahead = () => { wanted = true; if (picture()) build().then(run); }; // no still picture yet: once it has loaded
+    if (fresh && !navigator.connection?.saveData) {
+      if (slide) (window.folioTouched || Promise.resolve()).then(ahead);
+      else new IntersectionObserver((entries, near) => { if (entries.some(e => e.isIntersecting)) { near.disconnect(); ahead(); } }, { rootMargin: '100% 0px' }).observe(card);
+    }
+    card.querySelectorAll('picture img, :scope > img').forEach(img => img.addEventListener('load', () => { fit(); if (on) start(); else if (wanted) ahead(); }));
     new ResizeObserver(() => { fit(); if (on) start(); }).observe(card);
-    [still, square].forEach(q => q.addEventListener('change', () => { if (on) start(); run(); }));
+    [still, square].forEach(q => q.addEventListener('change', () => { if (on) start(); else if (wanted) ahead(); run(); }));
   });
 })();
