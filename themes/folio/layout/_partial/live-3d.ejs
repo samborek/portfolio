@@ -15,7 +15,7 @@
         <img src="<%- url_for(item.light) %>" alt="<%= item.alt || '' %>" <%- still %> decoding="async" draggable="false">
     </picture>
 </div>
-<script defer src="<%- url_for('/js/northfound.js') %>?v=20"></script>
+<script defer src="<%- url_for('/js/northfound.js') %>?v=21"></script>
 <% } else if (item.grid) { %>
 <%# live: gradients or flora, grid: four pieces in one slide, wide and narrow tiles swap sides in the second row %>
 <div class="image-container image-container--video image-container--grid loaded" data-live>

@@ -2880,7 +2880,11 @@ document.addEventListener('DOMContentLoaded', () => {
     tries.set(img, count + 1);
     img.classList.add('is-retrying');
     // Setting the same address again starts a new download, also inside <picture>. The random part spreads the tries out
-    setTimeout(() => { if (img.getAttribute('src')) img.setAttribute('src', img.getAttribute('src')); }, WAITS[count] * (1 + Math.random() * .3));
+    setTimeout(() => {
+      // Broken twice: maybe this browser can't open the AVIF. Without that offer it takes the JPEG (scripts/avif.js)
+      if (count) img.closest('picture')?.querySelectorAll('source[type="image/avif"]').forEach(offer => offer.remove());
+      if (img.getAttribute('src')) img.setAttribute('src', img.getAttribute('src'));
+    }, WAITS[count] * (1 + Math.random() * .3));
   };
   const arrived = img => { tries.delete(img); lost.delete(img); img.classList.remove('is-retrying'); };
   document.addEventListener('error', e => { if (e.target.tagName === 'IMG') failed(e.target); }, true);

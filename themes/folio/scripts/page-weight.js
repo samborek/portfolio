@@ -6,7 +6,7 @@
 //    The moving post wall has NAME_wall-360.webp in the same way. Computers with a normal (not Retina) screen up to 1600 px wide take the copy too
 //    High quality slides are in images/work/sharp: NAME (up to 3840 px) with the copies NAME-2600 and NAME-1600, JPEG or lossless WebP. The browser
 //    takes the one that fits its screen. A square for phones (NAME_mobile) has a copy NAME_mobile-2100 for unfolded phones: about 670 points wide,
-//    3 pixels per point. The pictures are made by HydrationProjects/portfolio-sharp-pictures/encode.py from the originals, never from a compressed copy
+//    3 pixels per point. The Hydration screens that are zoomed on phones have a copy NAME-5200 for them too. The pictures are made by HydrationProjects/portfolio-sharp-pictures/encode.py from the originals, never from a compressed copy
 // 2. The 3D slides ask for their scripts once per slide. The page keeps the first request and drops the repeats.
 const fs = require('fs');
 const path = require('path');
@@ -28,9 +28,10 @@ hexo.extend.filter.register('after_render:html', function (html) {
     const name = src.replace(/\.\w+$/, '');
     const copies = [1600, 2600].filter(size => size < width).map(size => [['.jpg', '.webp'].map(end => `${name}-${size}${end}`).find(has), size])
       .filter(([copy]) => copy && bytes(copy) < bytes(src)); // a flat screen saved without loss can be smaller whole than its copy: then everyone gets the whole one
-    if (!copies.length) return tag;
-    const list = [...copies, [src, width]].map(([file, size]) => `${file} ${size}w`).join(', ');
-    return tag.replace(/^<img\b/, `<img srcset="${list}" sizes="${room || `${PHONE} ${zoomed ? 800 : 420}px, (max-width: 768px) ${zoomed ? 250 : 100}vw, ${home ? 'min(100vw, 1230px)' : '(max-width: 1100px) 100vw, 75vw'}`}"`);
+    const big = ['.jpg', '.webp'].map(end => `${name}-5200${end}`).find(has); // Hydration's zoomed screens on an unfolded phone
+    if (!copies.length && !big) return tag;
+    const list = [...copies, [src, width], ...(big ? [[big, 5200]] : [])].map(([file, size]) => `${file} ${size}w`).join(', ');
+    return tag.replace(/^<img\b/, `<img srcset="${list}" sizes="${room || `${PHONE} ${zoomed ? big || name.includes('hydration_looper_details') ? 1100 : 800 : 420}px, (max-width: 768px) ${zoomed ? 250 : 100}vw, ${home ? 'min(100vw, 1230px)' : '(max-width: 1100px) 100vw, 75vw'}`}"`);
   };
 
   const seen = new Set();

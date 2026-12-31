@@ -2,6 +2,9 @@
 // as normal page elements tilted onto each phone's screen. Runs only while the slide is on screen. With reduced motion the picture stays still.
 // PLACES come from the cameras in HydrationProjects/portfolio-plaant/phones3d (ui/geo.py there): from screen pixels (698 x 1518) to picture pixels.
 (() => {
+  // The pages that scroll are AVIF where the browser can read it (tried on a 2 px picture), else JPEG. Both are next to each other
+  let ext = 'jpg'; const tiny = new Image(); tiny.src = 'data:image/avif;base64,AAAAIGZ0eXBhdmlmAAAAAGF2aWZtaWYxbWlhZk1BMUEAAADrbWV0YQAAAAAAAAAhaGRscgAAAAAAAAAAcGljdAAAAAAAAAAAAAAAAAAAAAAOcGl0bQAAAAAAAQAAAB5pbG9jAAAAAEQAAAEAAQAAAAEAAAETAAAAGwAAAChpaW5mAAAAAAABAAAAGmluZmUCAAAAAAEAAGF2MDFDb2xvcgAAAABqaXBycAAAAEtpcGNvAAAAFGlzcGUAAAAAAAAAAgAAAAIAAAAQcGl4aQAAAAADCAgIAAAADGF2MUOBIAAAAAAAE2NvbHJuY2x4AAEADQAGgAAAABdpcG1hAAAAAAAAAAEAAQQBAoMEAAAAI21kYXQSAAoEOAA2CTIREsACCCCEAABo0wiMHFOC3fA=';
+  const known = tiny.decode().then(() => { ext = 'avif'; }, () => {});
   const PLACES = {
     three: [['timelapse', [0.581891,-0.0820979,-1.71055e-05,-0.00689284,0.714129,-5.30219e-06,359.507,149.155,1.0]], ['environment', [0.581891,-0.0820979,-1.71055e-05,-0.00689284,0.714129,-5.30219e-06,1780.2,149.155,1.0]]],
     three_mobile: [['timelapse', [0.568483,-0.0788388,-1.71031e-05,-0.00371101,0.686157,-5.30145e-06,155.964,122.878,1.0]], ['environment', [0.569115,-0.0789266,-1.71221e-05,-0.00371514,0.686921,-5.30735e-06,801.893,267.017,1.0]]],
@@ -25,7 +28,7 @@
   // Long web pages that scroll slowly inside their frames. Each page: picture, place in the slide, first and last scroll position, delay in seconds, shades that fall on it
   const LONG = { landing: 4420 / 1325, product: 5245 / 520, left: 2817 / 1512, right: 3210 / 1512 }; // height of each page for a width of 1
   const pages = (list, slow = 1) => ({
-    round: 23 * slow, html: src => list.map(([name, x, y, w, h, from, , , shades]) => [name, x - 1.2, y - 1.2, w + 2.4, h + 2.4, from, shades]).map(([name, x, y, w, h, from, shades]) => /* a hair larger, so no edge of the still picture shows */ `<div style="${box(x, y, w, h, 'overflow:hidden')}"><img class="long" src="${src}${name}.jpg" alt="" style="${box(0, -from, w, w * LONG[name])}">${(shades || []).map(([a, b, c, d, color]) => `<i style="${box(a - x, b - y, c, d, `box-shadow:0 16.4px 62.7px ${color}`)}"></i>`).join('')}</div>`).join(''),
+    round: 23 * slow, html: src => list.map(([name, x, y, w, h, from, , , shades]) => [name, x - 1.2, y - 1.2, w + 2.4, h + 2.4, from, shades]).map(([name, x, y, w, h, from, shades]) => /* a hair larger, so no edge of the still picture shows */ `<div style="${box(x, y, w, h, 'overflow:hidden')}"><img class="long" src="${src}${name}.${ext}" alt="" style="${box(0, -from, w, w * LONG[name])}">${(shades || []).map(([a, b, c, d, color]) => `<i style="${box(a - x, b - y, c, d, `box-shadow:0 16.4px 62.7px ${color}`)}"></i>`).join('')}</div>`).join(''),
     find: el => [...el.querySelectorAll(".long")],
     draw(p, t) { list.forEach(([, , , , , from, to, late], i) => { p[i].style.transform = `translateY(${at([[2 + late, 0], [10 + late, from - to], [12.5 + late, from - to], [20.5 + late, 0]], t / slow, glide).toFixed(2)}px)`; }); }
   });
@@ -86,7 +89,7 @@
     // rest: with reduced motion the slide stands still at this second, with the page loaded
     page: {
       round: 15.6, fresh: true, rest: 4, html: src => `<div class="landing" style="${box(-1, -1, 1514, 984, 'overflow:hidden;border-radius:26px;background:#f6f6ec')}"><div style="${box(1, 1, 1512, 982)}">
-        <div class="view" style="${box(0, 0, 1512, 982)}"><div class="scene" style="${box(0, 0, 1512, 982)}"><img src="${src}water-a.jpg" alt="" style="${box(0, 0, 1512, 982)}"><img class="ripple" src="${src}water-b.jpg" alt="" style="${box(0, 690, 1512, 292)}"></div></div>
+        <div class="view" style="${box(0, 0, 1512, 982)}"><div class="scene" style="${box(0, 0, 1512, 982)}"><img src="${src}water-a.${ext}" alt="" style="${box(0, 0, 1512, 982)}"><img class="ripple" src="${src}water-b.${ext}" alt="" style="${box(0, 690, 1512, 292)}"></div></div>
         <div class="intro" style="${box(0, 0, 1512, 982)}">${TITLE.map(([text, look, y, h, xs]) => { let i = 0; return [...text].map((c, n) => c === ' ' ? '' : line(xs[i++], y, 100, h, look, c).replace('<span', `<span data-n="${n}"`)).join(''); }).join('')}
           <div class="copy" style="${box(0, 0, 1512, 982)}">${line(423.4, 433.1, 680, 27, 'sans big', 'Earn sustainable yield through strategies built on productive')}${line(391.8, 461, 740, 27, 'sans big', 'assets, enhanced by DeFi, and protected by cutting-edge security.')}</div>
           <div class="go" style="${box(627.5, 520.9, 257, 48, 'border-radius:32px;background:#e53e76;line-height:48px')}">${line(71.1, 14, 130, 19, 'sans', 'Launch the app', 'color:#fff;font-size:16px')}</div></div>
@@ -155,6 +158,7 @@
     };
     const build = async () => {
       const name = layer.dataset.phoneUi + (square.matches ? '_mobile' : ''); if (name === now) return; now = name; layer.classList.remove('is-ready');
+      await known; if (now !== name) return;
       layer.innerHTML = PLACES[name].map(([screen]) => `<div class="phone-ui-screen">${SCREENS[screen].html(src)}</div>`).join('');
       PLACES[name].forEach(([, m], i) => [...layer.children[i].children].forEach(part => tilt(part, m)));
       screens = PLACES[name].map(([screen], i) => ({ ...SCREENS[screen], parts: SCREENS[screen].find(layer.children[i]), late: i * 1.3 })); clock = 0; draw(); fit();

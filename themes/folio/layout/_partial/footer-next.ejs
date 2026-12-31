@@ -81,7 +81,13 @@
       const theme = document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
       return [...document.getElementById('fn-slides').content.children].filter(q => !q.dataset.theme || q.dataset.theme === theme);
     };
-    const load = q => { const img = document.importNode(q); if (img.srcset) img.sizes = '46vw'; return img.decode().then(() => img, () => null); };
+    const load = q => {
+      const img = document.importNode(q), avif = q.dataset.avif || q.closest('picture')?.querySelector('source')?.srcset;
+      // When a picture on this page came as AVIF, the browser reads it: take these as AVIF too (scripts/avif.js)
+      if (avif && [...document.images].some(p => /\.avif$/.test(p.currentSrc))) img.srcset = avif;
+      if (img.srcset) img.sizes = '46vw';
+      return img.decode().then(() => img, () => null);
+    };
     const clear = keep => box.querySelectorAll('img').forEach(q => { if (q !== cover && q !== keep) q.remove(); });
     const play = async () => {
       if (on) return;
@@ -91,7 +97,7 @@
       for (let i = 1; ; i++) {
         const [img] = await Promise.all([next, wait(pause)]);
         if (mine !== run) return;
-        next = i % (list.length + 1) === list.length ? Promise.resolve(cover.cloneNode()) : load(list[i % (list.length + 1)]);
+        next = i % (list.length + 1) === list.length ? load(cover) : load(list[i % (list.length + 1)]);
         if (!img) { pause = 0; await wait(50); continue; }
         box.append(img);
         await fade(img);

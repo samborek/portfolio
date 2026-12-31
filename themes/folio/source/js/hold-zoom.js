@@ -29,13 +29,14 @@
     const isVideo = media.tagName === 'VIDEO';
     if (!isVideo || media.readyState < 2) {
       const img = new Image();
-      img.src = isVideo ? media.poster : media.dataset.zoomSrc || media.currentSrc || media.src; // zoomSrc: the full file when a smaller one is on screen
+      const best = url => /\.avif$/.test(media.currentSrc) ? url.replace(/(\/sharp\/.+)\.\w+$/, '$1.avif') : url; // this browser takes AVIF: the full picture too (scripts/avif.js)
+      img.src = isVideo ? media.poster : media.dataset.zoomSrc && best(media.dataset.zoomSrc) || media.currentSrc || media.src; // zoomSrc: the full file when a smaller one is on screen
       img.alt = '';
       // A sharp slide shown from a smaller copy: the magnifier starts with that one and changes to the full picture as soon as it's here
       const plain = url => url.replace(/(-\d+)?\.\w+$/, '');
-      if (!isVideo && /\/sharp\//.test(media.currentSrc) && media.currentSrc !== media.src && plain(media.currentSrc) === plain(media.src)) {
+      if (!isVideo && /\/sharp\//.test(media.currentSrc) && media.currentSrc !== best(media.src) && !/-5200\./.test(media.currentSrc) && plain(media.currentSrc) === plain(media.src)) {
         const full = new Image();
-        full.src = media.src;
+        full.src = best(media.src);
         full.decode().then(() => { img.src = full.src; }, () => {});
       }
       return { el: img, stop() {} };

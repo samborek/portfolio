@@ -299,6 +299,9 @@
   --font-display: var(--font-display-quablo);
 }
 
+/* The wrapper that offers a picture as AVIF first (scripts/avif.js): not there for the layout */
+.pic { display: contents; }
+
 /* Touch screens: holding a picture opens no save / copy / share menu (iOS). Text and text links
    keep theirs. Android ignores touch-callout, main.js cancels its menu. */
 @media (pointer: coarse) {

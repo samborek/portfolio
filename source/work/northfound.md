@@ -27,8 +27,8 @@ carousel:
   # Every phone, rock and mountain is its own layer and moves with the scroll. `light` is the same scene standing still
   - live: northfound
     scene: phones
-    light: /images/work/northfound/landing_phones_plastic.webp
-    still_square: /images/work/northfound/landing_phones_plastic_square.webp
+    light: /images/work/sharp/northfound/iphones.jpg
+    still_square: /images/work/sharp/northfound/iphones_square.jpg
     alt: "Two black iPhones with the Northfound landing page and its features, between large ice crystals"
     home_caption:
       title: "On the phone"
@@ -55,7 +55,7 @@ carousel:
     home_caption: *logo
   # square: the same slide arranged for phones, nothing cut off. Figma "Northfound", section Phone slides
   - light: /images/work/northfound/in-use-ice-cap.webp
-    square: /images/work/northfound/in-use-ice-cap_square.webp
+    square: /images/work/sharp/northfound/in-use_square.jpg
   - live: northfound
     scene: versions
     light: /images/work/northfound/versions-exact.webp
