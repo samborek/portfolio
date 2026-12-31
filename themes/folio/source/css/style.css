@@ -3749,16 +3749,9 @@ html.entrance-quick .index-page {
   text-align: center;
 }
 
-/* Responsive adjustments */
-@media (max-width: 768px) {
-
-  .experience-grid,
-  .resume-lists-grid {
-    grid-template-columns: 1fr;
-    gap: var(--space-xl);
-  }
-
-  /* Smartphones: scope tags below description */
+/* Phones: the services (scope tags) in one row under the description. Tablets and unfolded phones get the list
+   beside it, as on desktop: the same sizes as the top bar, see "Which menu a screen gets" */
+@media (max-width: 639.98px), (max-width: 768px) and (max-height: 479.98px) {
   .project-text-body {
     display: flex;
     flex-direction: column;
@@ -3798,6 +3791,27 @@ html.entrance-quick .index-page {
     margin: 0 0.35rem;
     padding: 0 0.1rem;
     white-space: nowrap;
+  }
+}
+
+/* Narrow tablets and unfolded phones: the list needs less space between its two columns */
+@media (min-width: 640px) and (max-width: 768px) and (min-height: 480px) {
+  .project-text-body {
+    column-gap: 1.5rem;
+  }
+
+  .project-scope-tags {
+    column-gap: 2rem;
+  }
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+
+  .experience-grid,
+  .resume-lists-grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-xl);
   }
 }
 
@@ -4055,23 +4069,6 @@ html.entrance-quick .index-page {
 
   .project-meta-row .project-year {
     display: none;
-  }
-
-  .project-scope-tags {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 0.25rem 0.5rem;
-  }
-
-  .scope-tag::before {
-    content: none;
-  }
-
-  .scope-separator {
-    display: inline;
-    margin: 0 0.75rem;
-    padding: 0 0.25rem;
   }
 
   .content-tabs,
@@ -4445,15 +4442,6 @@ html.entrance-quick .index-page {
 }
 
 @media (max-width: 768px) {
-  .project-scope-tags {
-    gap: 0.125rem 0.25rem;
-  }
-
-  .scope-separator {
-    margin: 0 0.35rem;
-    padding: 0 0.1rem;
-  }
-
   /* Sidebar hero: keep bottom breathing room (immune to shrunk --space-* tokens) */
   .hero-section,
   .sidebar {
@@ -8948,6 +8936,53 @@ a:hover {
     overflow: hidden;
     border-radius: 7cqw;
     box-shadow: 0 0 0 1.6cqw #0d0d0e, 0 8cqw 16cqw rgba(0, 25, 44, 0.35);
+  }
+}
+
+/* Project pages on tablets and unfolded phones: slides and texts share the side margin of the header and the
+   "Next project" tile (--page-side). Only on phones do the slides run to the screen's edges. Same sizes as the
+   desktop bar, see "Which menu a screen gets"; from 1024 px the page has its own margin. */
+@media (min-width: 640px) and (max-width: 1023px) and (min-height: 480px), (min-width: 901px) and (max-width: 1023px) {
+  .project-page {
+    --page-side: 2rem;
+  }
+
+  .project-image-stack > .image-container,
+  .project-image-stack > .raw-shader-image,
+  .project-image-stack > .project-image-columns {
+    width: calc(100% - 2 * var(--page-side));
+    margin-inline: var(--page-side);
+  }
+
+  /* Over the square corners phones have */
+  .project-image-stack .image-container,
+  .project-image-stack .raw-shader-image {
+    border-radius: var(--radius-l) !important;
+  }
+
+  .project-image-stack .piece-tile {
+    border-radius: var(--radius-m);
+  }
+
+  /* The moving row of posts still runs from edge to edge, its posts and texts stand on the same margin */
+  .project-image-stack .project-lede,
+  .project-image-stack .social-strip-foot,
+  .project-image-stack .social-strip-track:not(.is-live) {
+    padding-inline: var(--page-side);
+  }
+
+  .social-strip-track {
+    scroll-padding-inline: var(--page-side);
+  }
+
+  .social-strip-track.is-live {
+    --strip-inset: var(--page-side);
+  }
+}
+
+@media (min-width: 640px) and (max-width: 768px) and (min-height: 480px) {
+  .project-page {
+    --page-side: 1.5rem;
   }
 }
 
