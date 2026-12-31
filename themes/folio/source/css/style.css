@@ -834,10 +834,19 @@ body.index-page {
     margin-top: 0.1rem;
   }
 
-  /* Nothing stays at the top here (2026-12-31, "for now"): each view has its own icons, which scroll away with the page.
-     To make them stay again, remove this rule and the .page-icons one below */
-  .sidebar-topbar-wrapper {
+  /* The icons don't stay at the top here (2026-12-31, "for now"): each view has its own, which scroll away with the page.
+     To make them stay again, remove this rule, the blur's below it and the .page-icons one */
+  .sidebar-topbar-wrapper .sidebar-topbar {
     visibility: hidden;
+  }
+
+  /* Only the blur stays, a bit shorter than under the bar (82px). It comes in as the icons leave, so they are sharp
+     at the top of the page: --page-moved goes from 0 to 1 (main.js) */
+  .sidebar-topbar-wrapper .sidebar-topbar-bg {
+    bottom: auto;
+    height: 3.75rem;
+    opacity: var(--page-moved, 0);
+    transition: opacity 0.2s ease-out;
   }
 
   .sidebar-topbar.page-icons {

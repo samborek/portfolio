@@ -1810,6 +1810,23 @@ document.addEventListener('DOMContentLoaded', () => {
     if (unicornScript) document.readyState === 'complete' ? fetchUnicornStudio() : window.addEventListener('load', () => setTimeout(fetchUnicornStudio, 200), { once: true });
   }
 
+  // --- Phones: the blur at the top comes in as the icons there scroll away (--page-moved, style.css) ---
+  const topBlur = document.querySelector('.sidebar-topbar-bg');
+  const appViews = [...document.querySelectorAll('.app-view')];
+  if (topBlur && appViews.length) {
+    let moved = '';
+    const updateTopBlur = () => {
+      const view = appViews.find(v => v.classList.contains('is-entering')) || appViews.find(v => v.classList.contains('is-active'));
+      const next = Math.min(1, Math.max(0, ((view ? view.scrollTop : 0) - 8) / 40)).toFixed(2);
+      if (next !== moved) topBlur.style.setProperty('--page-moved', moved = next);
+    };
+    appViews.forEach(view => {
+      view.addEventListener('scroll', updateTopBlur, { passive: true });
+      new MutationObserver(updateTopBlur).observe(view, { attributes: true, attributeFilter: ['class'] }); // another view opens
+    });
+    updateTopBlur();
+  }
+
   // --- Sidebar & ScrollSpy ---
   const homeView = document.getElementById('home-view');
   const sections = document.querySelectorAll('section[id^="project-"], #more-works, #experience, #clients, #connect');
