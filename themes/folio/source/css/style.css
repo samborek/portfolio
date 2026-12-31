@@ -845,6 +845,15 @@ body.index-page {
   .sidebar-topbar-wrapper .sidebar-topbar-bg {
     bottom: auto;
     height: 3.75rem;
+    /* The page's own colour on top of the blur, so it blends with the light or dark theme. Eased, so no edge shows */
+    background: linear-gradient(
+      to bottom,
+      var(--color-bg) 0%,
+      color-mix(in srgb, var(--color-bg) 86%, transparent) 25%,
+      color-mix(in srgb, var(--color-bg) 58%, transparent) 50%,
+      color-mix(in srgb, var(--color-bg) 24%, transparent) 75%,
+      transparent 100%
+    );
     opacity: var(--page-moved, 0);
     transition: opacity 0.2s ease-out;
   }
