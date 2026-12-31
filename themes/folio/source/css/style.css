@@ -8986,6 +8986,89 @@ a:hover {
   }
 }
 
+/* The top of a project page on the same screens: name and description on the left, scope and credits on the right,
+   in smaller type and with tighter gaps, so the first slide shows without scrolling */
+@media (min-width: 640px) and (max-width: 1179px) and (min-height: 480px), (min-width: 901px) and (max-width: 1179px) {
+  article.project-page {
+    --project-text-size: 0.9375rem;
+    padding-top: max(1.5rem, env(safe-area-inset-top)); /* Back and Live site keep clear of the screen's edge and round corners */
+  }
+
+  article.project-page .project-header {
+    margin-bottom: 2.25rem;
+  }
+
+  article.project-page .project-header-top {
+    margin-bottom: 0;
+    padding-bottom: 0;
+    border-bottom: 0; /* no room for the line this close to the buttons */
+  }
+
+  article.project-page .project-hero {
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    gap: 0.875rem clamp(2rem, 6vw, 4rem);
+  }
+
+  article.project-page .hero-title {
+    grid-column: 1;
+    margin-bottom: 0;
+    font-size: 3rem;
+  }
+
+  article.project-page .hero-main {
+    grid-column: 1;
+  }
+
+  article.project-page .hero-facts {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    gap: 1rem;
+    padding-top: 0.375rem; /* first heading level with the name */
+  }
+
+  article.project-page .hero-fact {
+    gap: 0.125rem 0.5rem;
+  }
+
+  article.project-page .hero-fact .hugeicon {
+    width: 1.125rem;
+    height: 1.125rem;
+  }
+
+  article.project-page .hero-fact--quiet .hugeicon {
+    padding: 0.125rem;
+  }
+
+  article.project-page .project-body .hero-fact h2,
+  article.project-page .project-body .hero-fact p {
+    font-size: 0.875rem;
+  }
+
+  article.project-page .project-content {
+    margin-bottom: 0;
+    padding-bottom: 0;
+  }
+
+  article.project-page > .project-image-stack {
+    margin-top: 2.5rem;
+  }
+
+  /* The text above the first slide: a wider line, so it takes fewer of them */
+  article.project-page > .project-image-stack > .project-lede:first-child {
+    margin-bottom: min(0rem, 1.5rem - var(--space-xl)); /* no more than 1.5rem to the slide, also where the stack's gap is larger */
+    padding-bottom: 0;
+  }
+
+  article.project-page .project-lede h2 {
+    margin-bottom: 0.25rem;
+  }
+
+  article.project-page .project-lede p {
+    max-width: 44em;
+  }
+}
+
 /* Project pages on laptops and up. Top: name, description, then scope and credits, all in one row.
    Below it: texts in a narrow column on the left, slides on the right.
    A text stays in view beside its slides (--slides, set in project.ejs) while they scroll past. */
