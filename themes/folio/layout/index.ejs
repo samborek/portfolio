@@ -310,7 +310,7 @@ src="<%- previewSrcs[0] || '' %>"
 <div class="social-wall-col" style="--n: <%= col.length %>; --i: <%= ci %>">
 <div class="social-wall-track<%= ci % 2 ? ' is-down' : '' %>">
 <% [0, 1].forEach(function(copy) { col.forEach(function(post) { %>
-<img src="<%- url_for('/images/work/hydration_social_' + post + '_wall.webp') %>" alt="" loading="lazy" decoding="async" draggable="false" onload="this.closest('.image-container').classList.add('loaded')">
+<% const postSrc = '/images/work/sharp/hydration_social_' + post + '.jpg'; %><img src="<%- url_for(postSrc) %>" srcset="<%- post_srcset(postSrc) %>" sizes="(max-width: 500px) 180px, (max-width: 768px) 47vw, 280px" alt="" loading="lazy" decoding="async" draggable="false" onload="this.closest('.image-container').classList.add('loaded')">
 <% }); }); %>
 </div>
 </div>

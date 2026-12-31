@@ -511,9 +511,11 @@ document.addEventListener('DOMContentLoaded', () => {
         ? (recent[recent.length - 1][1] - recent[0][1]) / Math.max(1, recent[recent.length - 1][0] - recent[0][0])
         : 0;
       const step = slideStep || wrapper.clientWidth;
-      const flicked = Math.abs(velocity) > 0.35 && Math.abs(dragDelta) > 16 && Math.sign(velocity) === Math.sign(dragDelta);
-      if (!cancelled && (Math.abs(dragDelta) > step * 0.2 || flicked)) {
-        goBy(dragDelta < 0 ? 1 : -1);
+      // Measured from where the finger came down: on a busy phone a quick flick can arrive as one single move
+      const moved = swipeLatestX - swipeStartX;
+      const flicked = Math.abs(velocity) > 0.35 && Math.abs(moved) > 26 && Math.sign(velocity) === Math.sign(moved);
+      if (!cancelled && (Math.abs(moved) > step * 0.2 || flicked)) {
+        goBy(moved < 0 ? 1 : -1);
       } else {
         goTo(activeIndex); // not far enough: glide back
       }
@@ -536,6 +538,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     wrapper.addEventListener('pointermove', (event) => {
       if (swipePointerId !== event.pointerId) return;
+      if (wrapper.edgeWay === 'scroll') return; // this touch scrolls the page (edge of the phone, end of this file)
 
       swipeLatestX = event.clientX;
       swipeLatestY = event.clientY;
@@ -2796,7 +2799,7 @@ document.addEventListener('DOMContentLoaded', () => {
       flow();
     });
     track.addEventListener('pointermove', event => {
-      if (!press || event.pointerId !== press.id) return;
+      if (!press || event.pointerId !== press.id || track.edgeWay === 'scroll') return;
       const moved = event.clientX - press.from;
       if (!press.dragging) {
         const mouse = event.pointerType === 'mouse';
@@ -2887,6 +2890,85 @@ document.addEventListener('DOMContentLoaded', () => {
   scan(); addEventListener('load', scan);
   addEventListener('online', () => { const again = [...lost]; lost.clear(); again.forEach(img => { tries.delete(img); failed(img); }); });
 })();
+
+// iPhone and iPad: Safari goes to the previous or next page when a finger swipes in from the screen's edge. The sliders reach both edges,
+// and an unfolded phone is held there, so Safari kept taking swipes meant for a slider. To keep such a swipe, preventDefault has to be
+// called when the finger lands: on its first move it's often too late. That also turns off scrolling and tapping for this touch,
+// so both are done here instead. slider.edgeWay tells the slider what this touch does: '' not clear yet, slide, scroll or held.
+// Only for touches that land on a slider within EDGE px of a side. Everywhere else the browser does it all, as before.
+document.addEventListener('DOMContentLoaded', () => {
+  if (!window.CSS?.supports('-webkit-touch-callout', 'none')) return; // only Safari's engine on phones and tablets has this
+  const EDGE = 28, HOLD = 250; // px; ms, a longer press belongs to the magnifier (hold-zoom.js) or the dragged screen (mobile-drag.ejs)
+  let coast = 0;
+  document.addEventListener('touchstart', () => cancelAnimationFrame(coast), { passive: true, capture: true });
+
+  const scrollerOf = el => {
+    for (let up = el.parentElement; up && up !== document.body; up = up.parentElement) {
+      if (up.scrollHeight > up.clientHeight && /auto|scroll/.test(getComputedStyle(up).overflowY)) return up;
+    }
+    return document.scrollingElement;
+  };
+
+  document.querySelectorAll('.project-carousel-wrapper, .social-strip-track, .project-image-stack .ui-slide').forEach(slider => {
+    let touch = null;
+    const drop = () => { touch = null; delete slider.edgeWay; };
+
+    slider.addEventListener('touchstart', event => {
+      drop();
+      if (event.touches.length !== 1 || history.length < 2 || event.target.closest('.project-carousel-progress')) return;
+      const { clientX, clientY } = event.touches[0];
+      const inward = clientX < EDGE ? 1 : clientX > innerWidth - EDGE ? -1 : 0;
+      // A screen dragged to its end lets the swipe through (canPan, mobile-drag.ejs), so going back from there still works
+      if (!inward || !event.cancelable || slider.canPan?.(inward) === false) return;
+      event.preventDefault();
+      touch = { target: event.target, x: clientX, y: clientY, at: event.timeStamp, way: '', trail: [] };
+      slider.edgeWay = '';
+    }, { passive: false });
+
+    slider.addEventListener('touchmove', event => {
+      if (!touch) return;
+      const { clientX, clientY } = event.touches[0];
+      const x = Math.abs(clientX - touch.x), y = Math.abs(clientY - touch.y);
+      if (!touch.way) {
+        const far = Math.hypot(x, y);
+        if (event.timeStamp - touch.at > HOLD) touch.way = 'held';
+        // A thumb moves in an arc, so a slanted start waits for more of the move
+        else if (far >= 6 && y > x * 2) touch.way = 'scroll';
+        else if (far >= 6 && x > y) touch.way = 'slide';
+        else if (far >= 28) touch.way = y > x ? 'scroll' : 'slide';
+        slider.edgeWay = touch.way;
+        if (touch.way === 'scroll') {
+          const scroller = scrollerOf(slider);
+          Object.assign(touch, { y: clientY, scroller, top: scroller.scrollTop });
+        }
+      }
+      if (touch.way !== 'scroll') return;
+      touch.scroller.scrollTo({ top: touch.top + touch.y - clientY, behavior: 'instant' });
+      touch.trail = [...touch.trail, [event.timeStamp, clientY]].filter(([t]) => event.timeStamp - t < 100);
+    }, { passive: true });
+
+    slider.addEventListener('touchend', event => {
+      if (!touch) return;
+      const { target, at, way, scroller, trail } = touch;
+      drop();
+      if (!way && event.timeStamp - at < HOLD) target.click();
+      if (way !== 'scroll' || trail.length < 2) return;
+      // Glide on after a flick, slowing down like Safari's own scrolling
+      const [t0, y0] = trail[0], [t1, y1] = trail[trail.length - 1];
+      let speed = event.timeStamp - t1 < 60 ? (y0 - y1) / Math.max(1, t1 - t0) : 0, top = scroller.scrollTop, last = performance.now();
+      const glide = now => {
+        const ms = Math.min(50, Math.max(0, now - last));
+        last = now;
+        top += speed * ms;
+        speed *= 0.998 ** ms;
+        scroller.scrollTo({ top, behavior: 'instant' });
+        if (Math.abs(speed) > 0.02) coast = requestAnimationFrame(glide);
+      };
+      coast = requestAnimationFrame(glide);
+    });
+    slider.addEventListener('touchcancel', drop);
+  });
+});
 
 // Left and right arrow keys move the slider nearest the middle of the screen, without clicking it first
 (() => {

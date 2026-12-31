@@ -61,10 +61,10 @@ carousel:
   # 3D cans, drawn live by js/cans.js (no video): they follow the pointer, and a click on the project page brings the next flavours.
   # The still shows first. Shape and light come from the YesWeCan renderer; bake scripts: HydrationProjects/portfolio-caps/live/cans.
   # page_order: place at the top of the project page. The slides without it follow in list order.
-  - light: /images/work/hydration_8_cans_still.webp
-    still_mobile: /images/work/hydration_8_cans_still_mobile.webp
+  - light: /images/work/sharp/hydration_8_cans_still.jpg
+    still_mobile: /images/work/sharp/hydration_8_cans_still_mobile.jpg
     # Phones on the main page: the slide is square, so the cans stand closer together
-    still_square: /images/work/hydration_8_cans_still_square.webp
+    still_square: /images/work/sharp/hydration_8_cans_still_square.jpg
     live: cans
     live_images: /images/work/hydration_8_cans_labels
     page_order: 1
@@ -110,8 +110,8 @@ carousel:
   - light: /images/work/sharp/hydration_looper_strategies.webp
     dark: /images/work/sharp/hydration_looper_strategies_dark.webp
     home_caption: *ui
-  - light: /images/work/sharp/hydration_looper_main.jpg
-    dark: /images/work/sharp/hydration_looper_main_dark.jpg
+  - light: /images/work/sharp/hydration_looper_main.webp
+    dark: /images/work/sharp/hydration_looper_main_dark.webp
     home_caption: *ui
   # Hidden: long and short position forms. Uncomment to bring the slide back.
   # - light: /images/work/hydration_looper_leverage.webp
@@ -157,7 +157,7 @@ carousel:
       dark: /images/work/hydration_9_social-b_mobile_dark.webp
     home_only: true
     # Main page: the posts drift slowly up and down in columns, instead of the still picture above (index.ejs, .social-wall in style.css).
-    # Each name is hydration_social_<name>_wall.webp (560 px copies). wide: desktop, square: phones. With reduced motion the columns stand still.
+    # Each name is sharp/hydration_social_<name>.jpg. wide: desktop, square: phones. With reduced motion the columns stand still.
     social_wall:
       wide: [["14_bil-ola", "05_zec"], ["03_hype", "13_apyusd-strch"], ["01_spy", "12_eurc-dark"], ["11_near", "07_bil"]]
       square: [["01_spy", "13_apyusd-strch", "11_near", "05_zec"], ["03_hype", "07_bil", "12_eurc-dark"]]
@@ -175,19 +175,19 @@ social_strip:
     name: Catarina Horn
     url: "https://www.krop.com/catarinahorn/#/524358/"
   items:
-    - src: /images/work/hydration_social_01_spy.webp
+    - src: /images/work/sharp/hydration_social_01_spy.jpg
       alt: "SPY post: lime can under the words Swap SPY"
-    - src: /images/work/hydration_social_13_apyusd-strch.webp
+    - src: /images/work/sharp/hydration_social_13_apyusd-strch.jpg
       alt: "apyUSD post: black can on a black and dark red background"
-    - src: /images/work/hydration_social_11_near.webp
+    - src: /images/work/sharp/hydration_social_11_near.jpg
       alt: "NEAR post: black and green can on a bright green background"
-    - src: /images/work/hydration_social_07_bil.webp
+    - src: /images/work/sharp/hydration_social_07_bil.jpg
       alt: "BIL post: illustrated can on a pink background"
-    - src: /images/work/hydration_social_03_hype.webp
+    - src: /images/work/sharp/hydration_social_03_hype.jpg
       alt: "HYPE post: black can on a mint background"
-    - src: /images/work/hydration_social_12_eurc-dark.webp
+    - src: /images/work/sharp/hydration_social_12_eurc-dark.jpg
       alt: "EURC post: blue can on a dark background with glass shapes"
-    - src: /images/work/hydration_social_05_zec.webp
+    - src: /images/work/sharp/hydration_social_05_zec.jpg
       alt: "ZEC post: black and gold can on a mustard background"
 carousel_object_fit: cover
 disable_parallax: true

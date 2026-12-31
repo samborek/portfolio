@@ -120,6 +120,9 @@
     // Badge appears once the screen is mostly in view while scrolling, and goes away after the first real drag
     new IntersectionObserver(([entry]) => { if (entry.isIntersecting) el.classList.add('is-hinted'); }, { threshold: 0.6 }).observe(el);
 
+    // Is there more of the screen to see when the finger moves right (1) or left (-1)? main.js asks when a touch lands at the edge of the phone
+    el.canPan = way => phone.matches && (way > 0 ? x > limitX[0] + 1 : x < limitX[1] - 1);
+
     el.addEventListener('touchstart', event => {
       if (!phone.matches) return;
       event.stopPropagation(); // dragging takes the place of the press-and-hold magnifier here
@@ -138,7 +141,9 @@
         // Holding for a moment first also grabs the screen, whichever way the finger then goes
         const held = event.timeStamp - press.at > 260;
         if (!held && Math.hypot(dx, dy) < 6) return;
-        press.mode = held || Math.abs(dx) > Math.abs(dy) ? 'drag' : 'scroll';
+        const { edgeWay } = el; // set while main.js looks after a touch that landed at the edge of the phone
+        if (edgeWay === '') return;
+        press.mode = edgeWay ? (edgeWay === 'scroll' ? 'scroll' : 'drag') : held || Math.abs(dx) > Math.abs(dy) ? 'drag' : 'scroll';
       }
       if (press.mode !== 'drag') return;
       if (event.cancelable) event.preventDefault();

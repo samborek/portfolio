@@ -5,7 +5,8 @@
 //    cwebp -q 80 -m 6 -sharp_yuv -resize 1600 0 NAME.webp -o NAME-1600.webp   (without it, phones load the big one as before).
 //    The moving post wall has NAME_wall-360.webp in the same way. Computers with a normal (not Retina) screen up to 1600 px wide take the copy too
 //    High quality slides are in images/work/sharp: NAME (up to 3840 px) with the copies NAME-2600 and NAME-1600, JPEG or lossless WebP. The browser
-//    takes the one that fits its screen. They are made by HydrationProjects/portfolio-sharp-pictures/encode.py from the originals, never from a compressed copy
+//    takes the one that fits its screen. A square for phones (NAME_mobile) has a copy NAME_mobile-2100 for unfolded phones: about 670 points wide,
+//    3 pixels per point. The pictures are made by HydrationProjects/portfolio-sharp-pictures/encode.py from the originals, never from a compressed copy
 // 2. The 3D slides ask for their scripts once per slide. The page keeps the first request and drops the repeats.
 const fs = require('fs');
 const path = require('path');
@@ -14,7 +15,9 @@ hexo.extend.filter.register('after_render:html', function (html) {
   const roots = [hexo.source_dir, path.join(hexo.theme_dir, 'source')];
   // The posts on the moving wall are small on phones: two columns
   const sizes = [[/_wall\.webp$/, 360, 180], [/\.webp$/, 1600, 400]]; // which pictures, width of the copy, width on a phone
+  const PHONE = '(max-width: 500px)', UNFOLDED = '(min-width: 501px) and (max-width: 768px)'; // an unfolded iPhone Duo is 669 points wide
   const has = src => roots.some(root => fs.existsSync(path.join(root, decodeURIComponent(src))));
+  const bytes = src => fs.statSync(roots.map(root => path.join(root, decodeURIComponent(src))).find(file => fs.existsSync(file))).size;
 
   // On the main page the 3D slides are far down, so main.js fetches their scripts with the visitor's first move
   const home = /<body class="index-page/.test(html), late = home ? 'type="text/plain" data-late=' : 'defer src=';
@@ -23,15 +26,18 @@ hexo.extend.filter.register('after_render:html', function (html) {
   const zoomed = html.includes('.ui-slide {');
   const sharp = (tag, src, width, room) => {
     const name = src.replace(/\.\w+$/, '');
-    const copies = [1600, 2600].filter(size => size < width).map(size => [['.jpg', '.webp'].map(end => `${name}-${size}${end}`).find(has), size]).filter(([copy]) => copy);
+    const copies = [1600, 2600].filter(size => size < width).map(size => [['.jpg', '.webp'].map(end => `${name}-${size}${end}`).find(has), size])
+      .filter(([copy]) => copy && bytes(copy) < bytes(src)); // a flat screen saved without loss can be smaller whole than its copy: then everyone gets the whole one
     if (!copies.length) return tag;
     const list = [...copies, [src, width]].map(([file, size]) => `${file} ${size}w`).join(', ');
-    return tag.replace(/^<img\b/, `<img srcset="${list}" sizes="${room || `(max-width: 768px) ${zoomed ? 800 : 420}px, ${home ? 'min(100vw, 1230px)' : '(max-width: 1100px) 100vw, 75vw'}`}"`);
+    return tag.replace(/^<img\b/, `<img srcset="${list}" sizes="${room || `${PHONE} ${zoomed ? 800 : 420}px, (max-width: 768px) ${zoomed ? 250 : 100}vw, ${home ? 'min(100vw, 1230px)' : '(max-width: 1100px) 100vw, 75vw'}`}"`);
   };
 
   const seen = new Set();
   return html
     .replace(/<script defer src="([^"]+)"><\/script>\n?/g, (tag, src) => seen.has(src) ? '' : (seen.add(src), `<script ${late}"${src}"></script>\n`))
+    .replace(/<source media="\(max-width: 768px\)" srcset="([^"\s]+)(\.\w+)">/g, (tag, name, end) =>
+      has(`${name}-2100${end}`) ? tag.replace('(max-width: 768px)', UNFOLDED).replace(name, `${name}-2100`) + tag : tag)
     .replace(/<img\b[^>]*>/g, tag => {
       let room = ''; // a picture that is always smaller than the screen says so itself, with data-sizes
       tag = tag.replace(/\sdata-sizes="([^"]*)"/, (all, said) => { room = said; return ''; });
