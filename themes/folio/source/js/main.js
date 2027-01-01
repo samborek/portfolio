@@ -330,6 +330,7 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   const customSliderNodes = document.querySelectorAll('.custom-shader-carousel');
+  const projectSliders = [];
 
   const hideCarouselHint = (carouselNode) => {
     if (carouselNode && carouselNode.classList.contains('has-scroll-hint')) {
@@ -642,7 +643,42 @@ document.addEventListener('DOMContentLoaded', () => {
 
     updatePosition(false);
     requestAnimationFrame(() => updatePosition(false));
+
+    const section = wrapper.closest('.project-section');
+    if (section) projectSliders.push({
+      section,
+      wrapper,
+      isMoved: () => activeIndex !== 0 && swipePointerId === null,
+      restart: () => {
+        if (settleTimer) clearTimeout(settleTimer);
+        settleTimer = null;
+        activeIndex = 0;
+        updatePosition(false);
+        sliderNode.classList.remove('is-sliding');
+      }
+    });
   });
+
+  // A project someone swiped through is back at its first slide once they are two projects further, down or up. What follows
+  // the projects (Dribbble, Contact) counts as well, so the last ones do the same. Only out of view: nobody sees it change
+  if (projectSliders.length && window.IntersectionObserver) {
+    const stops = [...document.querySelectorAll('.project-section, #more-works, #connect')];
+    const inView = new Set();
+    const passed = new Set(); // their top is above the middle of the screen
+    const restartLeft = () => projectSliders.forEach(slider => {
+      const away = Math.abs(stops.indexOf(slider.section) - (passed.size - 1));
+      if (away >= 2 && slider.isMoved() && !inView.has(slider.wrapper)) slider.restart();
+    });
+    const watch = (targets, found, rootMargin) => {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(({ target, isIntersecting }) => isIntersecting ? found.add(target) : found.delete(target));
+        restartLeft();
+      }, { root: document.getElementById('home-view'), rootMargin });
+      targets.forEach(target => observer.observe(target));
+    };
+    watch(projectSliders.map(slider => slider.wrapper), inView, '0px');
+    watch(stops, passed, '100000px 0px -50% 0px');
+  }
 
   emblaNodes.forEach(emblaNode => {
     const viewportNode = emblaNode.querySelector('.embla__viewport');
