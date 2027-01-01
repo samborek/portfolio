@@ -57,6 +57,17 @@ carousel:
     shader: true
     image_scale: 1 # no 5% zoom, so the top edge of the laptop stays in the picture
     home_only: true
+  # Quick overview: the product screens in one moving round of about 25 seconds, made of the real Figma layers (js/ui-reel.js). Sources: HydrationProjects/portfolio-hydration-reel
+  - light: /images/work/sharp/hydration_14.jpg
+    dark: /images/work/sharp/hydration_14_dark.jpg
+    mobile: { light: /images/work/sharp/hydration_14_mobile.jpg, dark: /images/work/sharp/hydration_14_mobile_dark.jpg }
+    ui: reel
+    image_scale: 1
+    page_order: 1
+    # Main page: headline and text under all the product screens. The first slide keeps "Hydration" and the intro.
+    home_caption: &ui
+      title: "UI & design system"
+      text: "Created the UI and design system for the whole platform: all its pages, on desktop and mobile, built on one shared set of components and design tokens."
   # Cans and icons follow, on the right. The last slide of this list shows on the left of the first one.
   # 3D cans, drawn live by js/cans.js (no video): they follow the pointer, and a click on the project page brings the next flavours.
   # The still shows first. Shape and light come from the YesWeCan renderer; bake scripts: HydrationProjects/portfolio-caps/live/cans.
@@ -67,7 +78,7 @@ carousel:
     still_square: /images/work/sharp/hydration_8_cans_still_square.jpg
     live: cans
     live_images: /images/work/hydration_8_cans_labels
-    page_order: 1
+    page_order: 2
     # Shown above the slide on the project page only.
     note:
       title: "3D can renderer"
@@ -75,7 +86,7 @@ carousel:
       text: "Hydration’s cans used to come from a 3D studio. The work was great, but marketing needed lower costs and faster iterations. So <strong>I&nbsp;built my own 3D renderer</strong> in Three.js: drop in a new label, pick an angle and export campaign-ready cans."
   - light: /images/work/hydration_7_icons.svg
     dark: /images/work/hydration_7_icons_dark.svg
-    page_order: 3
+    page_order: 4
     # Phones on the project page: square, with bigger icons. The home carousel keeps the wide one.
     mobile:
       light: /images/work/hydration_7_icons_mobile.svg
@@ -87,11 +98,8 @@ carousel:
   # Wallet: right after the icons, in the main slider and on the project page
   - light: /images/work/sharp/hydration_5.webp
     dark: /images/work/sharp/hydration_5_dark.webp
-    page_order: 4
-    # Main page: headline and text under all the product screens. The first slide keeps "Hydration" and the intro.
-    home_caption: &ui
-      title: "UI & design system"
-      text: "Created the UI and design system for the whole platform: all its pages, on desktop and mobile, built on one shared set of components and design tokens."
+    page_order: 5
+    home_caption: *ui
     aside: *ui # project page from laptops up: the same text beside these screens
   # Staking dashboard: second product screen, after the wallet
   - light: /images/work/sharp/hydration_4.webp
@@ -127,7 +135,7 @@ carousel:
   - light: /images/work/sharp/hydration_3.webp
     dark: /images/work/sharp/hydration_3_dark.jpg
     home_caption: *ui
-  # Landing page in a plain rounded frame: starts on the loading page (also the still picture), enters as on hydration.net, then scrolls (js/phone-ui.js, scene page). Sources: HydrationProjects/portfolio-hydration-landing
+  # Landing page in a plain rounded frame: starts on the loading page (also the still picture), enters once as on hydration.net, then scrolls down to the footer and back (js/phone-ui.js, scene page). Sources: HydrationProjects/portfolio-hydration-landing
   - light: /images/work/sharp/hydration_12.jpg
     dark: /images/work/sharp/hydration_12.jpg
     mobile: { light: /images/work/sharp/hydration_12_mobile.jpg, dark: /images/work/sharp/hydration_12_mobile.jpg }
@@ -137,11 +145,11 @@ carousel:
     note: &landing
       title: "Landing page"
       text: "Designed the new hydration.net, from the first load to the footer."
-  # Its other sections in two columns that drift past each other
-  - light: /images/work/sharp/hydration_13.jpg
-    dark: /images/work/sharp/hydration_13.jpg
-    mobile: { light: /images/work/sharp/hydration_13_mobile.jpg, dark: /images/work/sharp/hydration_13_mobile.jpg }
-    ui: columns
+  # The same page on iPhones, each scrolling through another part (js/phone-ui.js, scene pocket). Until 2027-01-01: two columns (ui: columns)
+  - light: /images/work/sharp/hydration_15.jpg
+    dark: /images/work/sharp/hydration_15.jpg
+    mobile: { light: /images/work/sharp/hydration_15_mobile.jpg, dark: /images/work/sharp/hydration_15_mobile.jpg }
+    ui: pocket
     image_scale: 1
     home_caption: *landing
   # Hidden: the still icons are now part of the moving ones below. Uncomment to bring the slide back.
@@ -167,7 +175,7 @@ carousel:
       text: &wild_text "I <strong>produced the cans</strong>, the social team gave them a life of their own: <strong>launch posts</strong>, <strong>group shots</strong> and <strong>videos</strong>."
 # Social posts with the cans, from the Social Media file in Figma. Project page only.
 social_strip:
-  page_order: 2
+  page_order: 3
   title: *wild_title
   text: *wild_text
   credit:

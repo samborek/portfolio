@@ -1,0 +1,18 @@
+<%# Files for the quick overview of the Hydration UI (js/ui-reel.js).
+    late: main page. They load only when the slider with that slide comes into view, styles first %>
+<% const reelCss = url_for('/css/ui-reel.css') + '?v=3', reelJs = url_for('/js/ui-reel.js') + '?v=3'; %>
+<% if (locals.late) { %>
+<script>
+(() => {
+    const layer = document.querySelector('[data-ui-reel]');
+    if (!layer) return;
+    new IntersectionObserver(([entry], observer) => {
+        if (!entry.isIntersecting) return;
+        observer.disconnect();
+        const styles = Object.assign(document.createElement('link'), { rel: 'stylesheet', href: '<%- reelCss %>' });
+        styles.onload = () => document.head.append(Object.assign(document.createElement('script'), { src: '<%- reelJs %>' }));
+        document.head.append(styles);
+    }).observe(layer.closest('.project-carousel-wrapper'));
+})();
+</script>
+<% } else { %><link rel="stylesheet" href="<%- reelCss %>"><script defer src="<%- reelJs %>"></script><% } %>

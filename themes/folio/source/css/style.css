@@ -2024,8 +2024,8 @@ html.entrance-quick .index-page {
   }
 }
 
-/* Not the small pictures inside the moving app screens (phone-ui.css), nor the layers of the iPhone and laptop slides (nf-depth, nf-laptop) */
-.project-slide-item img:not(:where(.phone-ui *, .nf-depth *, .nf-laptop *)) {
+/* Not the small pictures inside the moving app screens (phone-ui.css, ui-reel.css), nor the layers of the iPhone and laptop slides (nf-depth, nf-laptop) */
+.project-slide-item img:not(:where(.phone-ui *, .ui-reel *, .nf-depth *, .nf-laptop *)) {
   position: absolute;
   inset: 0;
   width: 100% !important;

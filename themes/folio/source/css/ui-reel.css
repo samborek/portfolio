@@ -1,0 +1,43 @@
+/* Quick overview of the Hydration UI (js/ui-reel.js). Everything is laid out on a stage 2600 wide (1462 on phones) and 1462 high, then scaled to the slide */
+@font-face { font-family: 'ReelSerif'; src: url('/font/GazpachoMedium.woff2') format('woff2'); font-weight: 500; font-display: block; }
+@font-face { font-family: 'ReelSans'; src: url('/font/GeistMedium.woff2') format('woff2'); font-weight: 500; font-display: block; }
+
+.ui-reel { --paper: #efedea; --other: #030816; --card: #fff; --ink: #1d1a26; --sky: #b3d7fa; --green: #45ac1f; --mint: #d3efc4; --track: #edecec; --on: #56abff; position: absolute; left: 50%; top: 50%; width: 2600px; height: 1462px; overflow: hidden; opacity: 0; pointer-events: none; background: var(--paper); contain: strict; z-index: 2; }
+[data-theme='dark'] .ui-reel { --paper: #030816; --other: #efedea; --card: #0d1525; --ink: #fff; --sky: #0c2038; --green: #74c742; --mint: #14301f; --track: #222c3f; --on: #b3d7fa; }
+.ui-reel.is-ready { opacity: 1; }
+.ui-reel section, .ui-reel .fill, .ui-reel .inner { position: absolute; inset: 0; overflow: hidden; margin: 0; padding: 0; }
+.ui-reel section { visibility: hidden; }
+.ui-reel .reel-wallet, .ui-reel .reel-staking, .ui-reel .inner { background: var(--paper); }
+.ui-reel .cam { position: absolute; left: 0; top: 0; width: 2600px; height: 1462px; transform-origin: 0 0; }
+.ui-reel .group { position: absolute; left: 0; top: 0; width: 2600px; height: 1462px; transform-origin: 0 0; }
+.ui-reel img, .ui-reel i, .ui-reel span, .ui-reel svg, .ui-reel .card, .ui-reel .line { position: absolute; display: block; max-width: none; margin: 0; border-radius: 0; transform-origin: 0 0; }
+.image-container .ui-reel img { inset: auto; z-index: auto; opacity: 1; filter: none; object-fit: fill; transition: none; transform: none; }
+.ui-reel .reel-loops img[data-n^='t-c'], .ui-reel .reel-loops img[data-n='t-icon'] { transform-origin: 0 0; }
+.ui-reel span { color: var(--ink); white-space: nowrap; font-weight: 500; letter-spacing: 0; }
+.ui-reel .serif { font-family: 'ReelSerif', serif; }
+.ui-reel .sans { font-family: 'ReelSans', sans-serif; }
+.ui-reel .card { background: var(--card); }
+.ui-reel .paper { background: var(--paper); }
+.ui-reel .sky { background: var(--sky); }
+.ui-reel .pink { background: #e53e76; }
+.ui-reel .green { background: var(--green); }
+.ui-reel .mint { background: var(--mint); }
+.ui-reel .plum { background: #240e32; }
+.ui-reel .other { background: var(--other); }
+.ui-reel .tap { width: 110px; height: 110px; margin: -55px 0 0 -55px; border-radius: 50%; background: rgba(20, 16, 28, .28); box-shadow: inset 0 0 0 4px rgba(255, 255, 255, .75); transform-origin: 50% 50%; }
+.ui-reel .rail { border-radius: 6px; background: var(--track); }
+.ui-reel .rail.on { background: var(--on); }
+.ui-reel .knob { border-radius: 50%; background: var(--on); box-shadow: 0 0 0 7px color-mix(in srgb, var(--on) 28%, transparent); }
+.ui-reel .lift { border-radius: 26px; background: var(--card); box-shadow: 0 0 0 1.5px rgba(128, 128, 140, .16), 0 14px 44px rgba(20, 16, 28, .14); }
+.ui-reel .press { border-radius: 60px; background: #000; opacity: 0; }
+.ui-reel .cols { position: absolute; inset: 0; }
+.ui-reel .cols i { top: 0; height: 100%; background: #54a3f2; transform-origin: 50% 100%; }
+.ui-reel .cols i:nth-child(5n + 3) { background: #e3ab06; }
+.ui-reel .cols i:nth-child(7n + 5) { background: #9baefb; }
+.ui-reel .cols i.paper { background: var(--paper); }
+.ui-reel .bar, .ui-reel .strip { overflow: hidden; }
+.ui-reel .bar { border-radius: 7px 7px 0 0; transform-origin: 50% 100%; }
+.ui-reel .line { left: -3px; top: 0; width: 6px; height: 100%; background: #e53e76; }
+.ui-reel .line b { position: absolute; left: 50%; top: 50%; width: 104px; height: 104px; margin: -52px; border-radius: 50%; background: #e53e76; color: #fff; }
+.ui-reel .line svg { left: 24px; top: 24px; width: 56px; height: 56px; }
+.ui-reel .pointer { left: -13px; top: -6px; opacity: 0; transform-origin: 20% 10%; filter: drop-shadow(0 6px 10px rgba(0, 0, 0, .25)); }

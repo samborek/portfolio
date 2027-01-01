@@ -98,3 +98,7 @@
   -webkit-mask-image: linear-gradient(transparent, #000 90px);
   mask-image: linear-gradient(transparent, #000 90px);
 }
+
+/* hydration.net on iPhones (scene pocket) */
+.phone-ui .handheld { transform-origin: 0 0; }
+.phone-ui .glass { overflow: hidden; border-radius: 62px; background: #fff; }
